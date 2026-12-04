@@ -1,112 +1,112 @@
 {
   "1942": {
-    "as_of": "2026-11-27",
-    "image_sha256": "720b13c395dc2bcbec3d46c6c207da67ad00bf559cc1a204c69d6fe94f7b3cab",
+    "as_of": "2026-12-04",
+    "image_sha256": "74b7ae78f147395dc4bb53a1cea773d457f07481353b6d2a48f1566eed838a4b",
     "shape": "下落"
   },
   "1944": {
-    "as_of": "2026-11-27",
-    "image_sha256": "29f719e10093247696f81e48a2dfb725a5e757b92e831d9b7a33e20e65faf08d",
+    "as_of": "2026-12-04",
+    "image_sha256": "1e798bd30a7bf5fe232f6bb5d2380ff0c1e4748e4fe76d24426a5c9748e91add",
     "shape": "調整"
   },
   "1959": {
-    "as_of": "2026-11-27",
-    "image_sha256": "14ac4b3e6df1fd9bb31ebe6835e55ce8e559f42a5657c59e6267de588094e941",
+    "as_of": "2026-12-04",
+    "image_sha256": "e3f08ee27f33cca7b2ea4fe007d43f91dcc2ef5cc448b1387be7b597a806ae7d",
     "shape": "下落"
   },
   "1969": {
-    "as_of": "2026-11-27",
-    "image_sha256": "ae4cc32c387ffb7128ea7fd1e955cd2699ff44ed99bc7447717fde41ab8fd899",
+    "as_of": "2026-12-04",
+    "image_sha256": "bcdd16547ac6733cee780bef10c30d36d66e6c892c08b3e63e8841645570046b",
     "shape": "調整"
   },
   "304A": {
-    "as_of": "2026-11-27",
-    "image_sha256": "40bdb8f3eb26e7476a5509059aac4ad9e0ab523771c5471c13da1d4922cdc372",
+    "as_of": "2026-12-04",
+    "image_sha256": "5e0c2896787e306d1cb72d2b14eadeff522baa3c039456ec3b53c73ab6158fa4",
     "shape": "調整"
   },
   "3796": {
-    "as_of": "2026-11-27",
-    "image_sha256": "d0d777086f03c93fe9c13a17fcb29122f9adc0f34dc8e852d57b445dc1e1e609",
+    "as_of": "2026-12-04",
+    "image_sha256": "d172336e19a66f5f3be993c7a0d1815eeaa7b5d9f253e2e30a22db4e41a91cb3",
     "shape": "調整"
   },
   "4075": {
-    "as_of": "2026-11-27",
-    "image_sha256": "22979ed3bdf76a49c532ec5b92dcb66c915d6bb184dd731c4446023bf6052df0",
+    "as_of": "2026-12-04",
+    "image_sha256": "0fadfa97d0866ef6394633d7d2827b4a72bdde847a5f192e3ffb23ac4b875727",
     "shape": "調整"
   },
   "4382": {
-    "as_of": "2026-11-27",
-    "image_sha256": "ef6fe3fae5d6ad1ce98dc7289c410e323c91187ccd0b95b01922eed0ef750513",
+    "as_of": "2026-12-04",
+    "image_sha256": "24220b07b5fdbc452751865cbe6b87f699177bf82b2fbaa62262857171d3a1b9",
     "shape": "調整"
   },
   "4440": {
-    "as_of": "2026-11-27",
-    "image_sha256": "ac1148db158f717512ee5586ac449f4e5d81d0334dfa3b5631cacbf3ab92e2dc",
+    "as_of": "2026-12-04",
+    "image_sha256": "373b413b026b19660c01bcd7167b191093a61fecff8a7b331b7630a272126fbe",
     "shape": "調整"
   },
   "4707": {
-    "as_of": "2026-11-27",
-    "image_sha256": "f2837dcc16ab86baede55f7c9203274e13ca03095233429f70d20a577863dc9c",
+    "as_of": "2026-12-04",
+    "image_sha256": "35efb21af58aacf0ad4fe3410529079e242e76d192fa7c5189618980d80612a4",
     "shape": "調整"
   },
   "5137": {
-    "as_of": "2026-11-27",
-    "image_sha256": "bb230aaa8291778b7dae9ee939d3e403ecd2e0054ada592b94766572c415f60b",
+    "as_of": "2026-12-04",
+    "image_sha256": "7c09deb40124692de19924189cb6a302b99da283d7664cc4ae439339ff1138d5",
     "shape": "上昇ストップ"
   },
   "5243": {
-    "as_of": "2026-11-27",
-    "image_sha256": "fe537abac16f0c0655c549a1116c9ab9946da7cc24cdc239f9419e464335960e",
+    "as_of": "2026-12-04",
+    "image_sha256": "cc32a8f931ad0efa5defa81771bfdb94abc883bff85cc56c2f7d71e6413b83ba",
     "shape": "調整"
   },
   "5252": {
-    "as_of": "2026-11-27",
-    "image_sha256": "2079d795400ea7ed27ae39b3df190b53d1cf049544877bd85b1a9842d88d56f1",
+    "as_of": "2026-12-04",
+    "image_sha256": "4d391e629a7648ee329551dbf94642e792d6532b6160735fe7b7a4ab09dea960",
     "shape": "調整"
   },
   "6027": {
-    "as_of": "2026-11-27",
-    "image_sha256": "d8a813e1abe7c49a1fcfda804336d1d988b0b7ddfa2dba8e7ddab1275d5cfc7e",
+    "as_of": "2026-12-04",
+    "image_sha256": "ab2c9dca8bbadda41ada0d9881738eaf2d8b04b4860170201f6ccbe0db794c3b",
     "shape": "上昇ストップ"
   },
   "6508": {
-    "as_of": "2026-11-27",
-    "image_sha256": "a5dd988e4780e1984405ac042f5e79e44c9666d31fecc589e83ed95b2f634f7d",
+    "as_of": "2026-12-04",
+    "image_sha256": "42365e6b7625d14383d7bda354ce10ff04220329c5f8ebc26961403e71d1f70a",
     "shape": "急落"
   },
   "6554": {
-    "as_of": "2026-11-27",
-    "image_sha256": "f86146a16d406b788fd426bb39f2fe09ef7407352518d59323d9895ed9a30fce",
+    "as_of": "2026-12-04",
+    "image_sha256": "5be35507f23363accb1e4b9b2cf61281d647190f161774718827f067916f717d",
     "shape": "上昇"
   },
   "6570": {
-    "as_of": "2026-11-27",
-    "image_sha256": "d06e0c718b2ad5e4cd4ea5f380aef8ffc001e6e3eba18add82b5f5e3a63f0379",
-    "shape": "上昇ストップ"
+    "as_of": "2026-12-04",
+    "image_sha256": "bbac363f77bdea7d43d024e8303f775a4e215179a48a9dbed76926caa4e437c3",
+    "shape": "調整"
   },
   "6622": {
-    "as_of": "2026-11-27",
-    "image_sha256": "361aef3d1fde6be4eba48fd5c6ea39fc229a49bffb503f1f47ca25527b5e9fd1",
+    "as_of": "2026-12-04",
+    "image_sha256": "5c16c7cfbaf74db576c0ea058af3476c0406cc5b42bb0bbdd9aaa34acec9eaf0",
     "shape": "急落"
   },
   "6647": {
-    "as_of": "2026-11-27",
-    "image_sha256": "2838b72d140b2532acb8345eddff279d7ae7236ef482a4bf1a318b709b1df099",
+    "as_of": "2026-12-04",
+    "image_sha256": "609f330c777614b12db937ca9e3d0c016dac38e283fd045d9120cb2542004814",
     "shape": "上昇ストップ"
   },
   "6904": {
-    "as_of": "2026-11-27",
-    "image_sha256": "3afcd291af7bfb0852804f0f29fc8752e89bc03862194a3e555b82ae97a86aed",
+    "as_of": "2026-12-04",
+    "image_sha256": "93581deb4c67f3c2468347f4ef806bbff8e5ae34d09a37de7277a421f640d53f",
     "shape": "調整"
   },
   "7093": {
-    "as_of": "2026-11-27",
-    "image_sha256": "1ce44779e056cd7c6d1d06c35f66d80b75a76791702c45cad6b35ac06d3cabc6",
+    "as_of": "2026-12-04",
+    "image_sha256": "d70e61b28743b34804983049bbb5e98366db40c9f882f0d5dfef0a6b3fbbdf1e",
     "shape": "調整"
   },
   "9344": {
-    "as_of": "2026-11-27",
-    "image_sha256": "3051d4463bbd897b24a5d2c47278e497984dd354fb54b1765ee2faf38ce9d4db",
+    "as_of": "2026-12-04",
+    "image_sha256": "5104de9f40b17322421fb2839bb984db12c43e02dc804ca0794f7c1fe8873012",
     "shape": "急上昇"
   }
 }
