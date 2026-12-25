@@ -20,3 +20,4 @@ date,code,long_balance,short_balance,ratio,unit,status,source_url,fetched_at
 2026-11-27,1942,348.8,59.1,5.9,千株,OK,https://kabutan.jp/stock/?code=1942,2026-12-05T04:08:01.753551+09:00
 2026-12-04,1942,340.1,73.3,4.64,千株,OK,https://kabutan.jp/stock/?code=1942,2026-12-12T04:07:55.191655+09:00
 2026-12-11,1942,331.5,57.4,5.78,千株,OK,https://kabutan.jp/stock/?code=1942,2026-12-19T04:07:52.136357+09:00
+2026-12-18,1942,331.6,46.8,7.09,千株,OK,https://kabutan.jp/stock/?code=1942,2026-12-26T04:07:53.682725+09:00
