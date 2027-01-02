@@ -75,10 +75,10 @@ python src/fetch_fundamentals.py
 python src/fetch_tanshin.py                    # 落ちても止めない
 python src/fetch_earnings.py                   # 決算予定日 → master.yaml。落ちても止めない
 python src/checks.py                           # FAIL → 修理枠へ。データ起因なら停止して報告
-python src/checks.py --check-links --no-git    # 落ちても止めない
+python src/checks.py --check-links --no-git    # 落ちても止めない。前回つながった出典は27日間は飛ばす（進み具合が50件ごとに出る）
 python src/score.py
 python src/fetch_news.py --days 7 --codes <調査対象をカンマ区切り> --out news.json   # 調査対象なしの週は回さない
-python src/discover.py         # 新着候補の探索（約30分・無人）。失敗しても止めない
+python src/discover.py         # 新着候補の探索（約30分・無人）。件数だけ出る。失敗しても止めない
 ```
 
 `discover.py` は、選んだ業種の全上場銘柄から「四半期の増益・高値圏・出来高増」がそろった
@@ -148,6 +148,9 @@ python src/weekly_note.py --write notes.json
 ```
 
 挿入・採番・append-only の保証はコードがやる（--write は挿入しかできない）。
+**同じ週をもう一度回したとき**（市場が休みの週・やり直し）は、数字が変わらず一筆も無い銘柄を
+コードが飛ばす（「記録済みで、数字も変わっていない（書かない）」と出る。それで正しい）。
+記録に載る判定は、--collect がその場で計算し直した今週のもの（`scoring/stamps.json` の前回値ではない）。
 
 **再調査（旧称: 深掘り／front matter のキーは `deep_dive`）の発火**:
 決算短信・業績修正など重大開示を検出した銘柄だけ、

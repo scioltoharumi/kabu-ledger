@@ -426,6 +426,7 @@ LINK_STATUS_FIELDS = ("checked_at", "code", "url", "http_status", "reachable", "
 LINK_DEAD_CODES = (404, 410)
 LINK_TIMEOUT_SEC = 15
 LINK_INTERVAL_SEC = 1.0
+LINK_RECHECK_DAYS = 27          # 前回つながった出典は、この日数が過ぎるまで見に行かない（毎週全件だと約30分）
 
 SAMPLE_LIMIT = 5                  # 1メッセージに載せる実例の最大数
 
@@ -4307,8 +4308,17 @@ def check_links(rep: Report, reports_dir: Path, data_dir: Path,
     user_agent = pol.get("user_agent") or "kabu-ledger/1.0"
     now = datetime.now(timezone(timedelta(hours=9))).isoformat()
 
+    # 前回つながった出典は LINK_RECHECK_DAYS が過ぎるまで飛ばす。切れていた・未確認のものは毎回見る
+    fresh_after = (datetime.now(timezone(timedelta(hours=9))) - timedelta(days=LINK_RECHECK_DAYS)).isoformat()
+    todo = [(c, u) for c, u in pairs
+            if not (str((last.get(u) or {}).get("reachable") or "").strip().lower() == "true"
+                    and str(last[u].get("checked_at") or "") >= fresh_after)]
+    print(f"出典URLの死活確認: {len(todo)}件（{len(pairs) - len(todo)}件は{LINK_RECHECK_DAYS}日以内に確認済み）",
+          file=sys.stderr, flush=True)
     records, broken, unreachable = [], [], []
-    for code, url in pairs:
+    for i, (code, url) in enumerate(todo, 1):
+        if i % 50 == 0:
+            print(f"  {i}/{len(todo)}", file=sys.stderr, flush=True)
         status, note = _probe(requests, url, user_agent)
         reachable = status is not None and status < 400
         records.append({"checked_at": now, "code": code, "url": url,

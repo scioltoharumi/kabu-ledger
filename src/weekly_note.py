@@ -228,10 +228,7 @@ def collect_one(code: str, name: str, week: str) -> dict:
                   "unit": unit, "status": str(m.get("status", "") or ""),
                   "note": margin_core + "※"}
 
-    stamp = None
-    stamps_path = SCORING / "stamps.json"
-    if stamps_path.exists():
-        stamp = (json.loads(stamps_path.read_text(encoding="utf-8")) or {}).get(code)
+    stamp = current_stamps().get(code)
 
     disclosures = []
     for r in _read_csv(DATA / "tanshin" / "fetch_log.csv"):
@@ -282,6 +279,50 @@ def collect_one(code: str, name: str, week: str) -> dict:
         "_volume_core": vol_core,
         "_margin_core": margin_core,
     }
+
+
+_STAMPS: dict | None = None
+
+
+def current_stamps() -> dict:
+    """今のデータで計算し直した判定スタンプ。
+
+    `scoring/stamps.json` は build.py が書くが、週次の追記は build.py より**前**に走る。
+    ファイルをそのまま読むと前回の build 時点＝1週前の判定が今週の記録に載る
+    （2027-01-02 の試走で判明。6570 は W53 に +16% 上げて「様子見(過熱)」に変わっていたのに、
+    W53 の記録には前週の「見送(雲の下)」が載っていた）。だから judge を直接呼ぶ。
+    計算できないときだけファイルに戻り、そう警告する。
+    """
+    global _STAMPS
+    if _STAMPS is not None:
+        return _STAMPS
+    saved = {}
+    path = SCORING / "stamps.json"
+    if path.exists():
+        saved = json.loads(path.read_text(encoding="utf-8")) or {}
+    _STAMPS = saved
+    if DATA == ROOT / "data":          # テストの仮データでは judge を呼ばない（judge は実データを読む）
+        try:
+            import judge
+            _STAMPS = {v.code: v.stamp for v in judge.judge_all()} or saved
+        except Exception as e:  # noqa: BLE001
+            print(f"WARN 判定を計算し直せなかった（前回の build の判定を載せる）: {type(e).__name__}: {e}",
+                  file=sys.stderr)
+    return _STAMPS
+
+
+def already_recorded(code: str, week: str, facts: dict) -> bool:
+    """同じ週の記録が既にあり、機械の数字（株価・出来高の行）が1字も変わっていないか。
+
+    週次を同じ週にもう一度回すと、同じ数字の「（続報）」が全銘柄に積まれて消せなくなる
+    （2027-01-02 の試走で判明。市場が休みの週に回すと必ず起きる）。
+    """
+    path = REPORTS / f"{code}.md"
+    if not facts.get("this_week_entry_exists") or not path.exists():
+        return False
+    body = path.read_text(encoding="utf-8")
+    machine = [ln for ln in build_entry("", facts, {}).splitlines() if ln.startswith(("- 株価:", "- 出来高:"))]
+    return bool(machine) and all(ln in body for ln in machine)
 
 
 # =============================================================================
@@ -545,6 +586,10 @@ def main(argv: list[str] | None = None) -> int:
     today = date.today()
     for code in sorted(stock_notes):
         facts = collect_one(code, names.get(code, code), week)
+        if not any((stock_notes[code] or {}).get(k) for k in ("summary", "interpretation", "news", "next_week")) \
+                and already_recorded(code, week, facts):
+            print(f"reports/{code}.md: {week} は記録済みで、数字も変わっていない（書かない）")
+            continue
         heading = write_one(code, week, facts, stock_notes[code] or {}, today)
         print(f"reports/{code}.md: {heading} を挿入")
     return 0
