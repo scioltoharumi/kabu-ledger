@@ -18,6 +18,7 @@ description: kabu-ledger の週次更新を最初から最後まで回す。差�
 ④ 挿入（コード）       weekly_note.py --write → reports/*.md に追記
 ⑤ 生成と push          build.py → run_tests → push（CI が公開まで運ぶ）
 ⑥ 確認と通知           published.py → PushNotification
+⑦ 台帳へ送る           tools/sync_daicho.py（非公開の台帳。送れなくても止めない）
 ```
 
 **このルーティンでやらないこと**（やると2時間コースになる。実測済み）:
@@ -152,8 +153,19 @@ python tools/published.py --marker "<今週の週キー。例 2026-W34>"
 `PUBLISHED`（exit 0）が出てから PushNotification で1〜3行
 （決算・大幅な株価変動・重大開示は必ず含める。無ければ「変化なし」1行）。
 
+## ⑦ 非公開の台帳へ送る
+
+```bash
+python tools/sync_daicho.py
+```
+
+公開済みの data/ と reports/ から作った値（株価・今週の文章・CAN-SLIM＋出来高の ◎○△×）を、
+持ち主の非公開の台帳（Cloudflare D1）へ送る。**push のあとに1回。** 送れなくても週次は止めない
+（警告だけで exit 0。報告には「台帳に送れなかった」と書く）。
+**台帳側の本人の記入は読まない・ここへ持ち込まない**（保有・損切り値・注文は公開リポジトリに書かない）。
+
 セッションの最後に残すもの: 取得できなかったデータ／checks.py の FAIL・WARN 件数／
-修理した内容（あれば）／published.py の結果。
+修理した内容（あれば）／published.py の結果／台帳へ送れたか。
 **「異常なし」だけの報告をしない。何を見ていないかが伝わらない報告は、見たことにならない。**
 
 ## 守ること
