@@ -1,0 +1,45 @@
+code: "7093"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "売上は毎期増えるが利益はほぼゼロ。黒字が定着するかが論点"
+sections:
+  company:
+    point: "企業の顧客対応を人手で請け負う"
+    cards:
+      - {kind: flow, label: "稼ぎ方", steps: ["企業が委託", "人が対応", "人月で課金", "契約を更新"]}
+      - {kind: share, label: "継続契約による売上", value: 97.3, mark: "†", note: "2026年1〜6月"}
+      - {kind: stat, label: "月ごとの解約率", value: "1.2%", mark: "†", tone: good, note: "2026年1〜6月"}
+      - {kind: stat, label: "従業員", value: "460名", mark: "†", tone: watch, note: "2026年6月末。売上は人数に比例"}
+  financials:
+    point: "売上は増えても利益はほぼゼロ"
+    cards:
+      - kind: bars
+        label: "営業利益は黒字に戻った程度"
+        unit: "百万円"
+        items:
+          - {name: "2022/12期", value: 98, mark: "✓"}
+          - {name: "2023/12期", value: -171, mark: "✓"}
+          - {name: "2024/12期", value: -132, mark: "✓"}
+          - {name: "2025/12期", value: 2.5, mark: "✓"}
+      - {kind: change, label: "自己資本比率", from: 25.8, to: 40.8, unit: "%", mark: "✓", tone: watch, note: "2024→2025/12期。新株発行で改善"}
+      - {kind: stat, label: "1年半で増えた株数", value: "19%増", tone: watch, note: "2026年6月末。1株の価値が薄まる"}
+  outlook:
+    point: "年間計画は下期頼み。人件費が重い"
+    cards:
+      - kind: bars
+        label: "営業利益の計画と上期実績"
+        unit: "百万円"
+        note: "2026/12期。計画は8/14時点で据え置き"
+        items:
+          - {name: "通期計画", value: 70, mark: "✓"}
+          - {name: "上期実績", value: -3, mark: "†"}
+      - {kind: stat, label: "1〜9月の経常損益", value: "黒字浮上", tone: good, note: "11/13時点。報道の見出しによる"}
+      - {kind: point, tone: flat, label: "人数頼みからの転換を狙う", note: "AIツールの代理販売などを追加"}
+      - {kind: point, tone: watch, label: "人件費の上昇が利益を削る", note: "2025/12期の計画未達の一因"}
+      - {kind: point, tone: watch, label: "本社ビル火災の影響", note: "7/1時点で再開の目途立たず"}
+  price:
+    point: "年末は横ばい。売買がとても少ない"
+    cards:
+      - {kind: change, label: "2025年9月の高値から", from: 876, to: 581, unit: "円", mark: "✓", tone: bad, note: "2025/9/24 → 2026/12/28の週"}
+      - {kind: stat, label: "1週間に売買された株数", value: "19,900株", mark: "※", tone: watch, note: "12/28の週。売りたい時に売りにくい"}
+      - {kind: stat, label: "信用で買われた残り", value: "252千株", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}

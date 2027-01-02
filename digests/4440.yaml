@@ -1,0 +1,46 @@
+code: "4440"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "車の制御ソフト会社。9月に急騰したが、今期の伸びは小さい計画"
+sections:
+  company:
+    point: "車や機械を動かすソフトの受託が本業"
+    cards:
+      - kind: bars
+        label: "部門の売上"
+        unit: "億円"
+        note: "2025年9月〜2026年5月"
+        items:
+          - {name: "ソフトウェア", value: 35.9, mark: "†"}
+          - {name: "X線検査装置", value: 6.15, mark: "†"}
+      - {kind: stat, label: "ソフト部門の利益", value: "5.44億円", mark: "†", tone: good, note: "同じ9か月。会社の利益の大半"}
+      - {kind: point, tone: flat, label: "主な取引先にトヨタ自動車", note: "アイシン、オークマなども並ぶ"}
+      - {kind: point, tone: flat, label: "買収で隣の分野を足してきた", note: "検査装置・予約システム・農業機械"}
+  financials:
+    point: "利益は3倍に伸びたが、直近は減益"
+    cards:
+      - {kind: change, label: "本業の利益（営業利益）", from: 187, to: 566, unit: "百万円", mark: "✓", tone: good, note: "2023/8期 → 2025/8期"}
+      - {kind: stat, label: "自己資本比率", value: "67.3%", mark: "†", tone: good, note: "2026年5月末。借入金の科目なし"}
+      - {kind: stat, label: "手元の現金", value: "2,573百万円", mark: "†", tone: good, note: "2026年5月末。総資産の半分超"}
+      - {kind: point, tone: watch, label: "直近の四半期は減益", note: "台帳の機械検査の警告。12/28週"}
+  outlook:
+    point: "今期の伸びは小さい計画。人手が課題"
+    cards:
+      - {kind: change, label: "中期計画の営業利益", from: 609, to: 660, unit: "百万円", mark: "†", tone: good, note: "2027/8期の目標を上方修正"}
+      - {kind: point, tone: watch, label: "今期の経常利益は1%増の計画", note: "10/9の報道。次の決算は1/12予定"}
+      - {kind: point, tone: good, label: "ロボット検証で協業を開始", note: "9/10発表。利益への影響額は不明"}
+      - {kind: point, tone: watch, label: "EV関連の中止で先が不透明", note: "会社が7月の決算で説明"}
+      - {kind: point, tone: watch, label: "技術者が足りない", note: "会社が長期のリスクと説明"}
+  price:
+    point: "9月に話題で急騰し、その後に下げた"
+    cards:
+      - kind: bars
+        label: "株価の動き（終値）"
+        unit: "円"
+        note: "最後は年末の12/28週"
+        items:
+          - {name: "8/27", value: 1203, mark: "✓"}
+          - {name: "9/10", value: 2570, mark: "✓"}
+          - {name: "12/28週", value: 1526, mark: "✓"}
+      - {kind: stat, label: "信用倍率", value: "4.56倍", mark: "※", tone: watch, note: "12/25時点。将来の売り圧力"}
+      - {kind: point, tone: watch, label: "業績より話題で買われた面", note: "自動運転・ロボット関連として"}

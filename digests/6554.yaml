@@ -1,0 +1,33 @@
+code: "6554"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "利益が伸びる技術者派遣。株の取引の少なさが弱点"
+sections:
+  company:
+    point: "技術者を企業に派遣して稼ぐ会社"
+    cards:
+      - {kind: stat, label: "派遣・請負の売上", value: "9割超", note: "売上に占める割合"}
+      - {kind: stat, label: "在籍する技術者", value: "2,302人", note: "2026年6月末時点"}
+      - {kind: share, label: "技術者の稼働率", value: 93.9, note: "2026年6月までの9か月"}
+      - {kind: stat, label: "派遣の単価", value: "+4.2%", tone: good, note: "前年の同じ期と比べて"}
+  financials:
+    point: "直近は増益が続き、財務も安定"
+    cards:
+      - {kind: change, label: "1年間の営業利益", from: 829, to: 1212, unit: "百万円", mark: "✓", tone: good, note: "2024/9期 → 2025/9期"}
+      - {kind: stat, label: "次の期も営業増益", value: "+22.9%", tone: good, note: "2026/9期。11/17の報道"}
+      - {kind: stat, label: "自己資本比率", value: "62.9%", mark: "✓", tone: good, note: "2025年9月末時点"}
+      - {kind: change, label: "手元に残ったお金", from: 521, to: 769, unit: "百万円", mark: "✓", tone: good, note: "2024/9期 → 2025/9期"}
+  outlook:
+    point: "今期も増益予想。人件費と稼働率が鍵"
+    cards:
+      - {kind: stat, label: "今期の経常利益予想", value: "20%増", tone: good, note: "11/13の報道"}
+      - {kind: stat, label: "新卒の技術者", value: "265人", note: "2026年4月入社。研修中は稼働減"}
+      - {kind: point, tone: good, label: "技術者不足で需要は続く", note: "会社の見方"}
+      - {kind: point, tone: watch, label: "報酬の引き上げで費用増", note: "派遣単価の上昇で補えるか"}
+  price:
+    point: "年末は高値圏。ただ取引がとても少ない"
+    cards:
+      - {kind: change, label: "6月の安値からの戻り", from: 946, to: 1179, unit: "円", mark: "✓", tone: good, note: "6/4 → 12月末"}
+      - {kind: stat, label: "1日の売買代金", value: "約13百万円", mark: "※", tone: bad, note: "9月時点の平均。売買しにくい"}
+      - {kind: stat, label: "借金で買われた株", value: "309.9千株", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}
+      - {kind: share, label: "社長の議決権", value: 50.83, note: "2025/9末。出回る株が少ない一因か"}

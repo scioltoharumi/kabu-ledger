@@ -1,0 +1,66 @@
+code: "4382"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "将棋AIから業務支援とセキュリティへ。今期は営業増益の計画"
+sections:
+  company:
+    point: "AIの業務支援と、セキュリティの2本柱"
+    cards:
+      - {kind: share, label: "継続課金の売上", value: 72.2, mark: "※", note: "売上に占める割合。5〜7月期"}
+      - kind: bars
+        label: "部門の売上"
+        unit: "百万円"
+        note: "5〜7月期。AI支援に将棋も含む"
+        items:
+          - {name: "AI支援", value: 935, mark: "※"}
+          - {name: "セキュリティ", value: 709, mark: "※"}
+      - kind: bars
+        label: "部門の利益"
+        unit: "百万円"
+        note: "5〜7月期。全社の費用を引く前"
+        items:
+          - {name: "AI支援", value: 234, mark: "※"}
+          - {name: "セキュリティ", value: 272, mark: "※"}
+  financials:
+    point: "前期は黒字に。ただし一時益も入る"
+    cards:
+      - kind: bars
+        label: "最終的な利益（純利益）"
+        unit: "百万円"
+        note: "前期は子会社株の売却益を含む"
+        items:
+          - {name: "2024/4期", value: -1134, mark: "✓"}
+          - {name: "2025/4期", value: -177, mark: "✓"}
+          - {name: "2026/4期", value: 376, mark: "✓"}
+      - {kind: change, label: "本業の利益（営業利益）", from: 306, to: 523, unit: "百万円", mark: "✓", tone: good, note: "2025/4期 → 2026/4期"}
+      - {kind: stat, label: "自己資本比率", value: "68.3%", mark: "※", tone: good, note: "2026年7月末。高いほど安全"}
+      - {kind: point, tone: watch, label: "株の数が約17%増えた", note: "株式交換で1株の取り分が薄まる"}
+  outlook:
+    point: "企業向けAIが伸び、将棋などは横ばい"
+    cards:
+      - kind: bars
+        label: "売上の伸び（前年同期比）"
+        unit: "%"
+        note: "5〜7月期"
+        items:
+          - {name: "企業向けAI", value: 101.3, mark: "※"}
+          - {name: "将棋など", value: 0.6, mark: "※"}
+          - {name: "セキュリティ", value: 0.3, mark: "※"}
+      - {kind: change, label: "今期の営業利益の計画", from: 523, to: 800, unit: "百万円", mark: "✓", tone: good, note: "2026/4期実績 → 2027/4期計画"}
+      - {kind: point, tone: good, label: "上期の経常利益は44%増", note: "12/11の報道。数値は台帳に未取込"}
+      - {kind: point, tone: watch, label: "買収の費用が利益を削る", note: "買収を続ける限りかかる"}
+      - {kind: point, tone: watch, label: "外部AIの値上げに弱い可能性", note: "原価にAIの利用料が乗る"}
+  price:
+    point: "10月に急騰し、その後に大きく下げた"
+    cards:
+      - kind: bars
+        label: "株価の動き（週末の終値）"
+        unit: "円"
+        note: "最後は年末の12/28週"
+        items:
+          - {name: "9/28週", value: 854, mark: "✓"}
+          - {name: "10/12週", value: 1754, mark: "✓"}
+          - {name: "12/7週", value: 674, mark: "✓"}
+          - {name: "12/28週", value: 831, mark: "✓"}
+      - {kind: stat, label: "信用倍率", value: "2.84倍", mark: "※", tone: flat, note: "12/25時点。買い残÷売り残"}
+      - {kind: point, tone: watch, label: "急騰の材料は特定できていない", note: "10月の上げ。会社の開示は見出しに無い"}

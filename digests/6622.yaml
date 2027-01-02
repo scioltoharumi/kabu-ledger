@@ -1,0 +1,63 @@
+code: "6622"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "受注残が売上の6倍の速さで増えた。半導体の波をかぶる点が論点"
+sections:
+  company:
+    point: "変圧器など電力設備が利益の柱"
+    cards:
+      - kind: bars
+        label: "営業利益の内訳"
+        unit: "百万円"
+        note: "2026/3期。会社の決算短信"
+        items:
+          - {name: "受変電・蓄電池", value: 14165}
+          - {name: "半導体向け電源等", value: 7422}
+          - {name: "溶接ロボット等", value: 1971}
+      - kind: bars
+        label: "大形変圧器の増産計画"
+        unit: "倍"
+        note: "工場の生産能力が供給の上限"
+        items:
+          - {name: "2026年度", value: 1.2}
+          - {name: "2027年度", value: 1.5}
+          - {name: "2029年度", value: 2.0}
+  financials:
+    point: "受注残が急増。現金の出入りは荒い"
+    cards:
+      - kind: bars
+        label: "受注残は売上より速く増加"
+        unit: "%"
+        note: "2026/3期の前期比"
+        items:
+          - {name: "受注残高", value: 30.7}
+          - {name: "売上高", value: 5.0}
+      - {kind: change, label: "営業利益率", from: 7.14, to: 7.90, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: stat, label: "自己資本比率", value: "48.1%", mark: "✓", tone: good, note: "2026/3期。3期ほぼ横ばい"}
+      - kind: bars
+        label: "投資の後に残った現金"
+        unit: "百万円"
+        items:
+          - {name: "2024/3期", value: -19557, mark: "✓"}
+          - {name: "2025/3期", value: 14409, mark: "✓"}
+          - {name: "2026/3期", value: -5898, mark: "✓"}
+  outlook:
+    point: "10月に上方修正。半導体の波に注意"
+    cards:
+      - {kind: stat, label: "今期の経常利益の見通し", value: "20%上方修正", tone: good, note: "10/29時点。報道の見出しによる"}
+      - kind: bars
+        label: "受注残を伸ばしたのは半導体"
+        unit: "%"
+        note: "2026/3期の前期比"
+        items:
+          - {name: "半導体向け等", value: 88.7}
+          - {name: "受変電・蓄電池", value: 20.6}
+      - {kind: point, tone: watch, label: "増産で品薄が緩むかも", note: "2029年度に能力2倍の計画"}
+      - {kind: point, tone: watch, label: "電気工事会社より低い利益率", note: "7.90%✓。工事会社は11〜12%✓"}
+  price:
+    point: "年末は上げたが、信用買いが重い"
+    cards:
+      - {kind: change, label: "年末の値動き", from: 2360, to: 2522, unit: "円", mark: "✓", tone: good, note: "12/28の週。分割後の株価"}
+      - {kind: stat, label: "信用倍率", value: "27.88倍", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}
+      - {kind: share, label: "1年の高値と比べた株価", value: 66.2, note: "8/31時点。分割前どうしの比較"}
+      - {kind: point, tone: watch, label: "昔の株価と直接比べない", note: "10/1に1株を5株に分割"}

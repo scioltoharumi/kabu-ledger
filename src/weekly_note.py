@@ -445,6 +445,25 @@ def _collect_all(week: str) -> dict:
             "stocks": stocks}
 
 
+# 一筆の上限（字）。文章だらけの週次にしないための関門（2027-01-02 マスター指示）。
+LIMITS = {"summary": 40, "interpretation": 120, "next_week": 30}
+
+
+def note_too_long(note: dict) -> list[str]:
+    """一言・解釈（合計）・次週に見ること（1点ごと）の上限を超えたものを返す。"""
+    out = []
+    n = len(str(note.get("summary") or "").strip())
+    if n > LIMITS["summary"]:
+        out.append(f"summary が {n}字（上限 {LIMITS['summary']}字）")
+    n = sum(len(str(x).strip()) for x in note.get("interpretation") or [])
+    if n > LIMITS["interpretation"]:
+        out.append(f"interpretation が合計 {n}字（上限 {LIMITS['interpretation']}字）")
+    for x in note.get("next_week") or []:
+        if len(str(x).strip()) > LIMITS["next_week"]:
+            out.append(f"next_week が {len(str(x).strip())}字（上限 {LIMITS['next_week']}字）: {x}")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="週次追記の機械化（--collect で計測、--write で一筆と合成して挿入）")
@@ -513,6 +532,14 @@ def main(argv: list[str] | None = None) -> int:
     if missing:
         for m in missing:
             print(m, file=sys.stderr)
+        return 2
+
+    long = [f"{names.get(c, c)}（{c}）: {m}" for c in sorted(stock_notes)
+            for m in note_too_long(stock_notes[c] or {})]
+    if long:
+        print("一筆が長すぎる（何も書いていない）。短く言い切ってから流し直す", file=sys.stderr)
+        for m in long:
+            print("  " + m, file=sys.stderr)
         return 2
 
     today = date.today()

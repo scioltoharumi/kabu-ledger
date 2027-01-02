@@ -1,0 +1,50 @@
+code: "6027"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "売上も利益も拡大中。買収を除いた伸びが論点"
+sections:
+  company:
+    point: "電子契約と弁護士向け支援が二本柱"
+    cards:
+      - kind: bars
+        label: "売上はほぼ半分ずつ"
+        unit: "百万円"
+        note: "2026年4〜6月"
+        items:
+          - {name: "電子契約", value: 2508, mark: "※"}
+          - {name: "弁護士支援", value: 2329, mark: "※"}
+      - kind: bars
+        label: "利益は電子契約が大きい"
+        unit: "百万円"
+        note: "2026年4〜6月。全社費用を引く前"
+        items:
+          - {name: "電子契約", value: 949, mark: "※"}
+          - {name: "弁護士支援", value: 521, mark: "※"}
+      - {kind: stat, label: "登録している弁護士", value: "30,501人", mark: "※", note: "2026年6月末時点"}
+  financials:
+    point: "利益は大きく増え、買収で借入も増えた"
+    cards:
+      - {kind: change, label: "1年間の営業利益", from: 1389, to: 2204, unit: "百万円", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: stat, label: "本業で得た現金", value: "16.2億円", mark: "✓", tone: good, note: "2026/3期"}
+      - kind: bars
+        label: "自己資本比率は低下"
+        unit: "%"
+        note: "2026年。買収のため借入が増えた"
+        items:
+          - {name: "3月末", value: 53.2, mark: "✓"}
+          - {name: "6月末", value: 44.2, mark: "※"}
+      - {kind: change, label: "のれん", from: 804, to: 3798, unit: "百万円", mark: "※", tone: watch, note: "買収の上乗せ代金。3月→6月末"}
+  outlook:
+    point: "増益の計画。買収頼みと規制に注意"
+    cards:
+      - {kind: change, label: "営業利益の計画", from: 2204, to: 3000, unit: "百万円", mark: "✓", tone: good, note: "2026/3期 → 2027/3期の計画"}
+      - {kind: stat, label: "上期の経常利益", value: "31%増", tone: good, note: "4〜9月。11/11の報道"}
+      - {kind: stat, label: "法務AIの年換算収入", value: "10億円突破", tone: good, note: "11/11の会社発表"}
+      - {kind: point, tone: watch, label: "増収の約3分の1は買収分", note: "4〜6月期※。未照合の読み取り"}
+      - {kind: point, tone: watch, label: "AIと弁護士法の線引き", note: "検討中。追い風にも逆風にもなる"}
+  price:
+    point: "8月に急騰し、9月の高値から下げた"
+    cards:
+      - {kind: change, label: "8月の急騰", from: 2388, to: 5140, unit: "円", mark: "✓", tone: good, note: "8/7 → 8/27"}
+      - {kind: change, label: "9月からの下げ", from: 5650, to: 4210, unit: "円", mark: "✓", tone: bad, note: "9/18 → 12月末"}
+      - {kind: stat, label: "信用倍率", value: "1.74倍", mark: "※", tone: flat, note: "12/25時点。買い残は売り残の何倍か"}

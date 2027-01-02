@@ -95,6 +95,38 @@ overflow-wrap:anywhere}
 .chg-pos{color:var(--pos)}
 .chg-neg{color:var(--neg)}
 
+/* 図の札（digests/）。文章の代わりに節の先頭へ置く */
+.dg-point-line{font-size:1.08rem;font-weight:700;line-height:1.55;margin:.2rem 0 .8rem}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:0 0 1rem}
+.dg-c{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.7rem .85rem;min-width:0}
+.dg-3{grid-template-columns:repeat(3,1fr)}.dg-3 .dg-c{padding:.55rem .6rem}.dg-3 .dg-v{font-size:1.2rem}
+.dg-lead{margin-top:0}
+.dg-wide,.dg-point{grid-column:1/-1}
+.dg-l{font-size:.76rem;font-weight:700;color:var(--dim);line-height:1.5}
+.dg-n{font-size:.78rem;color:var(--dim);line-height:1.5;margin-top:.15rem}
+.dg-v{font-size:1.6rem;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.dg-v small{font-size:.9rem}.dg-m{font-size:.62rem;font-weight:400;color:var(--dim);margin-left:.1rem}
+.dg-bar{height:.8rem;border-radius:4px;background:var(--soft);overflow:hidden;min-width:0}
+.dg-bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.dg-bar i.old{background:#b9b6ab}.dg-bar i.neg{background:var(--neg)}
+.dg-row{display:grid;grid-template-columns:minmax(1.4rem,auto) 1fr auto;gap:.6rem;align-items:center;font-size:.82rem;margin:.35rem 0}
+.dg-row span{min-width:1.4rem;max-width:7.5rem;line-height:1.35}.dg-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dg-bars .dg-row{grid-template-columns:5.6rem 1fr minmax(5.4rem,auto)}.dg-bars b{text-align:right}
+.dg-flow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.35rem}
+.dg-flow span{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:.25rem .6rem;font-size:.84rem;font-weight:700}
+.dg-flow i{font-style:normal;color:var(--accent)}
+.dg-v.t-good{color:var(--pos)}.dg-v.t-bad{color:var(--neg)}.dg-v.t-watch{color:var(--warn)}
+.dg-bar i.t-good{background:var(--pos)}.dg-bar i.t-bad{background:var(--neg)}.dg-bar i.t-watch{background:var(--warn)}
+.dg-point{display:flex;gap:.7rem;align-items:center;border-left:5px solid var(--rule)}
+.dg-point.t-good{border-left-color:var(--pos)}.dg-point.t-bad{border-left-color:var(--neg)}.dg-point.t-watch{border-left-color:#d79a1e}
+.dg-ic{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--soft);color:var(--dim)}
+.t-good .dg-ic{background:#e3ecf8;color:var(--pos)}.t-bad .dg-ic{background:#f7e5e1;color:var(--neg)}.t-watch .dg-ic{background:#f8ecd4;color:var(--warn)}
+.dg-pl{font-weight:700;font-size:.92rem;line-height:1.45}
+details.more{margin:.6rem 0 1.4rem;background:transparent;border-style:dashed}
+details.more>summary{font-weight:400}
+details.viz-from{margin:.3rem 0 0;border:0;background:none;padding:0}
+details.viz-from>summary{font-size:.7rem;font-weight:400}
+
 /* 銘柄カード（一覧） */
 .card{border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem;
 margin:1.1rem 0;background:var(--card);box-shadow:var(--shadow)}
@@ -235,6 +267,17 @@ padding:.6rem .8rem;border-radius:3px;font-size:.86rem;line-height:1.8;margin:.9
 .viz-bar rect,.viz-dot circle{transition:opacity .12s ease}
 .viz-bar:hover rect,.viz-dot:hover circle{opacity:.72}
 .viz-bar,.viz-dot{cursor:default}
+.viz-flow{list-style:none;margin:0;padding:0}
+.viz-flow li{position:relative;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:.5rem .8rem;margin:0 0 1.35rem;line-height:1.45}
+.viz-flow li:last-child{margin-bottom:.4rem}
+.viz-flow li:not(:last-child)::after{content:"▼";position:absolute;left:50%;bottom:-1.25rem;transform:translateX(-50%);color:var(--accent);font-size:.75rem}
+.viz-flow b{display:block;font-size:.95rem}.viz-flow span{color:var(--dim);font-size:.8rem}
+.dg-v .vm{font-size:1.5rem;vertical-align:baseline;font-weight:700}
+.viz-no{fill:#fff;font-size:20px;font-weight:700;font-family:inherit}
+.viz-ev{list-style:none;padding:0;margin:.5rem 0;font-size:.84rem;line-height:1.5}
+.viz-ev li{display:grid;grid-template-columns:1.5rem 4.6rem 1fr;gap:.35rem;margin:.25rem 0}
+.viz-ev b{width:1.35rem;height:1.35rem;border-radius:50%;background:var(--ink);color:#fff;text-align:center;font-size:.72rem;line-height:1.35rem}
+.viz-ev span:nth-child(2){color:var(--dim);font-variant-numeric:tabular-nums}
 
 /* 検証状態の記号バッジ（✓=2ソース照合済み ※=未照合参考 †=一次情報から直接）。
    意味は title 属性（ブラウザ標準 tooltip）と about.html の凡例が持つ。
@@ -382,7 +425,7 @@ font-size:.72rem;font-weight:700}
 .list-table tr:hover td{background:transparent}
 .viz{padding:.7rem .7rem .6rem}
 .viz figcaption{font-size:.78rem}
-.viz-tick{font-size:15px}.viz-value{font-size:16px}
+.viz-tick{font-size:18px}.viz-value{font-size:22px}
 .site-in{padding:.45rem .85rem}
 main{padding:1.1rem .85rem 3rem}
 }
@@ -540,27 +583,11 @@ border-radius:6px;padding:.7rem .9rem}
 .kb-cand .code{font-size:.72rem;color:var(--accent);font-weight:700}
 .kb-cand .nm{font-weight:700;margin:.1rem 0 .3rem}
 .kb-cand p{font-size:.78rem;color:var(--dim);margin:0;line-height:1.65}
-</style></head><body><header class="site"><div class="site-in"><a class="brand" href="index.html">銘柄調査台帳</a><nav><a href="index.html">台帳</a><a href="knowledge.html">前提知識</a><a href="data.html">データの出どころ</a><a href="about.html">読み方</a></nav></div></header><main class="wide"><h1>前提知識</h1><p class="lede">業界の構造を先に理解してから銘柄を見るための棚。</p><div class="kb-wrap"><nav class="kb-side" aria-label="前提知識の分類"><div class="kb-cat d0">方法論</div><div class="kb-cat d1">産業構造の読み方</div><a href="#kb-segment-method">どの層に利益が残るか</a><div class="kb-cat d0">産業の構造</div><div class="kb-cat d1">電力・データセンター</div><a href="#kb-dc-power-cooling">データセンターの電力と冷却</a></nav><div class="kb-main"><div class="kb-home"><h2>この棚について</h2><p>ある産業の<strong>お金の流れ・商習慣・儲けの仕組み</strong>を図で押さえるための記事集。個別の銘柄を見る前に、その業界がどう回っているかを理解しておくために書いている。数字には出所を付け、値の後ろの ※ は二次情報・未照合の参考値を表す（<a href='about.html'>読み方</a>の凡例と同じ）。</p><p>左の分類から記事を選ぶ。現在 2 記事。</p><ul class="kb-index"><li><span class="kb-crumb">方法論 › 産業構造の読み方</span><br><a href="#kb-segment-method">どの層に利益が残るか</a></li><li><span class="kb-crumb">産業の構造 › 電力・データセンター</span><br><a href="#kb-dc-power-cooling">データセンターの電力と冷却</a></li></ul></div><section class="kb-article" id="kb-dc-power-cooling"><p class="kb-crumb">産業の構造 › 電力・データセンター<span class="kb-date">作成 2026-08-30</span></p><p class="lede">AI 向けデータセンター（DC）を建てる金は、その多くが「電気を通す設備」と
+</style></head><body><header class="site"><div class="site-in"><a class="brand" href="index.html">銘柄調査台帳</a><nav><a href="index.html">台帳</a><a href="knowledge.html">前提知識</a><a href="data.html">データの出どころ</a><a href="about.html">読み方</a></nav></div></header><main class="wide"><h1>前提知識</h1><p class="lede">業界の構造を先に理解してから銘柄を見るための棚。</p><div class="kb-wrap"><nav class="kb-side" aria-label="前提知識の分類"><div class="kb-cat d0">方法論</div><div class="kb-cat d1">産業構造の読み方</div><a href="#kb-segment-method">どの層に利益が残るか</a><div class="kb-cat d0">産業の構造</div><div class="kb-cat d1">電力・データセンター</div><a href="#kb-dc-power-cooling">データセンターの電力と冷却</a></nav><div class="kb-main"><div class="kb-home"><h2>この棚について</h2><p>ある産業の<strong>お金の流れ・商習慣・儲けの仕組み</strong>を図で押さえるための記事集。個別の銘柄を見る前に、その業界がどう回っているかを理解しておくために書いている。数字には出所を付け、値の後ろの ※ は二次情報・未照合の参考値を表す（<a href='about.html'>読み方</a>の凡例と同じ）。</p><p>左の分類から記事を選ぶ。現在 2 記事。</p><ul class="kb-index"><li><span class="kb-crumb">方法論 › 産業構造の読み方</span><br><a href="#kb-segment-method">どの層に利益が残るか</a></li><li><span class="kb-crumb">産業の構造 › 電力・データセンター</span><br><a href="#kb-dc-power-cooling">データセンターの電力と冷却</a></li></ul></div><section class="kb-article" id="kb-dc-power-cooling"><p class="kb-crumb">産業の構造 › 電力・データセンター<span class="kb-date">作成 2026-08-30</span></p><h1>データセンターの電力と冷却</h1><details class="more"><summary>くわしく読む（約100字）</summary><p class="lede">AI 向けデータセンター（DC）を建てる金は、その多くが「電気を通す設備」と
 「熱を捨てる設備」に消える。この記事は、その金がどの経路を通り、誰が受け取り、
 なぜ品薄と値上げが起きるのかを図で押さえる。数字の後ろの ※ は二次情報・未照合の参考値。</p>
 
-<h2>1　なぜ AI の話が「電力の話」になるのか</h2>
-<p>AI の学習・推論に使うサーバは、従来のウェブサーバに比べてラック1本あたりの消費電力の
-桁が違う。すると、DC を設計するときの<strong>制約が入れ替わる</strong>。</p>
-<ul>
-  <li><strong>敷地の広さではなく「引き込める電力」が上限になる。</strong>
-    何kW 受電できるかで置けるサーバの数が決まる。用地があっても電気が来なければ建たない</li>
-  <li><strong>空気で冷やしきれなくなる。</strong>発熱が大きいほど、冷却方式そのものが
-    建物の設計を支配する</li>
-  <li><strong>止められない。</strong>停電しても落ちない仕組み（電池と発電機）が
-    二重三重に要る</li>
-</ul>
-<p>つまり「DC を建てる」は、実態としては<strong>変電所と冷凍機を建てて、
-その周りに箱を作る</strong>仕事に近い。国の需要見通しでも、DC の新増設に伴う
-最大需要電力は 2025年度の 47万kW から 2034年度の 616万kW へ、約13倍が見込まれている
-（下の数字はいずれも出所を末尾に付けた）。</p>
-
-<div class="kb-kpis">
+</details><h2>1　なぜ AI の話が「電力の話」になるのか</h2><p class="dg-point-line">AIの制約は土地ではなく、引き込める電気</p><div class="kb-kpis">
   <div class="kb-kpi"><div class="v">47 → 616 万kW</div>
     <div class="l">DC 新増設に伴う最大需要電力の見通し（2025→2034年度）。
     受電容量が増えるほど、変圧器・電池・発電機・冷凍機のすべてが比例して要る</div>
@@ -573,14 +600,18 @@ border-radius:6px;padding:.7rem .9rem}
     <div class="l">電気工事最大手（きんでん）の直近通期※。
     <strong>売上より利益がずっと速い</strong>のは、値上げが通っているときの典型的な形</div>
     <div class="kb-src">FY2026-03・二次情報</div></div>
-</div>
-
-<h2>2　電気はどう流れ、熱はどう捨てるか</h2>
-<p>DC の設備は、大きく<strong>「電気を運び込む経路」と「熱を運び出す経路」の2本</strong>で
-できている。設備投資はこの2本に沿って発注されるので、まずここを押さえると
-業界地図が読めるようになる。</p>
-
-<figure class="kb-figure">
+</div><details class="more"><summary>くわしく読む（約300字）</summary><p>AI の学習・推論に使うサーバは、従来のウェブサーバに比べてラック1本あたりの消費電力の
+桁が違う。すると、DC を設計するときの<strong>制約が入れ替わる</strong>。</p><ul>
+  <li><strong>敷地の広さではなく「引き込める電力」が上限になる。</strong>
+    何kW 受電できるかで置けるサーバの数が決まる。用地があっても電気が来なければ建たない</li>
+  <li><strong>空気で冷やしきれなくなる。</strong>発熱が大きいほど、冷却方式そのものが
+    建物の設計を支配する</li>
+  <li><strong>止められない。</strong>停電しても落ちない仕組み（電池と発電機）が
+    二重三重に要る</li>
+</ul><p>つまり「DC を建てる」は、実態としては<strong>変電所と冷凍機を建てて、
+その周りに箱を作る</strong>仕事に近い。国の需要見通しでも、DC の新増設に伴う
+最大需要電力は 2025年度の 47万kW から 2034年度の 616万kW へ、約13倍が見込まれている
+（下の数字はいずれも出所を末尾に付けた）。</p></details><h2>2　電気はどう流れ、熱はどう捨てるか</h2><p class="dg-point-line">発注は「電気を通す」「熱を捨てる」の2本</p><figure class="kb-figure">
   <div class="kb-fig-scroll">
   <svg viewBox="0 0 960 430" role="img" aria-label="データセンターの電気の経路と熱の経路。送電網から受変電設備、UPS、分電盤を経てサーバへ電気が届き、停電時は非常用発電機が代わる。サーバの熱は空調機または液冷を経て冷凍機、冷却塔から外気へ捨てられる">
     <defs>
@@ -652,19 +683,15 @@ border-radius:6px;padding:.7rem .9rem}
     <text x="480" y="418" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".8">サーバが使った電力は、ほぼ全量が熱になる。だから「電気を入れる能力」と「熱を捨てる能力」は必ず釣り合わせて設計する</text>
   </svg>
   </div>
-  <figcaption><strong>勘所:</strong> この2本の経路に沿って、専門のメーカーと専門の工事会社がそれぞれ張り付いている。
+  
+</figure><details class="more"><summary>くわしく読む（約300字）</summary><p>DC の設備は、大きく<strong>「電気を運び込む経路」と「熱を運び出す経路」の2本</strong>で
+できている。設備投資はこの2本に沿って発注されるので、まずここを押さえると
+業界地図が読めるようになる。</p><div><strong>勘所:</strong> この2本の経路に沿って、専門のメーカーと専門の工事会社がそれぞれ張り付いている。
   DC 1棟の発注は「箱を建てる」1件ではなく、<strong>受変電・電源・空調・冷却の各系統に分かれた
   設備工事の束</strong>として出る。だから DC が増えると、建設会社より先に電気設備・空調設備の会社の
   受注が動く。<br>
   なお業界では、施設全体の消費電力をサーバ自身の消費電力で割った値を <strong>PUE</strong> と呼び、
-  冷却などの「サーバ以外に食われる電力」の少なさを測る物差しにしている（1.0 に近いほど効率が良い）。</figcaption>
-</figure>
-
-<h2>3　1棟あたりの金は、どの順で誰に渡るか</h2>
-<p>発注は上流から下流へ、段階を踏んで流れる。日本の建設・設備業界に特有の
-<strong>重層構造</strong>がここに出る。</p>
-
-<figure class="kb-figure">
+  冷却などの「サーバ以外に食われる電力」の少なさを測る物差しにしている（1.0 に近いほど効率が良い）。</div></details><h2>3　1棟あたりの金は、どの順で誰に渡るか</h2><p class="dg-point-line">利益に効くのはゼネコンより、設備と機器</p><figure class="kb-figure">
   <div class="kb-fig-scroll">
   <svg viewBox="0 0 960 400" role="img" aria-label="データセンター事業者からゼネコン、電気設備・空調設備のサブコン、機器メーカーへと発注が流れる図。大型機器は事業者が直接指定して調達することもある">
     <defs>
@@ -725,19 +752,14 @@ border-radius:6px;padding:.7rem .9rem}
     <text x="480" y="386" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".8">金は左から右へ流れ、各段階で取り分が抜かれる。誰の取り分が大きいかは「その段階に何社いるか」でほぼ決まる</text>
   </svg>
   </div>
-  <figcaption><strong>用語:</strong> 建屋一式を請ける総合建設会社を<strong>ゼネコン</strong>、
+  
+</figure><details class="more"><summary>くわしく読む（約200字）</summary><p>発注は上流から下流へ、段階を踏んで流れる。日本の建設・設備業界に特有の
+<strong>重層構造</strong>がここに出る。</p><div><strong>用語:</strong> 建屋一式を請ける総合建設会社を<strong>ゼネコン</strong>、
   そこから電気設備・空調設備を分担して請ける専門工事会社を<strong>サブコン</strong>と呼ぶ
   （subcontractor の略。下請けだが、DC では工事金額の相当部分を占める主役級）。<br>
   <strong>勘所:</strong> DC の需要が語られるとき、真っ先に思い浮かぶのは事業者とゼネコンだが、
   金額と利益の面で効いてくるのは<strong>サブコンと機器メーカー</strong>のほうであることが多い。
-  理由は次の節。</figcaption>
-</figure>
-
-<h2>4　この業界の稼ぎ方 — 受注生産という商習慣</h2>
-<p>電力機器も設備工事も、店に並んだ物を売るのではなく<strong>契約してから作る</strong>
-（受注生産）。この一点が、決算の読み方をふつうの製造業と変えてしまう。</p>
-
-<figure class="kb-figure">
+  理由は次の節。</div></details><h2>4　この業界の稼ぎ方 — 受注生産という商習慣</h2><p class="dg-point-line">今の売上は1〜2年前の契約。見るのは受注残</p><figure class="kb-figure">
   <div class="kb-fig-scroll">
   <svg viewBox="0 0 960 330" role="img" aria-label="引き合いから受注、製造、据付・検収、保守までの時間軸。値段は受注時に決まり、受注高・受注残・売上高という3つの数字がそれぞれ別のタイミングで動く">
     <defs>
@@ -798,40 +820,15 @@ border-radius:6px;padding:.7rem .9rem}
     <text x="480" y="291" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">受注残が増え続けている＝ 作るより速く仕事が入ってきている ＝ 供給が需要に追いついていない</text>
   </svg>
   </div>
-  <figcaption><strong>ここが最大の勘所:</strong> 値段は受注の瞬間に決まり、売上はその1〜2年後に立つ。
+  
+</figure><details class="more"><summary>くわしく読む（約300字）</summary><p>電力機器も設備工事も、店に並んだ物を売るのではなく<strong>契約してから作る</strong>
+（受注生産）。この一点が、決算の読み方をふつうの製造業と変えてしまう。</p><div><strong>ここが最大の勘所:</strong> 値段は受注の瞬間に決まり、売上はその1〜2年後に立つ。
   だから<strong>今の好決算は、1〜2年前に取った契約の答え合わせ</strong>にすぎない。
   いま需要と供給がどうなっているかを映すのは、売上ではなく<strong>受注残</strong>のほうだ
   （工事会社では「手持工事高」と呼ぶ。呼び名が違うだけで中身は同じ）。<br>
   もう一点。機器は納入したら終わりではなく、20〜30年にわたる保守・部品・更新が
   納入したメーカーに紐づく。<strong>売った瞬間より、売った後のほうが長く儲かる</strong>——
-  これは同時に「他社に替えにくい」理由にもなっている。</figcaption>
-</figure>
-
-<h2>5　なぜ品薄と値上げが起きるのか</h2>
-<p>需要が増えても、供給がすぐ増えるなら値段は上がらない。値上げが通るのは
-<strong>供給の側に増やせない事情があるとき</strong>だけだ。この業界には3種類ある。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
-<tr><th>詰まっている場所</th><th>なぜ増やせないか</th><th>解けるまでの時間</th></tr>
-</thead><tbody>
-<tr><td><strong>人（工事の担い手）</strong></td>
-  <td>特別高圧の工事には資格と実績が要る。電気工事士は50歳以上が半数超・30歳未満が1割前後※で、
-  高齢化により<strong>放っておくと減る</strong>。育成は年単位</td>
-  <td><strong>長い。</strong>増やす主体も各社に分散していて、誰か1社の決断では動かない</td></tr>
-<tr><td><strong>工場（機器をつくる能力）</strong></td>
-  <td>大型変圧器は巻線・鉄心の熟練工と専用設備が要る。部材（電磁鋼板など）にも上限がある</td>
-  <td><strong>2〜3年。</strong>金を掛ければ増やせる。実際にダイヘンは大形変圧器の生産能力を
-  2029年度までに2倍にする100億円規模の投資を発表している</td></tr>
-<tr><td><strong>審査・認定</strong></td>
-  <td>電力会社や大口需要家の規格に通り、納入実績を積むまでに年数が要る</td>
-  <td><strong>長いが、顧客が方針を変えると一気に無効になる</strong></td></tr>
-</tbody></table></div>
-
-<p>だから同じ「AI DC 特需」でも、<strong>工事の会社と機器の会社では強さの質が違う</strong>。
-工事側の逼迫は人が増えないかぎり続くが、機器側の逼迫は工場が建てば緩む。
-今の値上げがどちらのタイプかを見分けることが、この業界を読む第一歩になる。</p>
-
-<div class="kb-vs">
+  これは同時に「他社に替えにくい」理由にもなっている。</div></details><h2>5　なぜ品薄と値上げが起きるのか</h2><p class="dg-point-line">「人」不足は長引き、「工場」不足は解ける</p><div class="kb-vs">
   <div class="col">
     <div class="tag">工事の会社（サブコン）</div>
     <h3>詰まっているのは「人」</h3>
@@ -853,19 +850,29 @@ border-radius:6px;padding:.7rem .9rem}
     </ul>
     <div class="q">→ 逼迫は<strong>増産が追いつけば緩む</strong>。緩む時期を予想できる</div>
   </div>
-</div>
-
-<div class="kb-note"><strong>よくある誤読:</strong> 「電力機器は品薄」と一括りにしないこと。
+</div><details class="more"><summary>くわしく読む（約600字）</summary><p>需要が増えても、供給がすぐ増えるなら値段は上がらない。値上げが通るのは
+<strong>供給の側に増やせない事情があるとき</strong>だけだ。この業界には3種類ある。</p><div class="scroll"><table class="prose-table"><thead>
+<tr><th>詰まっている場所</th><th>なぜ増やせないか</th><th>解けるまでの時間</th></tr>
+</thead><tbody>
+<tr><td><strong>人（工事の担い手）</strong></td>
+  <td>特別高圧の工事には資格と実績が要る。電気工事士は50歳以上が半数超・30歳未満が1割前後※で、
+  高齢化により<strong>放っておくと減る</strong>。育成は年単位</td>
+  <td><strong>長い。</strong>増やす主体も各社に分散していて、誰か1社の決断では動かない</td></tr>
+<tr><td><strong>工場（機器をつくる能力）</strong></td>
+  <td>大型変圧器は巻線・鉄心の熟練工と専用設備が要る。部材（電磁鋼板など）にも上限がある</td>
+  <td><strong>2〜3年。</strong>金を掛ければ増やせる。実際にダイヘンは大形変圧器の生産能力を
+  2029年度までに2倍にする100億円規模の投資を発表している</td></tr>
+<tr><td><strong>審査・認定</strong></td>
+  <td>電力会社や大口需要家の規格に通り、納入実績を積むまでに年数が要る</td>
+  <td><strong>長いが、顧客が方針を変えると一気に無効になる</strong></td></tr>
+</tbody></table></div><p>だから同じ「AI DC 特需」でも、<strong>工事の会社と機器の会社では強さの質が違う</strong>。
+工事側の逼迫は人が増えないかぎり続くが、機器側の逼迫は工場が建てば緩む。
+今の値上げがどちらのタイプかを見分けることが、この業界を読む第一歩になる。</p><div class="kb-note"><strong>よくある誤読:</strong> 「電力機器は品薄」と一括りにしないこと。
 標準仕様の小型受電設備（キュービクル）の納期は 2026年3月時点で約3〜4か月まで
 <strong>正常に戻った</strong>と報じられている※。逼迫が残っているのは
-大型・特別高圧・特殊仕様のものだ。同じ「変圧器」でも、品目によって需給がまったく違う。</div>
-
-<h2>6　日本のプレイヤーはこう並んでいる</h2>
-<p>この業界の顔ぶれには、日本特有の<strong>系列</strong>が色濃く残っている。
+大型・特別高圧・特殊仕様のものだ。同じ「変圧器」でも、品目によって需給がまったく違う。</div></details><h2>6　日本のプレイヤーはこう並んでいる</h2><p class="dg-point-line">良い層でも、専業の上場会社は少ない</p><details class="more"><summary>くわしく読む（約1,100字）</summary><p>この業界の顔ぶれには、日本特有の<strong>系列</strong>が色濃く残っている。
 電力会社が地域ごとに工事会社と機器メーカーを抱えてきた歴史があり、
-規格・実績・保守が紐づくため、価格だけでは相手を替えにくい。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
+規格・実績・保守が紐づくため、価格だけでは相手を替えにくい。</p><div class="scroll"><table class="prose-table"><thead>
 <tr><th>層</th><th>主な会社</th><th>顔ぶれの数</th><th>取り分の残りやすさ</th></tr>
 </thead><tbody>
 <tr><td><strong>建屋・土木</strong></td><td>大手ゼネコン＋中堅多数</td><td>多い</td>
@@ -898,24 +905,16 @@ border-radius:6px;padding:.7rem .9rem}
   <td>ニデック・ダイキン／海外勢 Vertiv・CoolIT ほか多数が参入中</td><td>増加中</td>
   <td><span class="kb-pill p-out">形成途上</span> 市場は急拡大の予測※だが、
   規格も勝者もまだ定まっていない</td></tr>
-</tbody></table></div>
-
-<p class="kb-crumb" style="margin-top:.8rem">
+</tbody></table></div><p class="kb-crumb" style="margin-top:.8rem">
 <strong>語の意味</strong> — <span class="kb-pill p-takes">残りやすい</span>供給者が少なく替えも効かないので値上げが通りやすい層。
 <span class="kb-pill p-pass">素通り</span>金額は通過するが競争で利益が削られる層。
 <span class="kb-pill p-open">見極め中</span>集中はしているが、海外勢や顧客の力関係で結論が出ない層。
-<span class="kb-pill p-out">形成途上</span>参入者が増えている最中で、まだ強弱が決まらない層。</p>
-
-<div class="kb-note"><strong>見落としやすい点:</strong> 良い層を見つけても、
+<span class="kb-pill p-out">形成途上</span>参入者が増えている最中で、まだ強弱が決まらない層。</p><div class="kb-note"><strong>見落としやすい点:</strong> 良い層を見つけても、
 <strong>その商売だけを手がける会社が上場しているとは限らない</strong>。
 たとえば熱源機器で国内最大手とされる会社は大手重工メーカーの子会社で、単体では株式市場に出ていない。
 UPS も液冷も、日本勢は総合電機・総合空調の一部門であることが多い。
 その場合、層としてどれだけ儲かっていても、会社全体の数字に薄まって外からは見えにくくなる。
-<strong>「儲かる層」と「その儲けを丸ごと受け取る会社」は別物</strong>だと意識しておく。</div>
-
-<h2>7　業界の体温を測る4つの数字</h2>
-<p>決算資料を開いたとき、この業界ならどこを見るか。</p>
-<ol>
+<strong>「儲かる層」と「その儲けを丸ごと受け取る会社」は別物</strong>だと意識しておく。</div></details><h2>7　業界の体温を測る4つの数字</h2><p class="dg-point-line">見るのは受注残・利益の伸び・納期・増産</p><details class="more"><summary>くわしく読む（約300字）</summary><p>決算資料を開いたとき、この業界ならどこを見るか。</p><ol>
   <li><strong>受注残（手持工事高）の前年比。</strong>いまの需給そのもの。
     増え続けていれば作るより速く仕事が入っている。売上より先に動く先行指標</li>
   <li><strong>売上の伸びと営業利益の伸びの差。</strong>売上 +6.5% に対して営業利益 +48.0%※
@@ -925,13 +924,8 @@ UPS も液冷も、日本勢は総合電機・総合空調の一部門である�
     戻っていれば緩和。品目別に見ること（大型と標準品はまったく違う）</li>
   <li><strong>増産投資の発表。</strong>供給側が「この需要は続く」と判断した証拠であり、
     同時に<strong>数年後に品薄が緩む予告</strong>でもある。両方の意味で効く</li>
-</ol>
-
-<h2>実際に測ってみると — 同じ業界でも会社ごとに違う</h2>
-<p>上の4つの数字を、実際に各社の開示（決算短信・決算補足資料）で当ててみた結果が下の表。
-<strong>「電力機器は好調」と一括りにできない</strong>ことが、はっきり出る。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
+</ol></details><h2>実際に測ってみると — 同じ業界でも会社ごとに違う</h2><p class="dg-point-line">同じ業界でも、会社ごとに勢いは違う</p><details class="more"><summary>くわしく読む（約700字）</summary><p>上の4つの数字を、実際に各社の開示（決算短信・決算補足資料）で当ててみた結果が下の表。
+<strong>「電力機器は好調」と一括りにできない</strong>ことが、はっきり出る。</p><div class="scroll"><table class="prose-table"><thead>
 <tr><th>会社</th><th>受注高</th><th>受注残高</th><th>売上高</th><th>営業利益</th><th>営業利益率</th><th>会社自身の来期計画</th></tr>
 </thead><tbody>
 <tr><td><strong>ダイヘン</strong><br><span class="kb-crumb">FY2026-03</span></td>
@@ -943,10 +937,7 @@ UPS も液冷も、日本勢は総合電機・総合空調の一部門である�
 <tr><td><strong>明電舎</strong><br><span class="kb-crumb">FY2026-03 / 直近Q1</span></td>
   <td>-6.6% → <strong>Q1 +12.4%</strong></td><td>非開示</td><td>—</td><td>—</td><td>8.31%</td>
   <td>受注 +10.3% ／ 営業利益 +21.7%</td></tr>
-</tbody></table></div>
-
-<p>同じ業界の3社で、まったく違う絵が出ている。</p>
-<ul>
+</tbody></table></div><p>同じ業界の3社で、まったく違う絵が出ている。</p><ul>
   <li><strong>ダイヘン</strong> — 受注残が売上の6倍の速さで積み上がっている。
     しかも自社で生産能力を2倍にする投資を進めながらこれ。<strong>作っても追いつかない</strong>
     状態を、数字で示している唯一の会社（ただし内訳は半導体向けの受注残 +88.7% が牽引で、
@@ -956,23 +947,14 @@ UPS も液冷も、日本勢は総合電機・総合空調の一部門である�
     「過去最高益」の見出しと、会社が見ている先行きが食い違う典型例</li>
   <li><strong>明電舎</strong> — 前期は受注が -6.6% と落ちたが、直近の四半期で +12.4%、
     電力インフラに限れば +20.9% と回復。谷を越えた可能性がある局面</li>
-</ul>
-
-<div class="kb-note"><strong>ここが「受注残を見る」ことの威力:</strong>
+</ul><div class="kb-note"><strong>ここが「受注残を見る」ことの威力:</strong>
 3社とも直近決算は増収増益で、見出しだけ読めば全部good に見える。
 だが受注残を見ると、積み上がっている会社と一巡した会社に割れる。
 <strong>売上と利益は過去の答え合わせ、受注残はこれからの予告</strong>——
-その差がそのまま出た形だ。</div>
-
-<h2>誰の利益が、いま何％増えているか</h2>
-<p>ここまで受注残と利益率を見てきたが、<strong>投資の判断でいちばん効くのは
+その差がそのまま出た形だ。</div></details><h2>誰の利益が、いま何％増えているか</h2><p class="dg-point-line">通期は全社好調、四半期では明暗が分かれる</p><details class="more"><summary>くわしく読む（約1,200字）</summary><p>ここまで受注残と利益率を見てきたが、<strong>投資の判断でいちばん効くのは
 「利益が何％増えたか」</strong>だ。利益率の水準（この業界は厚い／薄い）は
-すでに株価に入っている。動くのは、その前提が変わったときだけだ。</p>
-
-<p>そこで工事・機器の各社について、<strong>直近の四半期</strong>の営業利益を
-前年の同じ四半期と比べた。通期の数字より早く変調が出る。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
+すでに株価に入っている。動くのは、その前提が変わったときだけだ。</p><p>そこで工事・機器の各社について、<strong>直近の四半期</strong>の営業利益を
+前年の同じ四半期と比べた。通期の数字より早く変調が出る。</p><div class="scroll"><table class="prose-table"><thead>
 <tr><th>会社</th><th>直近四半期<br>（2026年4-6月）</th><th>その前<br>（2026年1-3月）</th><th>通期<br>（FY2026-03）</th><th>会社の来期計画</th></tr>
 </thead><tbody>
 <tr><td><strong>きんでん</strong><br><span class="kb-crumb">電気工事</span></td>
@@ -987,13 +969,9 @@ UPS も液冷も、日本勢は総合電機・総合空調の一部門である�
   <td><strong>-16.2%</strong></td><td><strong>-24.7%</strong></td><td>+47.3%</td><td>+4.7%</td></tr>
 <tr><td><strong>東光高岳</strong><br><span class="kb-crumb">電力機器</span></td>
   <td>—</td><td>—</td><td>+60.2%</td><td>+2.4%</td></tr>
-</tbody></table></div>
-
-<p><strong>通期だけを見ていたら、まったく違う結論になる。</strong>
+</tbody></table></div><p><strong>通期だけを見ていたら、まったく違う結論になる。</strong>
 FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
-だが四半期に降りると、加速している会社と、すでにマイナスに転じた会社に割れている。</p>
-
-<ul>
+だが四半期に降りると、加速している会社と、すでにマイナスに転じた会社に割れている。</p><ul>
   <li><strong>加速している</strong> — きんでん（+26.5% → +89.0%）。
     しかも会社の来期計画は +7.5% と控えめで、四半期の実績がそれを大きく超えている</li>
   <li><strong>先行指標が強い</strong> — ダイヘン。営業利益 +29.0% に加えて
@@ -1004,37 +982,23 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
   <li><strong>すでに減益</strong> — 高砂熱学工業。<strong>2四半期続けて前年割れ</strong>
     （-24.7%、-16.2%）。通期は +47.3% の大幅増益だが、それは前半で稼いだ分で、
     勢いは半年前に止まっている</li>
-</ul>
-
-<div class="kb-note"><strong>この業界を見るときの実務的な結論:</strong>
+</ul><div class="kb-note"><strong>この業界を見るときの実務的な結論:</strong>
 決算の見出しは通期を語る。「過去最高益」「大幅増益」はどれも本当だ。
 だが<strong>そこから四半期に降りないと、勢いが続いているのか終わったのかは見えない</strong>。
 そして会社自身の来期計画が、好決算の直後に横ばい（+2.4%、+1.6%、+4.7%）で出ているなら、
 それは会社が「ここまで」と見ている合図として、見出しより重い。<br>
 逆に、計画が控えめなのに四半期がそれを大きく超えている会社（+7.5% 計画に対し +89% 実績）は、
-計画そのものが保守的という読み方ができる。</div>
-
-<p>参考までに利益率の水準も並べておく。工事のほうが3〜4ポイント厚いが、
-<strong>これは構造の説明であって、これから何が起きるかの説明ではない</strong>。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
+計画そのものが保守的という読み方ができる。</div><p>参考までに利益率の水準も並べておく。工事のほうが3〜4ポイント厚いが、
+<strong>これは構造の説明であって、これから何が起きるかの説明ではない</strong>。</p><div class="scroll"><table class="prose-table"><thead>
 <tr><th>層</th><th>営業利益率（FY2026-03）</th></tr>
 </thead><tbody>
 <tr><td><strong>工事</strong>（サブコン）</td>
   <td>きんでん 12.02% ／ クラフティア 11.47% ／ 高砂熱学 11.26% ／ 関電工 11.20%</td></tr>
 <tr><td><strong>機器</strong>（メーカー）</td>
   <td>東光高岳 8.71% ／ 明電舎 8.31% ／ ダイヘン 7.90%</td></tr>
-</tbody></table></div>
-
-<p>工事側の4社は前期 8.5%前後から揃って上昇しており、個社ではなく層の構造として
+</tbody></table></div><p>工事側の4社は前期 8.5%前後から揃って上昇しており、個社ではなく層の構造として
 値上げが通ったことを示している。ただし<strong>その値上げが一巡したかどうかは、
-利益率ではなく上の四半期の伸びに出る</strong>。</p>
-
-<h2>8　この逼迫はいつ、どう緩むか</h2>
-<p>需要ではなく供給を見ていると、変化の時期をあらかじめカレンダーに置ける。
-いま効いている要因は3つあり、うち2つには<strong>期限がある</strong>。</p>
-
-<figure class="kb-figure">
+利益率ではなく上の四半期の伸びに出る</strong>。</p></details><h2>8　この逼迫はいつ、どう緩むか</h2><p class="dg-point-line">駆け込みは期限つき、品薄は増産で緩む</p><figure class="kb-figure">
   <div class="kb-fig-scroll">
   <svg viewBox="0 0 960 300" role="img" aria-label="2026年から2030年の時間軸。2026年4月の省エネ基準改定、2027年3月のPCB処分期限という制度要因と、2027年度末1.5倍・2029年度末2.0倍という生産能力増強の節目が並ぶ">
     <defs>
@@ -1083,15 +1047,13 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
     <text x="50" y="290" font-size="12" fill="currentColor" opacity=".75">※ 制度要因（上）は一過性の山をつくる。構造需要（DC・再エネ）と混ぜて数えないこと</text>
   </svg>
   </div>
-  <figcaption><strong>読み方:</strong> いま起きている品薄には、性格の違う3つの要因が重なっている——
+  
+</figure><details class="more"><summary>くわしく読む（約200字）</summary><p>需要ではなく供給を見ていると、変化の時期をあらかじめカレンダーに置ける。
+いま効いている要因は3つあり、うち2つには<strong>期限がある</strong>。</p><div><strong>読み方:</strong> いま起きている品薄には、性格の違う3つの要因が重なっている——
   ①DC と再エネによる<strong>構造的な</strong>増加、②省エネ基準の改定と PCB 処分期限による
   <strong>期限つきの</strong>駆け込み、③それに追いつけていない生産能力。
   ②は 2027年3月で一巡し、③は増産計画の節目で解消に向かう。
-  この3つを分けて数えないと、一時的な山を構造的な成長と取り違える。</figcaption>
-</figure>
-
-<h2>まとめ — この業界を見るときの5つの勘所</h2>
-<ol>
+  この3つを分けて数えないと、一時的な山を構造的な成長と取り違える。</div></details><h2>まとめ — この業界を見るときの5つの勘所</h2><p class="dg-point-line">受注残と、人か工場かを見て、個社へ降りる</p><details class="more"><summary>くわしく読む（約500字）</summary><ol>
   <li><strong>DC の投資は「電気を通す」と「熱を捨てる」の2本の経路に沿って発注される。</strong>
     建屋より設備、設備より機器のほうが利益が濃いことがある</li>
   <li><strong>受注生産なので、今の売上は1〜2年前の契約の結果。</strong>
@@ -1112,10 +1074,7 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
     水準はすでに株価に入っている。しかも通期では全社が増益に見えるので、
     <strong>四半期の前年同期比まで降りないと勢いの向きが分からない</strong>——
     この業界では、通期 +47% の会社が直近2四半期は減益、ということが実際に起きている</li>
-</ol>
-
-<h2>出典</h2>
-<ul class="kb-srcs">
+</ol></details><h2>出典</h2><details class="more"><summary>くわしく読む（約900字）</summary><ul class="kb-srcs">
   <li>DC 新増設に伴う最大需要電力（一次情報）:
     <a href="https://www.meti.go.jp/shingikai/enecho/denryoku_gas/denryoku_gas/pdf/085_06_00.pdf" rel="noopener">資源エネルギー庁／OCCTO 資料</a>（2026-08-28 取得）</li>
   <li>大形変圧器の生産能力増強（一次情報・会社発表）:
@@ -1150,16 +1109,11 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
   <li>UPS の国内シェア（会社発表）:
     <a href="https://www.mitsubishielectric.co.jp/service/melups/feature/melups/point01.html" rel="noopener">三菱電機</a>（2026-08-30 取得）</li>
   <li>電気工事士の年齢構成・工事会社の業績※は、電気設備工事業の業界資料および各社決算による</li>
-</ul>
-</section><section class="kb-article" id="kb-segment-method"><p class="kb-crumb">方法論 › 産業構造の読み方<span class="kb-date">作成 2026-08-30</span></p><p class="lede">ある産業が伸びているとき、そのお金は関わった全員に等しく配られるわけではない。
+</ul></details></section><section class="kb-article" id="kb-segment-method"><p class="kb-crumb">方法論 › 産業構造の読み方<span class="kb-date">作成 2026-08-30</span></p><h1>どの層に利益が残るか</h1><details class="more"><summary>くわしく読む（約100字）</summary><p class="lede">ある産業が伸びているとき、そのお金は関わった全員に等しく配られるわけではない。
 金は川のように上流から下流へ流れ、<strong>ある段階では大きく抜かれ、ある段階では素通りする</strong>。
 どこで抜かれるのかを見分ける考え方をまとめる。産業を問わず使える。</p>
 
-<h2>利益が残る場所を決める3つの要素</h2>
-<p>ある段階（以下「層」と呼ぶ）にどれだけ利益が残るかは、
-おおよそ次の掛け算で決まる。</p>
-
-<div class="kb-eq">
+</details><h2>利益が残る場所を決める3つの要素</h2><p class="dg-point-line">利益は「需要 × 少なさ × 替えにくさ」</p><div class="kb-eq">
   <div class="term">
     <div class="t-name">需要の伸び</div>
     <div class="t-desc">その産業にどれだけ<br>金が流れ込むか</div>
@@ -1174,19 +1128,13 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
     <div class="t-name">替えにくさ</div>
     <div class="t-desc">安い相手に乗り換えられるか。<br>資格・規格・実績・保守が縛る</div>
   </div>
-</div>
-
-<p>3つのうち、<strong>需要の伸びはどの層にも共通で効く</strong>。
+</div><details class="more"><summary>くわしく読む（約200字）</summary><p>ある段階（以下「層」と呼ぶ）にどれだけ利益が残るかは、
+おおよそ次の掛け算で決まる。</p><p>3つのうち、<strong>需要の伸びはどの層にも共通で効く</strong>。
 「AI が伸びる」「電力が足りない」は誰でも知っていて、その情報からは差がつかない。
 差がつくのは右の2つ——しかもこの2つは、将来の予想ではなく
 <strong>今この瞬間に数えられる事実</strong>だ。何社いるかは数えられるし、
-替えにくさは資格制度や契約の形を見れば分かる。</p>
-
-<p>だから産業を読むときは、需要の大きさを当てにいくのではなく、
-<strong>その金がどの層で止まるかを数えにいく</strong>ほうが確度が高い。</p>
-
-<h2>5つの手順</h2>
-<ol>
+替えにくさは資格制度や契約の形を見れば分かる。</p><p>だから産業を読むときは、需要の大きさを当てにいくのではなく、
+<strong>その金がどの層で止まるかを数えにいく</strong>ほうが確度が高い。</p></details><h2>5つの手順</h2><p class="dg-point-line">需要→層→社数→替えにくさ→答え合わせ</p><details class="more"><summary>くわしく読む（約400字）</summary><ol>
   <li><strong>需要が数字として出ているか確かめる（門番）。</strong>
     「伸びるらしい」ではなく、誰かの受注残・設備投資計画・官庁の見通しに
     <strong>金額や数量として</strong>出ているか。出ていなければ、その先は調べない</li>
@@ -1202,19 +1150,12 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
   <li><strong>数字で答え合わせをする。</strong>
     同じ層の会社が、実際に<strong>利益を何％増やしているか</strong>。
     層の見立てが正しければ、その層の複数社で同時に利益が伸びる（下の節）</li>
-</ol>
-
-<h2>「利益率の高さ」より「利益の伸び」を見る</h2>
-<p>層を比べるとき、利益率（売上に対する利益の割合）の水準を並べたくなる。
+</ol></details><h2>「利益率の高さ」より「利益の伸び」を見る</h2><p class="dg-point-line">見るのは利益率の高さより、利益の伸び</p><details class="more"><summary>くわしく読む（約700字）</summary><p>層を比べるとき、利益率（売上に対する利益の割合）の水準を並べたくなる。
 だが<strong>投資の判断に効くのは水準ではなく伸び</strong>だ。
 利益率8%の会社が利益を30%増やすほうが、利益率12%で横ばいの会社より、
-はるかに大きく評価が変わる。</p>
-
-<p>理由は単純で、<strong>今の利益率はすでに値段に入っている</strong>から。
+はるかに大きく評価が変わる。</p><p>理由は単純で、<strong>今の利益率はすでに値段に入っている</strong>から。
 「この業界は利益率が高い」という事実は誰でも知っていて、株価はそれを織り込んで付いている。
-動くのは、その前提が<strong>変わったとき</strong>——つまり利益が想定より増えたときだ。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
+動くのは、その前提が<strong>変わったとき</strong>——つまり利益が想定より増えたときだ。</p><div class="scroll"><table class="prose-table"><thead>
 <tr><th>見る数字</th><th>何が分かるか</th><th>使い方</th></tr>
 </thead><tbody>
 <tr><td><strong>利益率の水準</strong></td>
@@ -1229,24 +1170,14 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
 <tr><td><strong>受注残の伸び</strong></td>
   <td>これから利益になる仕事の量</td>
   <td>受注生産の業界では、利益より先に動く先行指標</td></tr>
-</tbody></table></div>
-
-<p><strong>特に効くのが「直近四半期の前年同期比」と「通期の伸び」の食い違い</strong>だ。
+</tbody></table></div><p><strong>特に効くのが「直近四半期の前年同期比」と「通期の伸び」の食い違い</strong>だ。
 通期で大幅増益でも、直近の四半期がマイナスに転じていれば、勢いはもう終わっている。
-決算の見出しは通期を語るので、四半期に降りないとこの変化は見えない。</p>
-
-<div class="kb-note"><strong>会社計画の読み方:</strong> 計画をそのまま将来の姿として受け取らない。
+決算の見出しは通期を語るので、四半期に降りないとこの変化は見えない。</p><div class="kb-note"><strong>会社計画の読み方:</strong> 計画をそのまま将来の姿として受け取らない。
 保守的に出す会社では、期初計画 +7% に対して第1四半期が +89% ということが実際に起こる。
 逆に、<strong>好決算の直後に会社自身が横ばい計画を出しているなら、それは会社が
-「ここまで」と見ている合図</strong>で、見出しの好業績より重い。</p>
-</div>
-
-<h2>供給が詰まる場所は、数種類しかない</h2>
-<p>「なぜ増やせないのか」の理由は産業ごとにバラバラに見えて、
+「ここまで」と見ている合図</strong>で、見出しの好業績より重い。</p></details><h2>供給が詰まる場所は、数種類しかない</h2><p class="dg-point-line">詰まりの種類で、強さの続く期間が決まる</p><details class="more"><summary>くわしく読む（約500字）</summary><p>「なぜ増やせないのか」の理由は産業ごとにバラバラに見えて、
 実は数パターンに収まる。そして<strong>パターンごとに、詰まりが解けるまでの時間が違う</strong>。
-これが強さの持続時間を決める。</p>
-
-<div class="scroll"><table class="prose-table"><thead>
+これが強さの持続時間を決める。</p><div class="scroll"><table class="prose-table"><thead>
 <tr><th>詰まる場所</th><th>なぜ増やせないか</th><th>解けるまで</th><th>例</th></tr>
 </thead><tbody>
 <tr><td><strong>人・資格</strong></td>
@@ -1273,34 +1204,21 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
   <td>業務がその仕組みに組み込まれ、乗り換えの手間が大きすぎる</td>
   <td><strong>長い</strong>。ただし技術の世代交代で飛び越えられることがある</td>
   <td>業務システム、業界データベース</td></tr>
-</tbody></table></div>
-
-<h2>「壊れる条件」を先に書く</h2>
-<p>供給の詰まりに賭ける考え方には、実務上の大きな利点がある——
+</tbody></table></div></details><h2>「壊れる条件」を先に書く</h2><p class="dg-point-line">見立てを取り下げる条件を、先に決めておく</p><details class="more"><summary>くわしく読む（約300字）</summary><p>供給の詰まりに賭ける考え方には、実務上の大きな利点がある——
 <strong>崩れ方が「供給が増える」の一種類しかない</strong>ので、
-反証の条件を前もって具体的に書けることだ。</p>
-<p>たとえば「工場が足りない」なら、増産投資が完成する年度を調べれば
+反証の条件を前もって具体的に書けることだ。</p><p>たとえば「工場が足りない」なら、増産投資が完成する年度を調べれば
 いつ緩むかの目安が立つ。「資格者が足りない」なら、資格者数の推移を追えばいい。
 需要への期待に賭けると、思ったように伸びなくても
-「まだ来ていないだけ」と言い続けられてしまい、いつ間違いを認めるべきかが決まらない。</p>
-<p>だから層ごとに、<strong>これが観測されたら見立てを取り下げる</strong>という条件を、
-観測する手段（決算のどの数字か、どの統計か）とセットで書いておく。</p>
-
-<h2>良い層と、その儲けを受け取る会社は別</h2>
-<p>層の分析まで正しくできても、最後にもう一段ある。
-<strong>その層の商売だけを手がける会社が、投資できる形で存在するとは限らない</strong>。</p>
-<ul>
+「まだ来ていないだけ」と言い続けられてしまい、いつ間違いを認めるべきかが決まらない。</p><p>だから層ごとに、<strong>これが観測されたら見立てを取り下げる</strong>という条件を、
+観測する手段（決算のどの数字か、どの統計か）とセットで書いておく。</p></details><h2>良い層と、その儲けを受け取る会社は別</h2><p class="dg-point-line">良い層でも、買える会社がないことがある</p><details class="more"><summary>くわしく読む（約200字）</summary><p>層の分析まで正しくできても、最後にもう一段ある。
+<strong>その層の商売だけを手がける会社が、投資できる形で存在するとは限らない</strong>。</p><ul>
   <li>国内最大手が<strong>大企業の一部門や非上場の子会社</strong>であることは珍しくない。
     その場合、層としてどれだけ儲かっていても、会社全体の数字に薄まって外からは見えない</li>
   <li>逆に、その事業を主力にしている会社（専業に近い会社）なら、
     層の good/bad がそのまま業績に出る</li>
   <li>複数の事業を持つ会社を見るときは、<strong>その層が全体の何割か</strong>を
     必ず確かめる。1割の事業がどれだけ好調でも、残り9割が沈めば意味がない</li>
-</ul>
-
-<h2>この考え方が向いていない場面</h2>
-<p>万能ではない。次の場合はこの枠組みでは答えが出ない。</p>
-<ul>
+</ul></details><h2>この考え方が向いていない場面</h2><p class="dg-point-line">勝者が未定の新技術には、まだ使えない</p><details class="more"><summary>くわしく読む（約200字）</summary><p>万能ではない。次の場合はこの枠組みでは答えが出ない。</p><ul>
   <li><strong>まだ勝者が決まっていない新技術。</strong>参入者が増えている最中は、
     供給者を数えても意味がない（数が増えている最中なので）。
     撤退や淘汰が始まってから見るほうがいい</li>
@@ -1309,5 +1227,4 @@ FY2026-03 の欄はどれも大幅増益で、全社が好調に見える。
   <li><strong>一社の経営の巧拙で決まる商売。</strong>この枠組みは
     「層の構造」を見るもので、個社の経営能力は測れない。
     同じ層の全社に同じ現象が出ているかを確認すると、構造か個社かを切り分けられる</li>
-</ul>
-</section></div></div><footer>集計基準日 2026-12-30／本サイトは個人の検討用であり、投資助言ではありません。売買の判断は人間が行います。数値はすべて出所と取得日を併記しています。</footer></main></body></html>
+</ul></details></section></div></div><footer>集計基準日 2026-12-30／本サイトは個人の検討用であり、投資助言ではありません。売買の判断は人間が行います。数値はすべて出所と取得日を併記しています。</footer></main></body></html>

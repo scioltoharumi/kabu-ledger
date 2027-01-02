@@ -115,6 +115,38 @@ overflow-wrap:anywhere}
 .chg-pos{color:var(--pos)}
 .chg-neg{color:var(--neg)}
 
+/* 図の札（digests/）。文章の代わりに節の先頭へ置く */
+.dg-point-line{font-size:1.08rem;font-weight:700;line-height:1.55;margin:.2rem 0 .8rem}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:0 0 1rem}
+.dg-c{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:.7rem .85rem;min-width:0}
+.dg-3{grid-template-columns:repeat(3,1fr)}.dg-3 .dg-c{padding:.55rem .6rem}.dg-3 .dg-v{font-size:1.2rem}
+.dg-lead{margin-top:0}
+.dg-wide,.dg-point{grid-column:1/-1}
+.dg-l{font-size:.76rem;font-weight:700;color:var(--dim);line-height:1.5}
+.dg-n{font-size:.78rem;color:var(--dim);line-height:1.5;margin-top:.15rem}
+.dg-v{font-size:1.6rem;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums}
+.dg-v small{font-size:.9rem}.dg-m{font-size:.62rem;font-weight:400;color:var(--dim);margin-left:.1rem}
+.dg-bar{height:.8rem;border-radius:4px;background:var(--soft);overflow:hidden;min-width:0}
+.dg-bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.dg-bar i.old{background:#b9b6ab}.dg-bar i.neg{background:var(--neg)}
+.dg-row{display:grid;grid-template-columns:minmax(1.4rem,auto) 1fr auto;gap:.6rem;align-items:center;font-size:.82rem;margin:.35rem 0}
+.dg-row span{min-width:1.4rem;max-width:7.5rem;line-height:1.35}.dg-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dg-bars .dg-row{grid-template-columns:5.6rem 1fr minmax(5.4rem,auto)}.dg-bars b{text-align:right}
+.dg-flow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:.35rem}
+.dg-flow span{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:.25rem .6rem;font-size:.84rem;font-weight:700}
+.dg-flow i{font-style:normal;color:var(--accent)}
+.dg-v.t-good{color:var(--pos)}.dg-v.t-bad{color:var(--neg)}.dg-v.t-watch{color:var(--warn)}
+.dg-bar i.t-good{background:var(--pos)}.dg-bar i.t-bad{background:var(--neg)}.dg-bar i.t-watch{background:var(--warn)}
+.dg-point{display:flex;gap:.7rem;align-items:center;border-left:5px solid var(--rule)}
+.dg-point.t-good{border-left-color:var(--pos)}.dg-point.t-bad{border-left-color:var(--neg)}.dg-point.t-watch{border-left-color:#d79a1e}
+.dg-ic{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--soft);color:var(--dim)}
+.t-good .dg-ic{background:#e3ecf8;color:var(--pos)}.t-bad .dg-ic{background:#f7e5e1;color:var(--neg)}.t-watch .dg-ic{background:#f8ecd4;color:var(--warn)}
+.dg-pl{font-weight:700;font-size:.92rem;line-height:1.45}
+details.more{margin:.6rem 0 1.4rem;background:transparent;border-style:dashed}
+details.more>summary{font-weight:400}
+details.viz-from{margin:.3rem 0 0;border:0;background:none;padding:0}
+details.viz-from>summary{font-size:.7rem;font-weight:400}
+
 /* 銘柄カード（一覧） */
 .card{border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem;
 margin:1.1rem 0;background:var(--card);box-shadow:var(--shadow)}
@@ -255,6 +287,17 @@ padding:.6rem .8rem;border-radius:3px;font-size:.86rem;line-height:1.8;margin:.9
 .viz-bar rect,.viz-dot circle{transition:opacity .12s ease}
 .viz-bar:hover rect,.viz-dot:hover circle{opacity:.72}
 .viz-bar,.viz-dot{cursor:default}
+.viz-flow{list-style:none;margin:0;padding:0}
+.viz-flow li{position:relative;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:.5rem .8rem;margin:0 0 1.35rem;line-height:1.45}
+.viz-flow li:last-child{margin-bottom:.4rem}
+.viz-flow li:not(:last-child)::after{content:"▼";position:absolute;left:50%;bottom:-1.25rem;transform:translateX(-50%);color:var(--accent);font-size:.75rem}
+.viz-flow b{display:block;font-size:.95rem}.viz-flow span{color:var(--dim);font-size:.8rem}
+.dg-v .vm{font-size:1.5rem;vertical-align:baseline;font-weight:700}
+.viz-no{fill:#fff;font-size:20px;font-weight:700;font-family:inherit}
+.viz-ev{list-style:none;padding:0;margin:.5rem 0;font-size:.84rem;line-height:1.5}
+.viz-ev li{display:grid;grid-template-columns:1.5rem 4.6rem 1fr;gap:.35rem;margin:.25rem 0}
+.viz-ev b{width:1.35rem;height:1.35rem;border-radius:50%;background:var(--ink);color:#fff;text-align:center;font-size:.72rem;line-height:1.35rem}
+.viz-ev span:nth-child(2){color:var(--dim);font-variant-numeric:tabular-nums}
 
 /* 検証状態の記号バッジ（✓=2ソース照合済み ※=未照合参考 †=一次情報から直接）。
    意味は title 属性（ブラウザ標準 tooltip）と about.html の凡例が持つ。
@@ -402,7 +445,7 @@ font-size:.72rem;font-weight:700}
 .list-table tr:hover td{background:transparent}
 .viz{padding:.7rem .7rem .6rem}
 .viz figcaption{font-size:.78rem}
-.viz-tick{font-size:15px}.viz-value{font-size:16px}
+.viz-tick{font-size:18px}.viz-value{font-size:22px}
 .site-in{padding:.45rem .85rem}
 main{padding:1.1rem .85rem 3rem}
 }

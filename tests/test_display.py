@@ -119,14 +119,14 @@ def test_render_updates_folds_older_weeks():
     assert '<details class="upd-old">' in out
     assert "それ以前の週次アップデート（2件）" in out
     # 新しい2週は details の外、古い2週は中にある
-    head, _, tail = out.partition("<details")
+    head, _, tail = out.partition('<details class="upd-old">')
     assert "2026-W34" in head and "2026-W33" in head and "2026-W32" in head
     assert "2026-W31" in tail and "2026-W30" in tail
 
 
 def test_render_updates_few_weeks_no_fold():
     out = B.render_updates(_rep_with_weeks(3), "", {})
-    assert "<details" not in out, "3件以下なら畳まない"
+    assert "upd-old" not in out, "3件以下なら週ごと畳むことはしない"
 
 
 # =============================================================================
