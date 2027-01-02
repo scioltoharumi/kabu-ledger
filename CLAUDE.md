@@ -126,7 +126,9 @@
 - `src/` 取得・検査・判定・生成（fetch_news=見出し収集・weekly_note=週次追記の機械化・
   **screen=利益の勢いと名指しの検査**）／
   `tests/` 素の python で動く test_*.py ／
-  `tools/` run_tests.py・shot.ps1・published.ps1/.py
+  `tools/` run_tests.py・shot.ps1・published.ps1/.py・
+  **sync_daicho.py=非公開の台帳（別リポジトリ kabu-daicho・Cloudflare D1）へ週次の値を送る。
+  台帳側の本人の記入（保有・損切り値・注文・メモ）はこのリポジトリに持ち込まない**
 - `.claude/skills/` intake・weekly・report・verify・kabu-ledger（決算取込）・
   estimate（フェルミ推定。週次では回さない）
 
@@ -136,7 +138,7 @@
 fetch*.py（**fetch.py と fetch_index.py は対で回す**。株価だけ進めると
   相対騰落率が算出できずテストが落ちる）
   → checks.py → score.py → screen.py（利益の勢い・名指しの前提）→ fetch_news.py
-  → weekly_note.py（機械追記＋一筆）→ build.py → push
+  → weekly_note.py（機械追記＋一筆）→ build.py → push → sync_daicho.py（非公開の台帳へ。送れなくても止めない）
 →（CI・無人）ci      : test（push・PR とも）／PR（draft 以外）はさらに automerge
               publish : site → deploy-pages → notify（ci が緑のときだけ）
 ```
