@@ -36,7 +36,10 @@ description: kabu-ledger の週次更新を最初から最後まで回す。差�
 git fetch origin main && git checkout main && git reset --hard origin/main
 ```
 
-成果は main に直接コミットする（PR は作らない）。**push が公開を起こす。**
+成果は main に直接コミットする。**push が公開を起こす。**
+main へ push できないセッション（クラウドのルーティンは作業ブランチにしか push できない）では、
+作業ブランチへ push → PR を作る → すぐ ready for review にする。テストが緑になると自動でマージされ、
+そのまま公開まで走る（CLAUDE.md「実行順」）。
 
 ## ⓪' 今週の調査対象を読む
 
