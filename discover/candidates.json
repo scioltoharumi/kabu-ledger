@@ -1,0 +1,372 @@
+{
+ "as_of": "2026-12-25",
+ "candidates": [
+  {
+   "announced": "2026-11-10",
+   "chg_3m_pct": 23.0,
+   "close": 1403.0,
+   "code": "1866",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "スタンダード",
+   "name": "北野建設",
+   "op_yoy": 81.2,
+   "period": "26.07-09",
+   "sales_yoy": 38.6,
+   "sector": "建設業",
+   "turnaround": false,
+   "vol_ratio": 1.34,
+   "vs_high_pct": 87.9
+  },
+  {
+   "announced": "2026-12-15",
+   "chg_3m_pct": 17.6,
+   "close": 3270.0,
+   "code": "212A",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "プライム",
+   "name": "フィットイージー",
+   "op_yoy": 87.2,
+   "period": "26.08-10",
+   "sales_yoy": 66.6,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.53,
+   "vs_high_pct": 95.8
+  },
+  {
+   "announced": "2026-12-10",
+   "chg_3m_pct": 40.3,
+   "close": 1841.0,
+   "code": "215A",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "グロース",
+   "name": "タイミー",
+   "op_yoy": 94.4,
+   "period": "26.08-10",
+   "sales_yoy": 22.0,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.26,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-10",
+   "chg_3m_pct": 23.5,
+   "close": 1497.0,
+   "code": "2331",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "プライム",
+   "name": "ALSOK",
+   "op_yoy": 52.3,
+   "period": "26.07-09",
+   "sales_yoy": 11.8,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.33,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-13",
+   "chg_3m_pct": 13.4,
+   "close": 2823.0,
+   "code": "3765",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "プライム",
+   "name": "ガンホー・オンライン・エンターテイメント",
+   "op_yoy": 246.8,
+   "period": "26.07-09",
+   "sales_yoy": 36.2,
+   "sector": "情報・通信業",
+   "turnaround": false,
+   "vol_ratio": 1.38,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-12",
+   "chg_3m_pct": 66.4,
+   "close": 5790.0,
+   "code": "4255",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "グロース",
+   "name": "THECOO",
+   "op_yoy": 202.0,
+   "period": "26.07-09",
+   "sales_yoy": 32.6,
+   "sector": "情報・通信業",
+   "turnaround": false,
+   "vol_ratio": 2.14,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-11",
+   "chg_3m_pct": 71.7,
+   "close": 9580.0,
+   "code": "4258",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "グロース",
+   "name": "網屋",
+   "op_yoy": 26.9,
+   "period": "26.07-09",
+   "sales_yoy": 31.2,
+   "sector": "情報・通信業",
+   "turnaround": false,
+   "vol_ratio": 1.46,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-10-29",
+   "chg_3m_pct": 190.8,
+   "close": 3400.0,
+   "code": "4498",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "グロース",
+   "name": "サイバートラスト",
+   "op_yoy": 26.7,
+   "period": "26.07-09",
+   "sales_yoy": 14.0,
+   "sector": "情報・通信業",
+   "turnaround": false,
+   "vol_ratio": 1.97,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-10-30",
+   "chg_3m_pct": 24.0,
+   "close": 3435.0,
+   "code": "4771",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "スタンダード",
+   "name": "エフアンドエム",
+   "op_yoy": 140.0,
+   "period": "26.07-09",
+   "sales_yoy": 30.9,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.81,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-04",
+   "chg_3m_pct": 134.9,
+   "close": 3605.0,
+   "code": "4847",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "プライム",
+   "name": "インテリジェント ウェイブ",
+   "op_yoy": 228.8,
+   "period": "26.07-09",
+   "sales_yoy": 23.8,
+   "sector": "情報・通信業",
+   "turnaround": false,
+   "vol_ratio": 3.3,
+   "vs_high_pct": 99.9
+  },
+  {
+   "announced": "2026-12-15",
+   "chg_3m_pct": 15.4,
+   "close": 2781.0,
+   "code": "5136",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "グロース",
+   "name": "tripla",
+   "op_yoy": 126.7,
+   "period": "26.08-10",
+   "sales_yoy": 51.8,
+   "sector": "情報・通信業",
+   "turnaround": false,
+   "vol_ratio": 1.39,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-06",
+   "chg_3m_pct": 34.9,
+   "close": 1951.0,
+   "code": "6062",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "プライム",
+   "name": "チャーム・ケア・コーポレーション",
+   "op_yoy": 39.2,
+   "period": "26.07-09",
+   "sales_yoy": 12.5,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.3,
+   "vs_high_pct": 99.2
+  },
+  {
+   "announced": "2026-10-30",
+   "chg_3m_pct": 17.3,
+   "close": 856.0,
+   "code": "6099",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "プライム",
+   "name": "エラン",
+   "op_yoy": 37.6,
+   "period": "26.07-09",
+   "sales_yoy": 11.6,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.77,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-10-15",
+   "chg_3m_pct": 104.0,
+   "close": 15650.0,
+   "code": "6532",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "プライム",
+   "name": "ベイカレント",
+   "op_yoy": 39.3,
+   "period": "26.06-08",
+   "sales_yoy": 41.5,
+   "sector": "サービス業",
+   "turnaround": false,
+   "vol_ratio": 1.36,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-04",
+   "chg_3m_pct": 15.0,
+   "close": 2045.0,
+   "code": "6809",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "プライム",
+   "name": "TOA",
+   "op_yoy": 92.4,
+   "period": "26.07-09",
+   "sales_yoy": 10.7,
+   "sector": "電気機器",
+   "turnaround": false,
+   "vol_ratio": 1.21,
+   "vs_high_pct": 100.0
+  },
+  {
+   "announced": "2026-11-10",
+   "chg_3m_pct": 16.5,
+   "close": 4370.0,
+   "code": "6820",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "◎"
+   },
+   "market": "プライム",
+   "name": "アイコム",
+   "op_yoy": 215.1,
+   "period": "26.07-09",
+   "sales_yoy": 12.1,
+   "sector": "電気機器",
+   "turnaround": false,
+   "vol_ratio": 1.54,
+   "vs_high_pct": 94.4
+  },
+  {
+   "announced": "2026-11-13",
+   "chg_3m_pct": 36.4,
+   "close": 543.0,
+   "code": "6837",
+   "date": "2026-12-25",
+   "grades": {
+    "C": "◎",
+    "N": "◎",
+    "V": "○"
+   },
+   "market": "スタンダード",
+   "name": "京写",
+   "op_yoy": 225.8,
+   "period": "26.07-09",
+   "sales_yoy": 14.2,
+   "sector": "電気機器",
+   "turnaround": false,
+   "vol_ratio": 1.3,
+   "vs_high_pct": 99.3
+  }
+ ],
+ "list_date": "20261130",
+ "passed_c": 225,
+ "scanned": 1446,
+ "sectors": [
+  "情報・通信業",
+  "電気機器",
+  "建設業",
+  "サービス業"
+ ],
+ "universe": 1503
+}
