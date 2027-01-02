@@ -77,6 +77,7 @@ python src/fetch_earnings.py                   # 決算予定日 → master.yaml
 python src/checks.py                           # FAIL → 修理枠へ。データ起因なら停止して報告
 python src/checks.py --check-links --no-git    # 落ちても止めない。前回つながった出典は27日間は飛ばす（進み具合が50件ごとに出る）
 python src/score.py
+python src/screen.py                           # 利益の勢いの警告（名指しの前提）
 python src/fetch_news.py --days 7 --codes <調査対象をカンマ区切り> --out news.json   # 調査対象なしの週は回さない
 python src/discover.py         # 新着候補の探索（約30分・無人）。件数だけ出る。失敗しても止めない
 ```
@@ -85,6 +86,9 @@ python src/discover.py         # 新着候補の探索（約30分・無人）。
 未登録の銘柄を機械で拾い、`discover/candidates.json` に書く（⑦ で台帳の「新着候補」に出る）。
 **あなたは結果を読まない・名指ししない**（1つの取得元だけの参考値。報告には件数だけ書く）。
 ページの形が変わると FAIL で止まる。そのときは直さず報告する。
+
+**取得は2〜3回に分けて流す**（全部で約20分。1コマンドにまとめると実行環境の10分の上限を超える。
+`discover.py` は単独で・裏で回してよい）。
 
 取得が丸ごと失敗した週は、そう報告して止める（値動きが先週のままなのに
 「今週の値動き」を書くとレポートが嘘になる）。
@@ -127,7 +131,9 @@ python src/weekly_note.py --collect --out facts.json
 回しても取引の無い週を書かない）。facts.json の `week` が実際に書く週キー。
 
 facts.json と news.json を読み、**あなた自身が**（エージェントを立てずに）
-notes.json を書く。**一筆を書くのは調査対象の銘柄だけ。それ以外の銘柄は `"コード": {}`（空）にする**
+notes.json を書く。形は `{"week": "<facts.json の week>", "stocks": {"コード": {…}, "コード": {}}}`
+（`stocks` の下に並べる。直下に並べると --write は何も書かずに exit 2 で止まる）。
+**一筆を書くのは調査対象の銘柄だけ。それ以外の銘柄は `"コード": {}`（空）にする**
 （空でも --write が株価・出来高・信用倍率・開示の機械の記録を挿入する。facts.json を銘柄ごとに読み込まない）。
 調査対象の銘柄は:
 
@@ -171,7 +177,7 @@ python src/weekly_note.py --write notes.json
 
 ```powershell
 python src/build.py
-python tools/run_tests.py           # 約25秒。CI と同じ全数
+python tools/run_tests.py           # 約80秒。CI と同じ全数
 git add -A ; if ($?) { git commit -m "週次更新 YYYY-Www" }
 git pull --rebase origin main ; if ($?) { git push origin main }
 ```
