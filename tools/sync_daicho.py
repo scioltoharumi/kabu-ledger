@@ -445,7 +445,7 @@ def build_payload() -> dict:
     for s in sorted(master["stocks"], key=lambda x: str(x["code"])):
         code = str(s["code"])
         excluded = not Y.is_watched(s)
-        metrics: dict = {}
+        metrics: dict = {"frozen_since": str(s.get("watch_since") or "")} if excluded else {}
         if not excluded:
             ps = price_stats(adjust(daily.get(code, []), actions.get(code, [])))
             facts = W.collect_one(code, s["name"], week)
@@ -456,8 +456,7 @@ def build_payload() -> dict:
                           "vs_high_pct": ps.get("vs_high_pct")},
                 "canslim": cs, "score": score(cs),
                 "flags": S.screen_one(code).get("flags", []),
-                "summary": (first_sentence(entries[0]["md"]) if entries and entries[0]["week"] == week else "")
-                or machine_summary(facts),
+                "note": last_note(entries),
             }
             for e in entries:
                 weekly.append({"code": code, **e,
@@ -499,12 +498,18 @@ def research_codes() -> list[str]:
     return [str(r["code"]) for r in res[0]["results"]]
 
 
-def machine_summary(facts: dict) -> str:
-    """一筆の無い週の「今週の動き」。計測だけを並べる。"""
-    if facts.get("pct") is None:
-        return ""
-    vol = str(facts.get("_volume_core") or "").split("（")[0]
-    return f"週間 {facts['pct']:+.1f}%" + (f"、出来高 {vol}※" if vol else "") + "（機械の記録のみ）"
+def last_note(entries: list[dict]) -> dict | None:
+    """いちばん新しい調査コメント（一筆）と、それを書いた週。台帳は必ず週つきで見せる。
+
+    毎週調査に選ばれていない銘柄は機械の記録だけの週が続く。その週の空欄を機械の文で
+    埋めると、いつの調査なのかが分からなくなるため、古いコメントを日付つきで出す。
+    """
+    for e in entries:                       # 新しい週が先頭
+        text = first_sentence(e["md"])
+        if text:
+            m = re.search(r"(\d{4}-\d{2}-\d{2}) 週", e["heading"])
+            return {"text": text, "week": e["week"], "day": m.group(1) if m else None}
+    return None
 
 
 def statements(p: dict, now: int) -> list[tuple[str, list]]:

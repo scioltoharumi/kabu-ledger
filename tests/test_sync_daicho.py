@@ -73,7 +73,7 @@ def test_real_data_builds_and_keeps_stamps_out():
     assert p["stocks"], "銘柄が1つも無い"
     for s in p["stocks"]:
         if s["watch"] == "excluded":
-            assert s["metrics"] == {}, f"{s['code']}: 対象外に評価を付けない"
+            assert set(s["metrics"]) <= {"frozen_since"}, f"{s['code']}: 対象外に評価を付けない（止めた日だけ送る）"
             continue
         cs = s["metrics"]["canslim"]
         assert set(cs) == set(D.ORDER)
@@ -82,10 +82,11 @@ def test_real_data_builds_and_keeps_stamps_out():
     assert all("stamp" not in w["facts"] for w in p["weekly"])
 
 
-def test_machine_summary_is_marked_as_machine():
-    s = D.machine_summary({"pct": 1.03, "_volume_core": "前週比 -4.7%（今週 1株／前週 2株）"})
-    assert s == "週間 +1.0%、出来高 前週比 -4.7%※（機械の記録のみ）", s
-    assert D.machine_summary({"pct": None}) == ""
+def test_last_note_keeps_the_week_it_was_written():
+    machine = {"heading": "2027-W01（2027-01-04 週）", "week": "2027-W01", "md": "- 株価: 週間 +1.0%"}
+    old = {"heading": "2026-W53（2026-12-28 週）", "week": "2026-W53", "md": "**小高く終えた週。**\n\n- 株価: …"}
+    assert D.last_note([machine, old]) == {"text": "小高く終えた週。", "week": "2026-W53", "day": "2026-12-28"}
+    assert D.last_note([machine]) is None
 
 
 def test_writes_only_auto_tables():
