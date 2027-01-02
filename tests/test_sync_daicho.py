@@ -93,7 +93,7 @@ def test_writes_only_auto_tables():
     p = {"stocks": [{"code": "1", "name": "n", "market": "", "sector": "", "watch": "active",
                      "watch_reason": "", "public_url": "", "metrics": {}}],
          "weekly": [{"code": "1", "heading": "h", "week": "2026-W01", "md": "", "facts": {}}],
-         "market": {}, "rules": {}, "labels": {}, "order": [], "week": "2026-W01"}
+         "market": {}, "rules": {}, "labels": {}, "order": [], "week": "2026-W01", "discover": {"candidates": []}}
     for sql, _params in D.statements(p, 0):
         assert sql.startswith(("INSERT INTO auto_stocks ", "INSERT INTO auto_weekly ", "INSERT INTO meta ")), sql
         assert "DELETE" not in sql and "DROP" not in sql

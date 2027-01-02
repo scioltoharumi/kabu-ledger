@@ -9,3 +9,5 @@ Markdown>=3.5
 # ローカル(Windows)は SSL 検査プロキシ配下で certifi のバンドルでは検証できない。
 # OS の証明書ストアを使う。CI(Linux) では不要。
 truststore>=0.9 ; platform_system == "Windows"
+# 東証の上場銘柄一覧（xlsx）を読む。src/discover.py が使う
+openpyxl>=3.1
