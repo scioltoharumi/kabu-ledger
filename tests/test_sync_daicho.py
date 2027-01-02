@@ -71,6 +71,12 @@ def test_real_data_builds_and_keeps_stamps_out():
     assert all("stamp" not in w["facts"] for w in p["weekly"])
 
 
+def test_machine_summary_is_marked_as_machine():
+    s = D.machine_summary({"pct": 1.03, "_volume_core": "前週比 -4.7%（今週 1株／前週 2株）"})
+    assert s == "週間 +1.0%、出来高 前週比 -4.7%※（機械の記録のみ）", s
+    assert D.machine_summary({"pct": None}) == ""
+
+
 def test_writes_only_auto_tables():
     p = {"stocks": [{"code": "1", "name": "n", "market": "", "sector": "", "watch": "active",
                      "watch_reason": "", "public_url": "", "metrics": {}}],

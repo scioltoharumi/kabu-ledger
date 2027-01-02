@@ -2,10 +2,13 @@
 
 送るのは、このリポジトリで公開済みの data/ と reports/ から作った値だけ。
 台帳側の本人の記入（保有・損切り値・注文・メモ）は**読まない・書かない**。
+唯一読むのは「毎週調査」の印（どの銘柄に文章の一筆をかけるか。--research）。
 書く先は auto_stocks・auto_weekly・meta の3つの表だけ（同じ銘柄・同じ週は上書き）。
 
   python tools/sync_daicho.py            送る
   python tools/sync_daicho.py --dry-run  送らずに、送る内容の要約だけ出す
+  python tools/sync_daicho.py --research 台帳で「毎週調査」の印が付いた銘柄のコードを1行で出す（読むのは印だけ。
+                                         台帳に届かなければ何も出さず警告する＝その週は全銘柄が機械の記録だけになる）
   python tools/sync_daicho.py --strict   送れなかったら exit 1（既定は警告だけで exit 0。
                                          台帳に届かなくても公開側の週次は止めない）
 
@@ -292,7 +295,8 @@ def build_payload() -> dict:
                           "vs_high_pct": ps.get("vs_high_pct")},
                 "canslim": cs, "score": score(cs),
                 "flags": S.screen_one(code).get("flags", []),
-                "summary": first_sentence(entries[0]["md"]) if entries else "",
+                "summary": (first_sentence(entries[0]["md"]) if entries and entries[0]["week"] == week else "")
+                or machine_summary(facts),
             }
             for e in entries:
                 weekly.append({"code": code, **e,
@@ -325,6 +329,20 @@ def find_db() -> str:
             if db["name"] == DB_NAME:
                 return f"/accounts/{acc['id']}/d1/database/{db['uuid']}/query"
     raise RuntimeError(f"D1「{DB_NAME}」が見つかりません")
+
+
+def research_codes() -> list[str]:
+    """台帳で「毎週調査」の印が付いた銘柄。読むのは research の表の印だけ。"""
+    res = _call("POST", find_db(), {"sql": "SELECT code FROM research WHERE on_flag = 1 ORDER BY code"})
+    return [str(r["code"]) for r in res[0]["results"]]
+
+
+def machine_summary(facts: dict) -> str:
+    """一筆の無い週の「今週の動き」。計測だけを並べる。"""
+    if facts.get("pct") is None:
+        return ""
+    vol = str(facts.get("_volume_core") or "").split("（")[0]
+    return f"週間 {facts['pct']:+.1f}%" + (f"、出来高 {vol}※" if vol else "") + "（機械の記録のみ）"
 
 
 def statements(p: dict, now: int) -> list[tuple[str, list]]:
@@ -363,7 +381,15 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--research", action="store_true")
     args = ap.parse_args(argv)
+    if args.research:
+        try:
+            print(" ".join(research_codes()))
+        except (urllib.error.URLError, RuntimeError, OSError, KeyError, ValueError, IndexError) as e:
+            print(f"WARN 台帳の「毎週調査」の印を読めませんでした（今週は一筆なし）: {e}", file=sys.stderr)
+            return 1 if args.strict else 0
+        return 0
     p = build_payload()
     active = [s for s in p["stocks"] if s["watch"] == "active"]
     print(f"対象週 {p['week']}／銘柄 {len(p['stocks'])}（うち対象 {len(active)}）／週次の文章 {len(p['weekly'])} 件")
