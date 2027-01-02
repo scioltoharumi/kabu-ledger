@@ -248,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--no-fetch", action="store_true")
+    ap.add_argument("--show", action="store_true", help="候補の銘柄名と数字も出す（週次では付けない）")
     args = ap.parse_args(argv)
 
     src = yaml.safe_load((ROOT / "data" / "sources.yaml").read_text(encoding="utf-8"))
@@ -283,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
             scan[code] = {"code": code, "scanned": today.isoformat(), **res}
             if i % 50 == 0:
                 write_csv(OUT / "scan.csv", SCAN_FIELDS, list(scan.values()))   # 途中で止まっても読んだ分は残す
-                print(f"  {i}/{len(todo)}")
+                print(f"  {i}/{len(todo)}", flush=True)
         write_csv(OUT / "scan.csv", SCAN_FIELDS, list(scan.values()))
 
     passed = [c for c, r in sorted(scan.items()) if c not in known and passes_c(r)]
@@ -317,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
     OUT.mkdir(exist_ok=True)
     (OUT / "candidates.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"新着候補: {len(cands)} 社（取得 {fx.count} 回）")
-    for c in out["candidates"]:
+    for c in out["candidates"] if args.show else []:   # 週次の Claude は候補を読まない・名指ししない
         op = "黒字転換" if c["turnaround"] else f"{c['op_yoy']:+.0f}%"
         print(f"  {c['code']} {c['name']}  売上 {c['sales_yoy']:+.0f}% 営業益 {op}  高値比 {c['vs_high_pct']:.0f}%  出来高 {c['vol_ratio']:.1f}倍")
     return 0

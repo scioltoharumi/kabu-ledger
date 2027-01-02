@@ -332,6 +332,26 @@ def test_same_week_becomes_zokuhou() -> None:
         sb.close()
 
 
+def test_rerun_without_new_numbers_writes_nothing() -> None:
+    """同じ週をもう一度回しても、数字が同じで一筆も無ければ（続報）を積まない。"""
+    sb = Sandbox()
+    try:
+        path = sb.root / "reports" / "9999.md"
+        rc, _, err = run_main(["--write", str(sb.notes({"9999": {}}))])
+        eq(rc, 0, f"exit code（stderr: {err}）")
+        once = path.read_text(encoding="utf-8")
+        assert f"### {WEEK}（{MONDAY} 週）" in once, "1回目は書く"
+        rc, out, _ = run_main(["--write", str(sb.notes({"9999": {}}))])
+        eq(rc, 0, "exit code")
+        eq(path.read_text(encoding="utf-8"), once, "2回目は1字も変えない")
+        assert "書かない" in out
+        # 一筆があるなら、同じ数字でも（続報）として残す
+        run_main(["--write", str(sb.notes({"9999": NOTE_9999}))])
+        assert f"### {WEEK}（続報）" in path.read_text(encoding="utf-8")
+    finally:
+        sb.close()
+
+
 def test_missing_section_exits_2() -> None:
     sb = Sandbox()
     try:
@@ -374,6 +394,8 @@ def main() -> int:
          test_collect_uses_only_ok_rows),
         ("--write は挿入のみで既存行を変えない", test_write_preserves_existing_lines),
         ("同じ週の2回目以降は（続報）（続報2）と採番する", test_same_week_becomes_zokuhou),
+        ("同じ週の再実行は、数字が同じで一筆も無ければ書かない",
+         test_rerun_without_new_numbers_writes_nothing),
         ("週次アップデート節が無い md は exit 2（何も書かない）",
          test_missing_section_exits_2),
         ("出力は LF", test_outputs_are_lf),
