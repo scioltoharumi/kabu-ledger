@@ -38,6 +38,17 @@ git fetch origin main && git checkout main && git reset --hard origin/main
 
 成果は main に直接コミットする（PR は作らない）。**push が公開を起こす。**
 
+## ⓪' 今週の調査対象を読む
+
+```bash
+python tools/sync_daicho.py --research     # 例: 6647 9344
+```
+
+持ち主が非公開の台帳で「毎週調査」にチェックした銘柄のコードが出る（2027-01-02 マスター方針:
+全銘柄を毎週調べるとトークンがもったいない）。**あなたが読んで書く工程（ニュース選び・一筆・
+チャート形状の画像判定・再調査）は、この銘柄だけに行う。** 取得・検査・機械の記録は全銘柄で回す
+（コードの仕事でトークンを使わない）。何も出なければ調査対象なし＝全銘柄が機械の記録だけの週。
+
 ## ① 差分取得（コード）
 
 **取得はこのルーティンの仕事**（CI・cron には無い）。WebFetch は kabutan / minkabu /
@@ -54,7 +65,7 @@ python src/fetch_earnings.py                   # 決算予定日 → master.yaml
 python src/checks.py                           # FAIL → 修理枠へ。データ起因なら停止して報告
 python src/checks.py --check-links --no-git    # 落ちても止めない
 python src/score.py
-python src/fetch_news.py --days 7 --out news.json
+python src/fetch_news.py --days 7 --codes <調査対象をカンマ区切り> --out news.json   # 調査対象なしの週は回さない
 ```
 
 取得が丸ごと失敗した週は、そう報告して止める（値動きが先週のままなのに
@@ -69,7 +80,7 @@ python src/fetch_news.py --days 7 --out news.json
 python src/shape_chart.py                 # 画像を描き直し、未判定の銘柄を列挙する
 ```
 
-未判定の銘柄ごとに `scoring/shapes/{code}.png` を Read で開き、楽天 iSPEED の
+**調査対象の銘柄のうち**未判定のものだけ `scoring/shapes/{code}.png` を Read で開き（ほかは未判定のまま残す）、楽天 iSPEED の
 「チャート形状検索」の9分類のどれに**最も近いか**を決める（窓の前半→後半の形）:
 
 | 上昇ストップ | 上昇 | 急上昇 | 調整 | もみ合い | リバウンド | 急落 | 下落 | 下げとまった |
@@ -98,7 +109,9 @@ python src/weekly_note.py --collect --out facts.json
 回しても取引の無い週を書かない）。facts.json の `week` が実際に書く週キー。
 
 facts.json と news.json を読み、**あなた自身が**（エージェントを立てずに）
-銘柄ごとに notes.json を書く:
+notes.json を書く。**一筆を書くのは調査対象の銘柄だけ。それ以外の銘柄は `"コード": {}`（空）にする**
+（空でも --write が株価・出来高・信用倍率・開示の機械の記録を挿入する。facts.json を銘柄ごとに読み込まない）。
+調査対象の銘柄は:
 
 - `summary`: 今週を一言で（太字1文）。**週間騰落率から始めない**（一覧の「今週の動き」は
   この最初の1文を出し、隣の列が前週末比を既に出している）。何が起きたか・材料の有無を書く
