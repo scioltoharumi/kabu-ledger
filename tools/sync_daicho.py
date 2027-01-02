@@ -31,6 +31,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,14 +48,27 @@ DB_NAME = "kabu-daicho"
 API = "https://api.cloudflare.com/client/v4"
 PUBLIC_BASE = "https://scioltoharumi.github.io/kabu-ledger/stock/"
 
+ORDER = ["C", "A", "N", "V", "L", "M"]
+LABELS = {"C": "C 直近四半期", "A": "A 年間", "N": "N 高値圏", "V": "需給（S・I）", "L": "L 業種比の値動き", "M": "M 業種の強さ"}
 GRADE_RULES = {
     "C": "◎ 売上+10%以上かつ営業利益+25%以上／○ どちらも増加／△ 片方だけ増加／× どちらも減少（直近四半期・前年同期比）",
-    "A": "◎ 営業利益が3年平均で年+15%以上かつ3年連続の最終黒字／○ 年+5%以上かつ直近が最終黒字／△ 横ばい以上／× 減益または直近が最終赤字",
+    "A": "◎ 営業利益が3年平均で年+15%以上、3年連続の最終黒字、ROE 15%以上／○ 年+5%以上かつ直近が最終黒字／△ 横ばい以上／× 減益または直近が最終赤字（ROE は自己資本でどれだけ稼いだか）",
     "N": "◎ 過去1年の高値の85%以上／○ 75%以上／△ 60%以上／× 60%未満",
-    "V": "◎ 出来高1.5倍以上かつ株価+5%超／○ 出来高1.2倍以上かつ株価が下げていない／△ 出来高が0.8倍以上／× 出来高が細っている、または出来高を伴って5%以上下げた（直近3か月÷その前の平均）",
-    "L": "◎ 6か月の騰落率がTOPIXを10ポイント以上上回る／○ TOPIX以上／△ 10ポイント以内の下回り／× それより弱い",
+    "V": "◎ 出来高1.5倍以上かつ株価+5%超／○ 出来高1.2倍以上かつ株価が下げていない／△ 出来高が0.8倍以上／× 出来高が細っている、または出来高を伴って5%以上下げた（出来高は直近3か月÷その前の平均。ここから、機関投資家の買い増しがあれば1段階上げ、売り越しや重い信用買い残があれば1段階下げる）",
+    "L": "◎ 業種との差が±10ポイント以内（業種と一緒に動いている）／○ 10〜20ポイントの差／△ 業種を20〜40ポイント上回る（過熱ぎみ）／× 業種を40ポイント以上上回る（過熱）、または20ポイント以上下回る（6か月の騰落率を業種の指数と比べる。過去15年の日本株では、業種から大きく離れて上げた株ほど、その後1年の成績が悪かった）",
+    "M": "◎ 33業種中1〜8位／○ 9〜16位／△ 17〜25位／× 26〜33位（業種の指数の6か月騰落率の順位。市場全体ではなく、その株の業種が買われているかを見る）",
 }
 POINTS = {"◎": 3, "○": 2, "△": 1, "×": 0}
+TIERS = ["×", "△", "○", "◎"]
+ROE_MIN = 15.0          # A の ◎ に要る ROE（オニールの原典は17%。日本株向けに緩めた）
+INST_DELTA_PT = 1.0     # 大株主上位に占める機関の比率が、半年でこれ以上動いたら「買い増し／売り越し」
+REPORT_DAYS = 183       # 大量保有報告書を見る期間
+MARGIN_HEAVY_DAYS = 15  # 信用買い残が1日の出来高の何日分あれば「重い」か
+SECTOR_WEEKS = 26
+# 機関投資家とみなす名義（信託口・投信・運用会社・証券・銀行・保険・海外の名義）。
+# 投資事業有限責任組合（ベンチャー投資。上場後は売り手になりやすい）と持株会・個人は含めない。
+INST_WORDS = ("信託", "投信", "アセット", "投資顧問", "インベストメント", "運用", "証券", "證券", "銀行",
+              "生命", "保険", "カストディ")
 RECENT, BASE_MAX, BASE_MIN, HALF_YEAR = 63, 250, 120, 120
 
 
@@ -137,15 +151,100 @@ def grade_c(sales_yoy, op_yoy) -> str | None:
     return "○" if ups == 2 else "△" if ups == 1 else "×"
 
 
-def grade_a(cagr, ni_last3: list[float]) -> str | None:
+def shift(grade: str | None, steps: int) -> str | None:
+    if grade is None:
+        return None
+    return TIERS[max(0, min(3, TIERS.index(grade) + steps))]
+
+
+def is_institution(name: str) -> bool:
+    n = str(name)
+    if "組合" in n or "持株会" in n:
+        return False
+    if any(w in n for w in INST_WORDS):
+        return True
+    letters = [c for c in n if c.isalpha()]
+    return len(letters) >= 6 and sum(c.isascii() for c in letters) / len(letters) > 0.8  # 海外の名義
+
+
+def _csv(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def inst_signal(code: str, today: str) -> tuple[int, str]:
+    """機関投資家の動き → (+1 買い増し / -1 売り越し / 0 どちらでもない・不明, 説明)。"""
+    notes, ups, downs = [], 0, 0
+    top = _csv(DATA / "holders" / "top" / f"{code}.csv")
+    periods = sorted({r["period"] for r in top})
+    if len(periods) >= 2:
+        a, b = ({r["holder"]: _f(r["pct"]) or 0 for r in top if r["period"] == p} for p in periods[-2:])
+        names = [n for n in {**a, **b} if is_institution(n)]
+        # 表に出るのは上位10名だけ。片方の期にしか名前が無い人は「0%」ではなく
+        # 「その期の最下位より少ない」としか言えないので、最下位の比率で埋めて控えめに数える。
+        d = sum(b.get(n, min(b.values())) - a.get(n, min(a.values())) for n in names)
+        share = {p: sum(x.get(n, 0) for n in names) for p, x in zip(periods[-2:], (a, b))}
+        notes.append(f"大株主上位の機関比率 {share[periods[-2]]:.1f}%→{share[periods[-1]]:.1f}%（{periods[-1]}）※")
+        ups += d >= INST_DELTA_PT
+        downs += d <= -INST_DELTA_PT
+    since = (date.fromisoformat(today) - timedelta(days=REPORT_DAYS)).isoformat()
+    for r in _csv(DATA / "holders" / "reports" / f"{code}.csv"):
+        if r["date"] >= since and is_institution(r["holder"]):
+            b, a = _f(r["before_pct"]) or 0, _f(r["after_pct"]) or 0
+            notes.append(f"大量保有 {r['date']} {r['holder']} {b:g}%→{a:g}%※")
+            ups += a > b
+            downs += a < b
+    sig = 1 if ups and not downs else -1 if downs and not ups else 0
+    return sig, "、".join(notes) if notes else "機関投資家の情報なし"
+
+
+def margin_days(code: str, avg_volume) -> float | None:
+    """信用買い残が、1日の出来高の何日分か。"""
+    rows = [r for r in _csv(DATA / "margin" / f"{code}.csv") if _f(r.get("long_balance")) is not None]
+    if not rows or not avg_volume:
+        return None
+    last = max(rows, key=lambda r: r["date"])
+    mult = 1000 if last.get("unit") == "千株" else 1
+    return _f(last["long_balance"]) * mult / avg_volume
+
+
+def sector_table() -> dict[str, dict]:
+    """業種 → {chg_6m_pct, rank, n, date}。data/sectors/weekly.csv（1出典）から。"""
+    by: dict[str, list[tuple[str, float]]] = {}
+    for r in _csv(DATA / "sectors" / "weekly.csv"):
+        c = _f(r["close"])
+        if c is not None:
+            by.setdefault(r["sector"], []).append((r["date"], c))
+    chg = {}
+    for sec, rows in by.items():
+        rows.sort()
+        if len(rows) > SECTOR_WEEKS:
+            chg[sec] = (_pct(rows[-1][1], rows[-1 - SECTOR_WEEKS][1]), rows[-1][0])
+    order = sorted(chg, key=lambda k: chg[k][0], reverse=True)
+    return {sec: {"chg_6m_pct": chg[sec][0], "rank": i + 1, "n": len(order), "date": chg[sec][1]}
+            for i, sec in enumerate(order)}
+
+
+def grade_m(rank, n) -> str | None:
+    if rank is None or not n:
+        return None
+    q = rank / n
+    return "◎" if q <= 8 / 33 + 1e-9 else "○" if q <= 16 / 33 + 1e-9 else "△" if q <= 25 / 33 + 1e-9 else "×"
+
+
+def grade_a(cagr, ni_last3: list[float], roe=None) -> str | None:
     if ni_last3 and ni_last3[-1] <= 0:
         return "×"
     if cagr is None:
         return None
     if not ni_last3:  # 最終損益が未照合のときは ◎ を付けない
         return "○" if cagr >= 5 else "△" if cagr >= 0 else "×"
-    if cagr >= 15 and len(ni_last3) == 3 and all(v > 0 for v in ni_last3):
+    if cagr >= 15 and len(ni_last3) == 3 and all(v > 0 for v in ni_last3) and roe is not None and roe >= ROE_MIN:
         return "◎"
+    if cagr >= 15:
+        return "○"
     return "○" if cagr >= 5 else "△" if cagr >= 0 else "×"
 
 
@@ -168,9 +267,14 @@ def grade_v(ratio, chg) -> str | None:
 
 
 def grade_l(diff) -> str | None:
+    """業種との差（ポイント）。業種と一緒に動いている株を上に置く。"""
     if diff is None:
         return None
-    return "◎" if diff >= 10 else "○" if diff >= 0 else "△" if diff >= -10 else "×"
+    if -10 <= diff <= 10:
+        return "◎"
+    if -20 < diff < 20:
+        return "○"
+    return "△" if 20 <= diff < 40 else "×"
 
 
 def price_stats(rows: list[dict]) -> dict:
@@ -189,10 +293,30 @@ def price_stats(rows: list[dict]) -> dict:
     if len(vols) >= RECENT + BASE_MIN:
         base = vols[-(RECENT + BASE_MAX):-RECENT]
         out["vol_ratio"] = (sum(vols[-RECENT:]) / RECENT) / (sum(base) / len(base))
+    if len(vols) >= RECENT:
+        out["avg_volume"] = sum(vols[-RECENT:]) / RECENT
     return out
 
 
-def canslim(code: str, ps: dict, topix_6m) -> dict:
+def scale(label: str, value, text: str, lo: float, hi: float, bands: list) -> dict | None:
+    """台帳のポップアップで描く目盛り。bands は [[ここまで, 評価], ...]（lo から順に）。"""
+    if value is None:
+        return None
+    return {"label": label, "value": round(max(lo, min(hi, value)), 2), "text": text, "lo": lo, "hi": hi, "bands": bands}
+
+
+def latest_roe(code: str) -> tuple[float | None, bool]:
+    """直近の通期 ROE と、2出典の照合が成立しているか。不成立なら主ソースの値（※を付けて出す）。"""
+    rows = [r for r in _csv(DATA / "fundamentals" / f"{code}.csv")
+            if r["metric"] == "roe" and r["period"].startswith("FY")]
+    if not rows:
+        return None, False
+    last = max(rows, key=lambda r: (r["period"], r["fetched_at"]))
+    v = _f(last["value"])
+    return (v, True) if v is not None and "OK" in last["status"].split("|") else (_f(last["value_primary"]), False)
+
+
+def canslim(code: str, ps: dict, sector: dict | None, today: str) -> dict:
     out = {}
     q_op, q_rev = _series(code, "operating_income", "Q"), _series(code, "revenue", "Q")
     key = sorted(q_op)[-1] if q_op else None
@@ -204,25 +328,60 @@ def canslim(code: str, ps: dict, topix_6m) -> dict:
     out["C"] = {"grade": grade_c(rev_yoy, op_yoy),
                 "text": f"{CD.period_label(key) if key else '—'}：売上 {_sign(rev_yoy)}、営業利益 {'黒字転換' if op_yoy == 999.0 else _sign(op_yoy)}"}
 
+    out["C"]["figs"] = [
+        scale("売上", rev_yoy, _sign(rev_yoy), -30, 60, [[0, "×"], [10, "○"], [60, "◎"]]),
+        scale("営業利益", op_yoy, "黒字転換" if op_yoy == 999.0 else _sign(op_yoy), -50, 100, [[0, "×"], [25, "○"], [100, "◎"]])]
+
     fy_op, fy_ni = _series(code, "operating_income", "FY"), _series(code, "net_income", "FY")
     ks = sorted(fy_op)
     cagr = None
     if len(ks) >= 4 and fy_op[ks[-4]] > 0 and fy_op[ks[-1]] > 0:
         cagr = ((fy_op[ks[-1]] / fy_op[ks[-4]]) ** (1 / 3) - 1) * 100
     ni3 = [fy_ni[k] for k in sorted(fy_ni)[-3:]]
-    out["A"] = {"grade": grade_a(cagr, ni3),
+    roe, roe_ok = latest_roe(code)
+    out["A"] = {"grade": grade_a(cagr, ni3, roe),
                 "text": f"営業利益 3年平均 {_sign(cagr)}／年、"
-                        + (f"最終黒字 {sum(v > 0 for v in ni3)}/{len(ni3)}期" if ni3 else "最終損益は未照合")}
+                        + (f"最終黒字 {sum(v > 0 for v in ni3)}/{len(ni3)}期" if ni3 else "最終損益は未照合")
+                        + ("、ROE 不明" if roe is None else f"、ROE {roe:.1f}%{'' if roe_ok else '※'}")}
 
+    out["A"]["figs"] = [
+        scale("利益の伸び/年", cagr, _sign(cagr), -20, 50, [[0, "×"], [5, "△"], [15, "○"], [50, "◎"]]),
+        scale("ROE", roe, f"{roe:.1f}%{'' if roe_ok else '※'}" if roe is not None else "", 0, 30, [[ROE_MIN, "○"], [30, "◎"]])]
     vh = ps.get("vs_high_pct")
     out["N"] = {"grade": grade_n(vh), "text": "—" if vh is None else f"過去1年の高値の {vh:.0f}%"}
+    out["N"]["figs"] = [scale("1年高値に対して", vh, f"{vh:.0f}%" if vh is not None else "", 30, 100,
+                              [[60, "×"], [75, "△"], [85, "○"], [100, "◎"]])]
     vr, c3 = ps.get("vol_ratio"), ps.get("chg_3m_pct")
-    out["V"] = {"grade": grade_v(vr, c3),
-                "text": f"出来高 {'—' if vr is None else f'{vr:.1f}倍'}※、株価3か月 {_sign(c3)}"}
+    base = grade_v(vr, c3)
+    sig, inst_text = inst_signal(code, today)
+    md = margin_days(code, ps.get("avg_volume"))
+    heavy = md is not None and md >= MARGIN_HEAVY_DAYS
+    adj = max(-1, min(1, sig - heavy))
+    moved = "" if not adj or base is None else f"。出来高だけなら {base}、{'機関の買い増しで1段階上げ' if adj > 0 else '売り越しか重い信用買い残で1段階下げ'}"
+    out["V"] = {"grade": shift(base, adj),
+                "text": f"出来高 {'—' if vr is None else f'{vr:.1f}倍'}※、株価3か月 {_sign(c3)}／{inst_text}／"
+                        f"信用買い残 {'—' if md is None else f'出来高の{md:.1f}日分'}※{moved}"}
+    out["V"]["figs"] = [
+        scale("出来高", vr, f"{vr:.1f}倍※" if vr is not None else "", 0, 3, [[0.8, "×"], [1.2, "△"], [1.5, "○"], [3, "◎"]]),
+        scale("株価3か月", c3, _sign(c3), -30, 30, [[-5, "×"], [0, "△"], [5, "○"], [30, "◎"]])]
+    out["V"]["flags"] = [
+        {"label": "大口", "text": {1: "買い増し", -1: "売り越し", 0: "目立つ動きなし"}[sig] if inst_text != "機関投資家の情報なし" else "情報なし", "dir": sig},
+        {"label": "信用買い残", "text": "不明" if md is None else "重い" if heavy else "軽い", "dir": -1 if heavy else 0}]
     c6 = ps.get("chg_6m_pct")
-    diff = None if c6 is None or topix_6m is None else c6 - topix_6m
+    s6 = sector.get("chg_6m_pct") if sector else None
+    diff = None if c6 is None or s6 is None else c6 - s6
     out["L"] = {"grade": grade_l(diff),
-                "text": f"6か月 {_sign(c6)}（TOPIX {_sign(topix_6m)}）"}
+                "text": f"6か月 {_sign(c6)}、業種 {_sign(s6)}※（差 {'—' if diff is None else f'{diff:+.0f}ポイント'}）"}
+    out["L"]["figs"] = [
+        scale("業種との差", diff, f"{diff:+.0f}pt" if diff is not None else "", -50, 70,
+              [[-20, "×"], [-10, "○"], [10, "◎"], [20, "○"], [40, "△"], [70, "×"]])]
+    out["L"]["pair"] = [["この株", c6], ["業種※", s6]] if diff is not None else None
+    out["M"] = {"grade": grade_m(sector.get("rank"), sector.get("n")) if sector else None,
+                "text": f"業種の指数 6か月 {_sign(s6)}※、33業種中 {sector['rank']}位（{sector['date']} 時点）" if sector else "業種の指数なし"}
+    out["M"]["figs"] = [scale("33業種中の順位", sector["rank"], f"{sector['rank']}位", 1, 33,
+                              [[8.5, "◎"], [16.5, "○"], [25.5, "△"], [33, "×"]])] if sector else []
+    for v in out.values():
+        v["figs"] = [f for f in v.get("figs", []) if f]
     return out
 
 
@@ -280,6 +439,8 @@ def build_payload() -> dict:
               "ma200": sum(tvals[-200:]) / 200 if len(tvals) >= 200 else None,
               "chg_6m_pct": tp.get("chg_6m_pct")}
     week = W.default_week()
+    sectors = sector_table()
+    today = tp.get("date") or date.today().isoformat()
     stocks, weekly = [], []
     for s in sorted(master["stocks"], key=lambda x: str(x["code"])):
         code = str(s["code"])
@@ -288,7 +449,7 @@ def build_payload() -> dict:
         if not excluded:
             ps = price_stats(adjust(daily.get(code, []), actions.get(code, [])))
             facts = W.collect_one(code, s["name"], week)
-            cs = canslim(code, ps, market["chg_6m_pct"])
+            cs = canslim(code, ps, sectors.get(s.get("sector") or ""), today)
             entries = weekly_entries(code)
             metrics = {
                 "price": {"close": ps.get("close"), "date": ps.get("date"), "week_pct": facts.get("pct"),
@@ -306,7 +467,8 @@ def build_payload() -> dict:
                        "sector": s.get("sector") or "", "watch": "excluded" if excluded else "active",
                        "watch_reason": s.get("watch_reason") or "", "public_url": f"{PUBLIC_BASE}{code}.html",
                        "metrics": metrics})
-    return {"week": week, "market": market, "rules": GRADE_RULES, "stocks": stocks, "weekly": weekly}
+    return {"week": week, "market": market, "rules": GRADE_RULES, "labels": LABELS, "order": ORDER,
+            "stocks": stocks, "weekly": weekly}
 
 
 # ---------------------------------------------------------------- 送信
@@ -363,7 +525,7 @@ def statements(p: dict, now: int) -> list[tuple[str, list]]:
             "facts=CASE WHEN excluded.facts='{}' THEN auto_weekly.facts ELSE excluded.facts END, "
             "updated_at=excluded.updated_at",
             [w["code"], w["heading"], w["week"], w["md"], j(w["facts"]), now]))
-    for key in ("market", "rules", "week"):
+    for key in ("market", "rules", "labels", "order", "week"):
         out.append(("INSERT INTO meta (key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET "
                     "value=excluded.value, updated_at=excluded.updated_at", [key, j(p[key]), now]))
     return out
@@ -395,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"対象週 {p['week']}／銘柄 {len(p['stocks'])}（うち対象 {len(active)}）／週次の文章 {len(p['weekly'])} 件")
     for s in active:
         cs = s["metrics"]["canslim"]
-        print(f"  {s['code']} {''.join(cs[k]['grade'] or '—' for k in 'CANVL')} {s['metrics']['score']}点 {s['name']}")
+        print(f"  {s['code']} {''.join(cs[k]['grade'] or '—' for k in ORDER)} {s['metrics']['score']}点 {s['name']}")
     if args.dry_run:
         return 0
     try:

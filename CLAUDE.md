@@ -136,7 +136,8 @@
 
 ```text
 fetch*.py（**fetch.py と fetch_index.py は対で回す**。株価だけ進めると
-  相対騰落率が算出できずテストが落ちる）
+  相対騰落率が算出できずテストが落ちる）。fetch_sector.py＝業種の指数・
+  fetch_holders.py＝大口の動き（台帳の M と需給の評価に使う。失敗しても止めない）
   → checks.py → score.py → screen.py（利益の勢い・名指しの前提）→ fetch_news.py
   → weekly_note.py（機械追記＋一筆）→ build.py → push → sync_daicho.py（非公開の台帳へ。送れなくても止めない）
 →（CI・無人）ci      : test（push・PR とも）／PR（draft 以外）はさらに automerge

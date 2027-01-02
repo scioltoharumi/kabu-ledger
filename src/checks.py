@@ -972,6 +972,9 @@ def _key_columns(rel: str, cols: list[str] | None = None) -> tuple[str, ...]:
         keys.append(day)
     if "metric" in have:
         keys.append("metric")
+    # 業種の指数（data/sectors/）は業種ごと、大株主・大量保有（data/holders/）は
+    # 保有者ごとに行があるので、日付だけでは一意にならない
+    keys += [c for c in ("sector", "holder") if c in have]
     # 決算短信の取得ログのように metric も date も無いファイルは、
     # 行を一意にする列（PDF の URL）を鍵に加える。
     if not day and "metric" not in have:

@@ -677,3 +677,43 @@ never_infer:
   # 財務数値も同じ扱い。fetch_fundamentals.py は四則演算をしない（単位の正規化のみ）。
   # 照合が成立していない値は value 列を空のままにする（D7）
   - fundamentals.*
+
+# 業種の強さ（東証33業種別株価指数の週足）。src/fetch_sector.py が読む。
+# 2027-01-02 マスター承認（CAN-SLIM の M を「市場全体」ではなく「業種」で見るため）。
+# 株探の指数コード 0251〜0283 が東証33業種の並び順に対応する（0251=水産・農林業、0265=機械、
+# 0266=電気機器 を 2027-01-02 に実測）。取り違えを防ぐため、コード側はページの題名が
+# 業種名で始まることを確かめ、違えばその業種を欠測にする。
+# 週足1ページ（30週分）で6か月を賄えるので、1業種1回の取得で済む（D10 の負荷配慮）。
+# 「今週」の表（進行中の週）は使わない。確定した週（table.stock_kabuka_dwm）だけを積む。
+# 1出典なので status は SINGLE_SOURCE（表示には ※ を付ける）。
+sector_index:
+  operator: minkabu_infonoid
+  url: "https://kabutan.jp/stock/kabuka?code={index_code}&ashi=wek"
+  table_selector: "table.stock_kabuka_dwm"
+  columns: [date, open, high, low, close]
+  date_format: "yy/mm/dd"
+  first_code: 251
+  # 株探の題名は一部の業種が短い表記（2027-01-02 実測）。ここに無い業種は業種名そのまま。
+  title_alias: {石油・石炭製品: 石油・石炭, ガラス・土石製品: ガラス・土石, 電気・ガス業: 電気・ガス,
+                倉庫・運輸関連業: 倉庫・運輸, "証券、商品先物取引業": 証券・商品}
+  sectors: [水産・農林業, 鉱業, 建設業, 食料品, 繊維製品, パルプ・紙, 化学, 医薬品, 石油・石炭製品,
+            ゴム製品, ガラス・土石製品, 鉄鋼, 非鉄金属, 金属製品, 機械, 電気機器, 輸送用機器, 精密機器,
+            その他製品, 電気・ガス業, 陸運業, 海運業, 空運業, 倉庫・運輸関連業, 情報・通信業, 卸売業,
+            小売業, 銀行業, "証券、商品先物取引業", 保険業, その他金融業, 不動産業, サービス業]
+
+# 大口の動き（CAN-SLIM の I）。src/fetch_holders.py が読む。
+# 2027-01-02 マスター承認。大株主の上位（半年ごと）と、大量保有報告書（5%ルール）の履歴。
+# どちらも IR BANK の1出典なので status は SINGLE_SOURCE（表示には ※ を付ける）。
+# 株探にも同じ内容のページ（/stock/holder?code=）があるが、照合には未使用。
+# 無料で見える範囲だけを積む（大量保有は直近の数件。「残りN件」は取らない）。
+holders:
+  operator: irbank
+  top:
+    url: "https://irbank.net/{code}/holder"
+    table_selector: "table.bs"
+    note: "1列目が株主名、以降の列が期（2026/06 など）。セルは「1 位 38.53%」の形"
+  reports:
+    url: "https://irbank.net/{ecode}/share"
+    table_selector: "table.cs"
+    ecode_link: "/(E\\d{5})/share"      # 大株主ページ内のリンクから企業コードを得る
+    note: "年の見出し行（2025年に報告義務発生）の下に「月/日・保有者・増減 前→後 %・株数」"

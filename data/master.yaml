@@ -594,8 +594,8 @@ stocks:
 
   - code: "304A"
     name: "フォルシア"
-    market: TO_VERIFY
-    sector: TO_VERIFY
+    market: 東証グロース
+    sector: 情報・通信業        # 株探の銘柄ページと東証の上場銘柄一覧で一致（2027-01-02）
     valuation_model: TO_VERIFY
     fiscal_year_end: TO_VERIFY
     next_earnings: "2027-01-14"
@@ -614,8 +614,8 @@ stocks:
 
   - code: "3796"
     name: "いい生活"
-    market: TO_VERIFY
-    sector: TO_VERIFY
+    market: 東証スタンダード
+    sector: 情報・通信業        # 株探の銘柄ページと東証の上場銘柄一覧で一致（2027-01-02）
     valuation_model: TO_VERIFY
     fiscal_year_end: TO_VERIFY
     next_earnings: "2026-11-12"
@@ -636,8 +636,8 @@ stocks:
     # スクショでは「ブレインズテクノ…」と省略されていた。株探のタイトル
     # 「ブレインズテクノロジー【4075】」で補った（推測で埋めていない）
     name: "ブレインズテクノロジー"
-    market: TO_VERIFY
-    sector: TO_VERIFY
+    market: 東証グロース
+    sector: 情報・通信業        # 株探の銘柄ページと東証の上場銘柄一覧で一致（2027-01-02）
     valuation_model: TO_VERIFY
     fiscal_year_end: TO_VERIFY
     next_earnings: "2026-12-11"
@@ -656,8 +656,8 @@ stocks:
 
   - code: "4382"
     name: "HEROZ"
-    market: TO_VERIFY
-    sector: TO_VERIFY
+    market: 東証スタンダード
+    sector: 情報・通信業        # 株探の銘柄ページと東証の上場銘柄一覧で一致（2027-01-02）
     valuation_model: TO_VERIFY
     fiscal_year_end: TO_VERIFY
     next_earnings: "2026-12-11"
@@ -676,8 +676,8 @@ stocks:
 
   - code: "5252"
     name: "日本ナレッジ"
-    market: TO_VERIFY
-    sector: TO_VERIFY
+    market: 東証グロース
+    sector: 情報・通信業        # 株探の銘柄ページと東証の上場銘柄一覧で一致（2027-01-02）
     valuation_model: TO_VERIFY
     fiscal_year_end: TO_VERIFY
     next_earnings: "2026-11-13"
@@ -696,8 +696,8 @@ stocks:
 
   - code: "6554"
     name: "エスユーエス"
-    market: TO_VERIFY
-    sector: TO_VERIFY
+    market: 東証グロース
+    sector: サービス業        # 株探の銘柄ページと東証の上場銘柄一覧で一致（2027-01-02）
     valuation_model: TO_VERIFY
     fiscal_year_end: TO_VERIFY
     next_earnings: "2026-11-13"

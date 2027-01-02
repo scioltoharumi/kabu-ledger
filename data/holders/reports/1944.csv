@@ -1,0 +1,47 @@
+date,code,holder,before_pct,after_pct,shares,status,source_url,fetched_at
+2018-01-15,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),5.04,6.08,1326万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2018-02-16,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),6.08,7.09,1547万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2018-06-08,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),7.09,8.11,1769万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2018-08-08,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),8.11,9.13,1991万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2019-07-24,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),9.13,10.17,2217万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2020-05-12,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),10.17,9.13,1990万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2020-07-14,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),9.13,8.11,1769万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2021-01-05,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),8.11,9.16,1997万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2021-02-26,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),9.16,10.36,2124万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2022-04-19,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),10.36,11.37,2331万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2023-12-12,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),11.37,10.34,2122万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2024-02-01,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),10.34,9.31,1909万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2024-03-15,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),9.31,8.23,1667万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2024-04-18,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),8.23,7.14,1447万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2024-06-27,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),7.14,6.09,1234万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2024-08-09,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),6.09,5.05,1024万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2024-09-11,1944,シルチェスター・インターナショナル・インベスターズ・エルエルピー(Silchester International Investors LLP),5.05,4.0,809万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-06-01,1944,関西電力,27.0,29.46,5890万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-06-01,1944,関電不動産開発,6.65,7.26,1450万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-06-23,1944,関西電力,29.46,16.02,3202万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-06-23,1944,関電不動産開発,7.26,3.94,788万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,JPモルガン・アセット・マネジメント,0.0,2.83,471万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,JPモルガン・アセット・マネジメント(アジア・パシフィック)リミテッド(JPMorgan Asset Management (Asia Pacific) Limited),0.0,0.83,138万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,JPモルガン証券,0.0,0.3,"499,650株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,ジェー・ピー・モルガン・アセット・マネジメント(ユーケー)リミテッド(JPMorgan Asset Management(UK)Limited),0.0,0.19,"312,900株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,ジェー・ピー・モルガン・インベストメント・マネージメント・インク(J.P.Morgan Investment Management Inc.),0.0,0.46,"761,000株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,ジェー・ピー・モルガン・セキュリティーズ・エルエルシー(J.P.Morgan Securities LLC),0.0,0.14,"238,605株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-07-31,1944,ジェー・ピー・モルガン・セキュリティーズ・ピーエルシー(J.P.Morgan Securities plc),0.0,0.75,124万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-15,1944,JPモルガン・アセット・マネジメント,2.83,2.69,448万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-15,1944,JPモルガン・アセット・マネジメント(アジア・パシフィック)リミテッド(JPMorgan Asset Management (Asia Pacific) Limited),0.83,0.78,130万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-15,1944,JPモルガン証券,0.3,0.6,"999,144株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-15,1944,ジェー・ピー・モルガン・インベストメント・マネージメント・インク(J.P.Morgan Investment Management Inc.),0.46,0.45,"742,900株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-15,1944,ジェー・ピー・モルガン・セキュリティーズ・エルエルシー(J.P.Morgan Securities LLC),0.14,0.39,"655,957株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-15,1944,ジェー・ピー・モルガン・セキュリティーズ・ピーエルシー(J.P.Morgan Securities plc),0.75,0.64,106万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-30,1944,JPモルガン・アセット・マネジメント,2.69,2.58,430万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-30,1944,JPモルガン・アセット・マネジメント(アジア・パシフィック)リミテッド(JPMorgan Asset Management (Asia Pacific) Limited),0.78,0.74,123万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-30,1944,JPモルガン証券,0.6,0.13,"215,100株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-30,1944,ジェー・ピー・モルガン・セキュリティーズ・エルエルシー(J.P.Morgan Securities LLC),0.39,0.37,"610,724株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-10-30,1944,ジェー・ピー・モルガン・セキュリティーズ・ピーエルシー(J.P.Morgan Securities plc),0.64,0.82,136万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,JPモルガン・アセット・マネジメント,2.58,2.77,460万株,SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,JPモルガン・アセット・マネジメント(アジア・パシフィック)リミテッド(JPMorgan Asset Management (Asia Pacific) Limited),0.74,0.53,"888,500株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,JPモルガン証券,0.13,0.01,"19,956株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,ジェー・ピー・モルガン・アセット・マネジメント(ユーケー)リミテッド(JPMorgan Asset Management(UK)Limited),0.19,0.18,"305,300株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,ジェー・ピー・モルガン・インベストメント・マネージメント・インク(J.P.Morgan Investment Management Inc.),0.45,0.5,"835,800株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,ジェー・ピー・モルガン・セキュリティーズ・エルエルシー(J.P.Morgan Securities LLC),0.37,0.1,"169,582株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00
+2026-12-15,1944,ジェー・ピー・モルガン・セキュリティーズ・ピーエルシー(J.P.Morgan Securities plc),0.82,0.01,"18,152株",SINGLE_SOURCE,https://irbank.net/E00075/share,2027-01-02T17:33:57.990859+09:00

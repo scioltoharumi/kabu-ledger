@@ -59,6 +59,8 @@ $env:PYTHONIOENCODING = "utf-8"
 python src/fetch.py
 python src/fetch_margin.py
 python src/fetch_index.py
+python src/fetch_sector.py     # 業種の指数（台帳の M・L）。失敗しても止めない
+python src/fetch_holders.py    # 大口の動き（台帳の需給）。失敗しても止めない
 python src/fetch_fundamentals.py
 python src/fetch_tanshin.py                    # 落ちても止めない
 python src/fetch_earnings.py                   # 決算予定日 → master.yaml。落ちても止めない
