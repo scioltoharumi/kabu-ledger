@@ -34,6 +34,7 @@ description: kabu-ledger の週次更新を最初から最後まで回す。差�
 
 ```bash
 git fetch origin main && git checkout main && git reset --hard origin/main
+pip install -q -r requirements.txt     # クラウドの実行環境には入っていないものがある（Markdown・openpyxl）
 ```
 
 成果は main に直接コミットする。**push が公開を起こす。**
