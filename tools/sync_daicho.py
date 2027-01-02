@@ -467,7 +467,13 @@ def build_payload() -> dict:
                        "watch_reason": s.get("watch_reason") or "", "public_url": f"{PUBLIC_BASE}{code}.html",
                        "metrics": metrics})
     return {"week": week, "market": market, "rules": GRADE_RULES, "labels": LABELS, "order": ORDER,
-            "stocks": stocks, "weekly": weekly}
+            "stocks": stocks, "weekly": weekly, "discover": discover_payload()}
+
+
+def discover_payload() -> dict:
+    """新着候補（src/discover.py の出力）。まだ台帳に無い銘柄の、照合していない参考値。"""
+    path = ROOT / "discover" / "candidates.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"candidates": []}
 
 
 # ---------------------------------------------------------------- 送信
@@ -530,7 +536,7 @@ def statements(p: dict, now: int) -> list[tuple[str, list]]:
             "facts=CASE WHEN excluded.facts='{}' THEN auto_weekly.facts ELSE excluded.facts END, "
             "updated_at=excluded.updated_at",
             [w["code"], w["heading"], w["week"], w["md"], j(w["facts"]), now]))
-    for key in ("market", "rules", "labels", "order", "week"):
+    for key in ("market", "rules", "labels", "order", "week", "discover"):
         out.append(("INSERT INTO meta (key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET "
                     "value=excluded.value, updated_at=excluded.updated_at", [key, j(p[key]), now]))
     return out

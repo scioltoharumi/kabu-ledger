@@ -11,7 +11,7 @@
 |---|---|
 | スクショを貼った | `.claude/skills/kabu-ledger-intake/` |
 | セグメント分析から降ろした | `segments/{slug}.yaml` の `candidates` → 人間の確認を経て master.yaml に登録（スキル化はまだ。登録後の履歴取得〜初回レポートは intake の後半と同じ） |
-| 週次ルーティン | `.claude/skills/kabu-ledger-weekly/` |
+| 週次ルーティン | `.claude/skills/kabu-ledger-weekly/`（新着候補の探索 `src/discover.py` と、持ち主が台帳で「毎週調査」に入れた新着候補の登録を含む） |
 
 参照ルーティング: 未確定論点・未解決タスク・改訂履歴 → `BACKLOG.md`（着手時だけ読む）／
 決定の経緯（D番号）→ `00_admin/steering/20260812-kabuka-analysis/decisions.md`
@@ -128,6 +128,10 @@
   入れない＝まだ監視対象ではない。監視すると決めたら人間の確認を経て master.yaml に
   **セグメント起点**として登録し、`watch_reason` に層を書く。peers はセグメント定義が
   そのまま与える）
+- `discover/` 新着候補の探索の出力（`src/discover.py`。選んだ業種の全上場銘柄から、四半期の増益・
+  高値圏・出来高増がそろった未登録の銘柄を機械で拾う。**1つの取得元だけの参考値で、照合していない**
+  ので data/ に置かない・レポートの根拠にしない。「有望」の名指しではない。登録は持ち主が台帳で
+  「毎週調査」に入れたあと）
 - `knowledge/` 前提知識の記事（HTML断片＋front matter: title / category 最大3階層 /
   date。build.py が docs/knowledge.html に束ね、左カラムの分類から :target で
   記事を切り替える。**セグメントの yaml 判定より先に**、業界の金の流れ・商習慣・
@@ -150,6 +154,7 @@ fetch*.py（**fetch.py と fetch_index.py は対で回す**。株価だけ進め
   相対騰落率が算出できずテストが落ちる）。fetch_sector.py＝業種の指数・
   fetch_holders.py＝大口の動き（台帳の M と需給の評価に使う。失敗しても止めない）
   → checks.py → score.py → screen.py（利益の勢い・名指しの前提）→ fetch_news.py
+  → discover.py（新着候補の探索。失敗しても止めない）
   → weekly_note.py（機械追記＋一筆）→ build.py → push → sync_daicho.py（非公開の台帳へ。送れなくても止めない）
 →（CI・無人）ci      : test（push・PR とも）／PR（draft 以外）はさらに automerge
               publish : site → deploy-pages → notify（ci が緑のときだけ）

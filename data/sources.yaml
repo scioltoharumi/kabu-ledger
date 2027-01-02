@@ -717,3 +717,32 @@ holders:
     table_selector: "table.cs"
     ecode_link: "/(E\\d{5})/share"      # 大株主ページ内のリンクから企業コードを得る
     note: "年の見出し行（2025年に報告義務発生）の下に「月/日・保有者・増減 前→後 %・株数」"
+
+# ---------------------------------------------------------------- 新着候補の探索
+# 台帳にまだ無い銘柄を、選んだ業種の全上場銘柄から機械で拾う（src/discover.py）。
+# 2027-01-02 マスター承認で追加（取得元: 東証の上場銘柄一覧）。楽天のスクショを貼る運用は
+# 持ち主が忘れると止まるため、週次ルーティンが自分で回す。
+#
+# ★ここで拾う数字は**1つの取得元（株探）だけの参考値**で、照合していない。
+#   採用値（data/ の CSV）には書かない。台帳では必ず「※参考値」と出す。
+#   二重照合は、持ち主が「毎週調査」に入れて master.yaml に登録された後から始まる。
+universe:
+  list:
+    operator: jpx
+    url: "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx"
+    expect_header: [日付, コード, 銘柄名, 市場・商品区分, 33業種コード, 33業種区分]
+  markets: ["プライム（内国株式）", "スタンダード（内国株式）", "グロース（内国株式）"]
+  sectors: ["情報・通信業", "電気機器", "建設業", "サービス業"]   # 持ち主が選ぶ。増やすと取得が重くなる
+  finance:
+    operator: minkabu_infonoid
+    url: "https://kabutan.jp/stock/finance?code={code}"
+    table_selector: "div.fin_quarter_result_d table"
+    expect_header: [決算期, 売上高, 営業益]
+  weekly:
+    operator: minkabu_infonoid
+    url: "https://kabutan.jp/stock/kabuka?code={code}&ashi=wek"
+    paged_url: "https://kabutan.jp/stock/kabuka?code={code}&ashi=wek&page={page}"
+    table_selector: "table.stock_kabuka_dwm"
+    expect_header: [日付, 始値, 高値, 安値, 終値]
+  scan_limit: 300          # 1回の実行で決算を読みに行く銘柄数（3秒間隔で約15分）
+  rescan_days: 35          # これより古い読み取りは読み直す
