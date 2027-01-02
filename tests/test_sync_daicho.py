@@ -22,7 +22,8 @@ import sync_daicho as D  # noqa: E402
 def test_grade_thresholds():
     assert D.grade_c(10, 25) == "◎" and D.grade_c(9.9, 40) == "○"
     assert D.grade_c(5, -3) == "△" and D.grade_c(-1, -1) == "×" and D.grade_c(None, 30) is None
-    assert D.grade_a(15, [1, 1, 1]) == "◎" and D.grade_a(15, [-1, 1, 1]) == "○"
+    assert D.grade_a(15, [1, 1, 1], 15) == "◎" and D.grade_a(15, [-1, 1, 1], 20) == "○"
+    assert D.grade_a(30, [1, 1, 1], 14.9) == "○" and D.grade_a(30, [1, 1, 1]) == "○", "ROE が足りない・不明なら ◎ を付けない"
     assert D.grade_a(40, [1, 1, -1]) == "×", "直近が最終赤字なら伸び率に関係なく ×"
     assert D.grade_a(20, []) == "○", "最終損益が未照合のときは ◎ を付けない"
     assert D.grade_a(None, [1, 1, 1]) is None
@@ -30,7 +31,17 @@ def test_grade_thresholds():
     assert D.grade_v(1.5, 5.1) == "◎" and D.grade_v(1.5, 5) == "○" and D.grade_v(1.2, 0) == "○"
     assert D.grade_v(2.0, -5) == "×", "出来高を伴った下げは ×"
     assert D.grade_v(1.0, -20) == "△" and D.grade_v(0.79, 10) == "×"
-    assert [D.grade_l(v) for v in (10, 0, -10, -10.1)] == ["◎", "○", "△", "×"]
+    assert [D.grade_l(v) for v in (0, 10, -10, 19, -19, 20, 40, -20)] == ["◎", "◎", "◎", "○", "○", "△", "×", "×"]
+    assert [D.grade_m(v, 33) for v in (1, 8, 9, 16, 17, 25, 26)] == ["◎", "◎", "○", "○", "△", "△", "×"]
+    assert D.grade_m(None, 33) is None
+    assert D.shift("◎", 1) == "◎" and D.shift("○", -1) == "△" and D.shift("×", -1) == "×" and D.shift(None, 1) is None
+
+
+def test_institution_names():
+    for n in ("日本カストディ銀行(信託口)", "野村證券株式会社", "BNY GCM CLIENT ACCOUNT", "光通信投信"):
+        assert D.is_institution(n), n
+    for n in ("山尾幸弘", "従業員持株会", "ベル投資事業有限責任組合1", "東京電力パワーグリッド"):
+        assert not D.is_institution(n), n
 
 
 def test_score_counts_points_and_ignores_missing():
@@ -65,7 +76,7 @@ def test_real_data_builds_and_keeps_stamps_out():
             assert s["metrics"] == {}, f"{s['code']}: 対象外に評価を付けない"
             continue
         cs = s["metrics"]["canslim"]
-        assert set(cs) == set("CANVL")
+        assert set(cs) == set(D.ORDER)
         assert all(v["grade"] in (None, "◎", "○", "△", "×") for v in cs.values())
     assert all("- 判定:" not in w["md"] and "判定: 「" not in w["md"] for w in p["weekly"]), "判定スタンプの行を台帳へ送らない"
     assert all("stamp" not in w["facts"] for w in p["weekly"])
@@ -81,7 +92,7 @@ def test_writes_only_auto_tables():
     p = {"stocks": [{"code": "1", "name": "n", "market": "", "sector": "", "watch": "active",
                      "watch_reason": "", "public_url": "", "metrics": {}}],
          "weekly": [{"code": "1", "heading": "h", "week": "2026-W01", "md": "", "facts": {}}],
-         "market": {}, "rules": {}, "week": "2026-W01"}
+         "market": {}, "rules": {}, "labels": {}, "order": [], "week": "2026-W01"}
     for sql, _params in D.statements(p, 0):
         assert sql.startswith(("INSERT INTO auto_stocks ", "INSERT INTO auto_weekly ", "INSERT INTO meta ")), sql
         assert "DELETE" not in sql and "DROP" not in sql

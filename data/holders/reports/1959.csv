@@ -1,0 +1,25 @@
+date,code,holder,before_pct,after_pct,shares,status,source_url,fetched_at
+2015-03-09,1959,九州電力,19.25,24.2,1598万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-05-29,1959,みずほインターナショナル(Mizuho International plc),0.0,2.09,144万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-05-29,1959,みずほ信託銀行,0.0,1.02,"705,000株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-05-29,1959,みずほ証券,0.0,2.37,163万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-05-29,1959,新光投信,0.0,0.23,"156,000株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-09-15,1959,みずほインターナショナル(Mizuho International plc),2.09,2.46,171万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-09-15,1959,みずほ信託銀行,1.02,1.0,"701,000株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-09-15,1959,みずほ証券,2.37,3.19,222万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2015-09-15,1959,新光投信,0.23,0.38,"265,000株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2016-02-15,1959,Wellington Management Company LLP,0.0,3.67,242万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2016-02-15,1959,Wellington Management Japan Pte Ltd,0.0,2.06,136万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2016-10-14,1959,Wellington Management Company LLP,3.67,3.31,221万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2016-10-14,1959,Wellington Management Japan Pte Ltd,2.06,1.21,"813,867株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2017-05-15,1959,アセットマネジメントOne,0.0,4.22,296万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2017-05-15,1959,アセットマネジメントOneインターナショナル(Asset Management One International Ltd.),0.0,0.83,"582,100株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2019-05-31,1959,アセットマネジメントOne,4.22,3.46,246万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2019-05-31,1959,アセットマネジメントOneインターナショナル(Asset Management One International Ltd.),0.83,0.58,"415,400株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2020-06-24,1959,Mondrian Investment Partners Limited,0.0,5.02,355万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2022-01-24,1959,Mondrian Investment Partners Limited,5.02,3.92,277万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2024-02-15,1959,三井住友DSアセットマネジメント,0.0,4.74,336万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2024-02-15,1959,三井住友銀行,0.0,0.29,"207,498株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2026-04-15,1959,エフアイエルインベストメントマネジメントホンコンリミテッド(FIL Investment Management (Hong Kong) Limited),0.0,0.18,"130,500株",SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2026-04-15,1959,フィデリティ投信,0.0,4.83,341万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
+2026-06-15,1959,フィデリティ投信,4.83,6.21,440万株,SINGLE_SOURCE,https://irbank.net/E00146/share,2027-01-02T17:34:05.891220+09:00
