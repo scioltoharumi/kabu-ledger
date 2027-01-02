@@ -27,15 +27,21 @@ sections:
       - {kind: point, tone: watch, label: "利益率は一時的かも", note: "同業もそろって上昇"}
       - {kind: point, tone: watch, label: "人が増えないと消化できない", note: "有資格者が供給の上限"}
   price:
-    point: "高値から下げ、信用買いが重い"
+    point: "12月に戻したが、5月の高値には届かない"
     cards:
-      - {kind: change, label: "5月の高値からの下げ", from: 7346, to: 5483, unit: "円", mark: "✓", tone: bad, note: "8/27時点"}
       - kind: bars
-        label: "同業も5月以降そろって下げた"
+        label: "株価の動き（終値）"
+        unit: "円"
+        items:
+          - {name: "5月の高値", value: 7346, mark: "✓"}
+          - {name: "12月の初め", value: 4985, mark: "✓"}
+          - {name: "年末", value: 5941, mark: "✓"}
+      - kind: bars
+        label: "5月から8月は同業も下げた"
         unit: "%"
         items:
           - {name: "関電工", value: -25.4}
           - {name: "クラフティア", value: -16.3}
           - {name: "きんでん", value: -14.2}
           - {name: "高砂熱学", value: -6.0}
-      - {kind: stat, label: "信用倍率", value: "12.03倍", mark: "※", tone: bad, note: "8/21時点。将来の売り圧力"}
+      - {kind: change, label: "信用倍率", from: 12.03, to: 4.74, unit: "倍", mark: "※", tone: good, note: "8/21 → 12/25。将来の売り圧力は軽くなった"}
