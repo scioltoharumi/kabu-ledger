@@ -122,6 +122,11 @@ notes.json を書く。**一筆を書くのは調査対象の銘柄だけ。そ�
 - `news`: news.json から関連する見出しを**選ぶだけ**（date / title / url をそのまま）
 - `next_week`: 1〜2点
 
+**字数の上限**: summary 40字・interpretation 合計120字・next_week 1点30字。超えると
+--write が何も書かずに止まる。短く言い切る（公開ページでは一言と数字の札だけが開き、解釈は畳まれる）。
+決算・業績修正などで前提が変わった週は、調査対象の銘柄の図の札 `digests/{code}.yaml` も直す
+（`python src/digest.py {code}` が OK になること）。
+
 ```powershell
 python src/weekly_note.py --write notes.json
 ```

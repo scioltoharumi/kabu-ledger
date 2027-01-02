@@ -1,0 +1,40 @@
+code: "304A"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "旅行サイトの検索が柱。大型案件の時期で利益が振れる"
+sections:
+  company:
+    point: "旅行会社に検索の仕組みを売る"
+    cards:
+      - {kind: share, label: "旅行・観光業界の顧客", value: 77, mark: "※", note: "顧客に占める割合（約）"}
+      - {kind: flow, label: "お金の入り方", steps: ["受注", "開発", "検収で売上", "毎月の利用料"]}
+      - {kind: stat, label: "主要旅行会社への提供", value: "10社中8社", tone: good, note: "社長の説明による"}
+  financials:
+    point: "前期は大幅減益、今期は持ち直し"
+    cards:
+      - {kind: change, label: "3-5月の経常利益", from: 26, to: 75, unit: "百万円", mark: "✓", tone: good, note: "26/2期 → 27/2期"}
+      - {kind: stat, label: "上期の経常利益", value: "10倍", mark: "※", tone: good, note: "前年比。10/15の報道見出し"}
+      - {kind: stat, label: "手元の現金", value: "1,287百万円", mark: "✓", tone: good, note: "26/2期末"}
+      - {kind: share, label: "自己資本比率", value: 87.3, mark: "※", note: "27/2期1Q末。無借金に近い"}
+  outlook:
+    point: "大幅増益の計画。次の決算は1/14"
+    cards:
+      - {kind: change, label: "営業利益の会社計画", from: 71, to: 412, unit: "百万円", mark: "✓", tone: good, note: "26/2期実績 → 27/2期計画"}
+      - {kind: stat, label: "次の決算予定", value: "1/14", tone: flat, note: "2027年"}
+      - {kind: point, tone: bad, label: "検収のずれで利益が振れる", note: "26/2期は2度ずれて予想に届かず"}
+      - {kind: point, tone: watch, label: "客が旅行業界に偏る", note: "旅行需要や投資方針に左右される"}
+      - {kind: point, tone: watch, label: "技術者の数が受注の上限かも", note: "大型案件に人手を取られる"}
+  price:
+    point: "売買が少なく、決算で大きく動く"
+    cards:
+      - kind: bars
+        label: "決算の翌日の動き"
+        unit: "%"
+        note: "前日からの変化（おおよそ）"
+        items:
+          - {name: "25年10月", value: -13}
+          - {name: "26年4月", value: 10}
+          - {name: "26年7月", value: -7}
+          - {name: "26年10月", value: -9.7}
+      - {kind: change, label: "9月から年末の株価", from: 2065, to: 1804, unit: "円", mark: "✓", tone: bad, note: "9/25 → 12/28週の終値"}
+      - {kind: stat, label: "1週間の売買", value: "5,300株", mark: "※", tone: bad, note: "12/28週の合計。とても少ない"}

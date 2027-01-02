@@ -1,0 +1,43 @@
+code: "4075"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "AIソフトの会社。前期は大幅増益、今期の利益は横ばい計画"
+sections:
+  company:
+    point: "工場の異常を見つけるAIが主力"
+    cards:
+      - {kind: flow, label: "主力製品 Impulse", steps: ["音・画像", "AIが分析", "異常を検知"]}
+      - {kind: stat, label: "稼働したAIモデル", value: "3.5万超", tone: flat, note: "Impulseの累計。会社発表"}
+      - {kind: point, tone: flat, label: "社内文書の検索ソフトも主力", note: "製品名は Neuron ES"}
+      - {kind: point, tone: flat, label: "ロボット向けAIを新しい柱に", note: "フィジカルAIと呼ぶ分野"}
+  financials:
+    point: "前期は利益率が上がり、財務は厚い"
+    cards:
+      - kind: bars
+        label: "営業利益率"
+        unit: "%"
+        items:
+          - {name: "2025/7期", value: 13.2, mark: "※"}
+          - {name: "2026/7期", value: 17.5, mark: "✓"}
+      - {kind: stat, label: "自己資本比率", value: "78.2%", mark: "✓", tone: good, note: "2026年7月末。借入の記載なし"}
+      - {kind: stat, label: "手元の現金", value: "16.8億円", mark: "✓", tone: good, note: "2026年7月末"}
+  outlook:
+    point: "売上は伸ばすが、利益は横ばいの計画"
+    cards:
+      - kind: bars
+        label: "今期計画の伸び（前期比）"
+        unit: "%"
+        note: "2027年7月期の会社計画"
+        items:
+          - {name: "売上高", value: 19.1}
+          - {name: "営業利益", value: 0.0}
+          - {name: "純利益", value: -9.9}
+      - {kind: point, tone: good, label: "ロボット導入支援が伸びる余地", note: "受注額や件数は確認できていない"}
+      - {kind: point, tone: watch, label: "今期1Qは赤字が拡大", note: "12/11の報道。1Qは赤字になりやすい"}
+      - {kind: point, tone: watch, label: "業績より話題で動く株価", note: "「フィジカルAI」が材料"}
+  price:
+    point: "3月の高値から下げ、売買も少ない"
+    cards:
+      - {kind: change, label: "3月の高値と年末の株価", from: 1861, to: 1076, unit: "円", mark: "✓", tone: bad, note: "3/18 → 12/28週の終値"}
+      - {kind: stat, label: "信用で買われた株", value: "170千株", mark: "※", tone: watch, note: "12/25時点。将来の売り圧力"}
+      - {kind: stat, label: "1週間の売買", value: "110,200株", mark: "※", tone: watch, note: "12/28週。判定は「流動性低」"}

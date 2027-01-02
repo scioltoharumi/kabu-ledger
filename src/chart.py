@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import html
+import math
 import re
 from dataclasses import dataclass
 from datetime import date as _date
@@ -60,14 +61,36 @@ def _fmt(v: float, unit: str) -> str:
 
 
 def _wrap(inner: str, vb_w: int, vb_h: int, caption: str = "",
-          source_note: str = "") -> str:
-    """図を figure で包む。
+          source_note: str = "", extra: str = "") -> str:
+    """図を figure で包む。extra は図のすぐ下に出す HTML（出来事の一覧など）。
 
     source_note は「この図の数値がどこから来たか」。**必ず図と一緒に出す**。
     2ソース照合済みの値と、人が転記した未検証の値を同じ見た目で並べない
     （CLAUDE.md データ層／D7）。
     """
+    return _figure(
+        f'<svg viewBox="0 0 {vb_w} {vb_h}" role="img" '
+        f'preserveAspectRatio="xMidYMid meet">{inner}</svg>{extra}', caption, source_note)
+
+
+def _label_step(n: int, slot: float) -> int:
+    """横軸の文字を何本おきに出すか。スマホの文字（18px）で重ならない幅を確保する。
+
+    数えるのは右端から（いちばん新しい期・会社計画の名前を必ず残すため）。
+    """
+    return max(1, math.ceil(76 / slot)) if n else 1
+
+
+def _figure(content: str, caption: str, source_note: str) -> str:
     cap = ""
+    # 図の下は1文だけ。2文目からは「データの出どころ」の中へ（図の下が文章で埋まるため）
+    m = re.match(r"(.+?。)(.+)$", caption or "", re.S)
+    rest = ""
+    # 括弧の途中の「。」では切らない（例:「（3か月ぶんだけ。累計ではない）」）
+    while m and m.group(1).count("（") != m.group(1).count("）"):
+        m = re.match(r"(" + re.escape(m.group(1)) + r".+?。)(.+)$", caption, re.S)
+    if m and len(caption) > 40:
+        caption, rest = m.group(1), m.group(2).strip()
     if caption:
         cap = f'<figcaption>{html.escape(caption)}</figcaption>'
     src = ""
@@ -75,12 +98,17 @@ def _wrap(inner: str, vb_w: int, vb_h: int, caption: str = "",
         cls = "viz-src"
         if source_note.startswith("手書き"):
             cls = "viz-src viz-src-hand"
-        src = f'<p class="{cls}">{html.escape(source_note)}</p>'
-    return (
-        f'<figure class="viz">'
-        f'<svg viewBox="0 0 {vb_w} {vb_h}" role="img" '
-        f'preserveAspectRatio="xMidYMid meet">{inner}</svg>{cap}{src}</figure>'
-    )
+        if cls == "viz-src":      # 照合済みデータの図は1行の印だけ見せ、説明は押すと開く
+            src = ('<details class="viz-from"><summary>データの出どころ</summary>'
+                   + (f'<p class="viz-src">{html.escape(rest)}</p>' if rest else "")
+                   + f'<p class="{cls}">{html.escape(source_note)}</p></details>')
+            rest = ''
+        else:                     # 手書きの図の注意は畳まない（隠せないことが目的）
+            src = f'<p class="{cls}">{html.escape(source_note)}</p>'
+    if rest:
+        src = ('<details class="viz-from"><summary>図の説明</summary>'
+               f'<p class="viz-src">{html.escape(rest)}</p></details>') + src
+    return f'<figure class="viz">{content}{cap}{src}</figure>'
 
 
 # --- 棒グラフ（正負対応・単一系列） ---------------------------------------
@@ -94,7 +122,7 @@ def bar(data: list[dict], unit: str = "", caption: str = "",
         return ""
 
     W, H = 720, 300
-    pad_l, pad_r, pad_t, pad_b = 54, 12, 18, 52
+    pad_l, pad_r, pad_t, pad_b = 104, 12, 30, 52
     plot_w = W - pad_l - pad_r
     plot_h = H - pad_t - pad_b
 
@@ -152,8 +180,8 @@ def bar(data: list[dict], unit: str = "", caption: str = "",
                     f'class="viz-value">{html.escape(_fmt(p.value, unit))}</text>')
 
         # x ラベル（多いときは間引く）
-        step = 1 if n <= 12 else 2
-        if i % step == 0:
+        step = _label_step(n, slot)
+        if (n - 1 - i) % step == 0:
             parts.append(
                 f'<text x="{cx:.1f}" y="{H - pad_b + 20:.1f}" '
                 f'text-anchor="middle" class="viz-tick">'
@@ -174,7 +202,7 @@ def line(data: list[dict], unit: str = "", caption: str = "",
         return ""
 
     W, H = 720, 280
-    pad_l, pad_r, pad_t, pad_b = 54, 14, 20, 48
+    pad_l, pad_r, pad_t, pad_b = 104, 30, 30, 48
     plot_w = W - pad_l - pad_r
     plot_h = H - pad_t - pad_b
 
@@ -232,9 +260,9 @@ def line(data: list[dict], unit: str = "", caption: str = "",
                          f'text-anchor="middle" class="viz-value">'
                          f'{html.escape(_fmt(v, unit))}</text>')
 
-    step = 1 if n <= 12 else 2
+    step = _label_step(n, plot_w / max(n - 1, 1))
     for i, p in enumerate(pts):
-        if i % step:
+        if (len(pts) - 1 - i) % step:
             continue
         x = pad_l + step_x * i
         parts.append(f'<text x="{x:.1f}" y="{H - pad_b + 20:.1f}" '
@@ -288,7 +316,7 @@ def progress(done: float, target: float, unit: str = "",
     # 目標線
     parts.append(f'<line x1="{x_target:.1f}" y1="{y - 10}" x2="{x_target:.1f}" '
                  f'y2="{y + bh + 10}" stroke="{INK}" stroke-width="2"/>')
-    parts.append(f'<text x="{x_target:.1f}" y="{y - 16}" text-anchor="middle" '
+    parts.append(f'<text x="{x_target:.1f}" y="{y - 16}" text-anchor="end" '
                  f'class="viz-value">目標 {html.escape(_fmt(target, unit))}</text>')
 
     # ゼロ線
@@ -373,10 +401,10 @@ def range_pos(low: float, high: float, current: float, unit: str = "円",
 
     parts.append(f'<text x="{pad_l}" y="{y + bh + 30:.1f}" text-anchor="middle" '
                  f'class="viz-tick">{html.escape(low_label)}<tspan x="{pad_l}" '
-                 f'dy="14">{html.escape(_fmt(low, unit))}</tspan></text>')
+                 f'dy="20">{html.escape(_fmt(low, unit))}</tspan></text>')
     parts.append(f'<text x="{W - pad_r}" y="{y + bh + 30:.1f}" '
                  f'text-anchor="middle" class="viz-tick">'
-                 f'{html.escape(high_label)}<tspan x="{W - pad_r}" dy="14">'
+                 f'{html.escape(high_label)}<tspan x="{W - pad_r}" dy="20">'
                  f'{html.escape(_fmt(high, unit))}</tspan></text>')
 
     return _wrap("".join(parts), W, H, caption, source_note)
@@ -407,7 +435,7 @@ def timeline(data: list[dict], events: list[dict], unit: str = "円",
         return ""
 
     W, H = 720, 300
-    pad_l, pad_r, pad_t, pad_b = 54, 16, 34, 48
+    pad_l, pad_r, pad_t, pad_b = 104, 16, 34, 48
     plot_w = W - pad_l - pad_r
     plot_h = H - pad_t - pad_b
 
@@ -469,11 +497,7 @@ def timeline(data: list[dict], events: list[dict], unit: str = "円",
     parts.append(f'<text x="{W - pad_r}" y="{H - pad_b + 20}" text-anchor="end" '
                  f'class="viz-tick">{html.escape(_dfmt(days[-1]))}</text>')
 
-    # イベント点とラベル。置いたラベルの占有矩形を覚えておき、点の上→下→さらに
-    # 上→…の順で**最初に空いた段**に置く。偶奇交互だけの旧実装は、直近に密集する
-    # イベントが x クランプで右端の同じ位置に積み重なり判読不能になった。
-    # 文字幅は viewBox 座標での最大フォント（スマホは viz-value 16px / viz-tick 15px）
-    # で見積もる。過大な見積もりは余白になるだけだが、過小は重なりに戻る。
+    # 番号の置き場。点の上→下→さらに上…の順で最初に空いた所へ置く
     placed: list[tuple[float, float, float, float]] = []   # (x0, y0, x1, y1)
 
     def _collides(rect: tuple[float, float, float, float]) -> bool:
@@ -481,9 +505,11 @@ def timeline(data: list[dict], events: list[dict], unit: str = "円",
         return any(x0 < a1 and a0 < x1 and y0 < b1 and b0 < y1
                    for a0, b0, a1, b1 in placed)
 
-    for ev in (events or []):
-        if ev.get("value") is None:
-            continue
+    # 図の上には番号だけを置き、名前と日付は下の一覧に読める大きさで出す
+    # （スマホでは図が半分以下に縮み、図中の文字が読めず重なっていた。2027-01-02）
+    items: list[str] = []
+    R = 15.0
+    for n, ev in enumerate([e for e in (events or []) if e.get("value") is not None], 1):
         v = float(ev["value"])
         day = str(ev.get("date", ""))
         label = str(ev.get("label", ""))
@@ -492,57 +518,22 @@ def timeline(data: list[dict], events: list[dict], unit: str = "円",
         note = str(ev.get("note", "") or "")
         if note:
             tip += f" — {note}"
+        items.append(f'<li><b>{n}</b><span>{html.escape(_dfmt(day))}</span>'
+                     f'<span>{html.escape(label)}</span></li>')
+        cx = min(max(x, pad_l + R), W - pad_r - R)
+        slots = [sl for k in range(6) for sl in (y - 30 - k * 32, y + 30 + k * 32)
+                 if pad_t <= sl <= H - pad_b - R]
+        cy = next((sl for sl in slots if not _collides((cx - R, sl - R, cx + R, sl + R))),
+                  slots[0] if slots else y)
+        placed.append((cx - R, cy - R, cx + R, cy + R))
         parts.append(f'<g class="viz-dot"><title>{html.escape(tip)}</title>'
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{POS}" '
-                     f'stroke="var(--viz-surface)" stroke-width="2"/></g>')
-
-        # ラベルは2行（名前＋日付）。半幅ぶんクランプして viewBox からはみ出させない。
-        half = max(len(label) * 16, len(_dfmt(day)) * 15) / 2
-        half = min(max(half, 30.0), plot_w / 2)
-        tx = min(max(x, pad_l + half), W - pad_r - half)
-        slots: list[float] = []
-        for k in range(6):
-            slots.append(y - 34 - k * 37)   # 上へ1段ずつ
-            slots.append(y + 26 + k * 37)   # 下へ1段ずつ
-        # 縦の段が全部ふさがっていたら横へ退避する。イベントが直近に密集すると
-        # クランプで右端の同じ x に集まり、縦の段だけでは本当に置き場が尽きる。
-        # 引き出し線が点とラベルをつなぐので、横にずれても対応は追える。
-        shifts = (0.0, -120.0, -240.0, -360.0, 120.0)
-        chosen = None
-        for dx in shifts:
-            tx2 = min(max(tx + dx, pad_l + half), W - pad_r - half)
-            for ly in slots:
-                if ly - 17 < pad_t or ly + 18 > H - pad_b:
-                    continue                # 枠外の段は使わない
-                rect = (tx2 - half, ly - 17, tx2 + half, ly + 18)
-                if not _collides(rect):
-                    chosen = (tx2, ly, rect)
-                    break
-            if chosen is not None:
-                break
-        if chosen is None:
-            # それでも置けないときは枠内の最初の段に置く（決定論。
-            # 最悪でも1件ぶんの重なりで止まり、ツールチップは常に無傷）
-            for ly in slots:
-                if ly - 17 >= pad_t and ly + 18 <= H - pad_b:
-                    chosen = (tx, ly, (tx - half, ly - 17, tx + half, ly + 18))
-                    break
-        if chosen is None:
-            continue
-        tx, ly, rect = chosen
-        placed.append(rect)
-        above = ly < y
-        # 引き出し線（点とラベルのつながりを色に頼らず示す。クランプで x が
-        # ずれたときは斜めに引いて、どの点のラベルかを保つ）
-        parts.append(f'<line x1="{x:.1f}" y1="{(y - 8) if above else (y + 8):.1f}" '
-                     f'x2="{tx:.1f}" y2="{(ly + 4) if above else (ly - 12):.1f}" '
-                     f'stroke="{MUTED}" stroke-width="1"/>')
-        parts.append(f'<text x="{tx:.1f}" y="{ly:.1f}" text-anchor="middle" '
-                     f'class="viz-value">{html.escape(label)}</text>')
-        parts.append(f'<text x="{tx:.1f}" y="{ly + 14:.1f}" text-anchor="middle" '
-                     f'class="viz-tick">{html.escape(_dfmt(day))}</text>')
-
-    return _wrap("".join(parts), W, H, caption, source_note)
+                     f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{cx:.1f}" y2="{cy:.1f}" stroke="{MUTED}" stroke-width="1"/>'
+                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{POS}" '
+                     f'stroke="var(--viz-surface)" stroke-width="2"/>'
+                     f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R:g}" fill="var(--viz-ink)"/>'
+                     f'<text x="{cx:.1f}" y="{cy + 7:.1f}" text-anchor="middle" class="viz-no">{n}</text></g>')
+    legend = f'<ol class="viz-ev">{"".join(items)}</ol>' if items else ""
+    return _wrap("".join(parts), W, H, caption, source_note, legend)
 
 
 # --- 定性図（数値を持たない構造図） ----------------------------------------
@@ -552,21 +543,14 @@ def timeline(data: list[dict], events: list[dict], unit: str = "円",
 _DIGIT_RE = re.compile(r"[0-9０-９①-⒛⁰-⁹¹²³]")
 
 
-def _wrap_chars(text: str, width: int) -> list[str]:
-    """文字数で折り返す（CJK 主体の等幅近似。単語境界は考えない）。"""
-    width = max(width, 2)
-    return [text[i:i + width] for i in range(0, len(text), width)] or [""]
-
-
 def diagram(steps: list[dict], caption: str = "", source_note: str = "") -> str:
-    """横並びのボックス＋矢印。**数字が1文字でも入っていたら描かない**。
+    """上から下への流れ図。**数字が1文字でも入っていたら描かない**。
 
     数値は検証済みデータ由来の図でしか出さない（D30/D31）。chartdata 側でも
     拒否するが、render 単体で呼ばれても嘘を描かないようここでも落とす
     （照合を通らない値を表示側でもう一度落とす、の流儀）。
 
-    ラベル・注記は箱幅の文字数で折り返し、行数に応じて箱の高さを伸ばす。
-    1行で置くだけの旧実装は、長い注記が箱をはみ出して隣の注記と重なっていた。
+    SVG の横並びはスマホで文字が潰れたので、HTML で縦に並べる（2027-01-02）。
     """
     items: list[tuple[str, str]] = []
     for s in steps or []:
@@ -580,48 +564,11 @@ def diagram(steps: list[dict], caption: str = "", source_note: str = "") -> str:
     if not items:
         return ""
 
-    n = len(items)
-    W = 720
-    pad, gap = 14, 30
-    bw = (W - pad * 2 - gap * (n - 1)) / n
-    # 文字幅はスマホの最大フォント（viz-value 16px / viz-tick 15px）で見積もる。
-    boxes = [(_wrap_chars(label, int((bw - 16) // 16)),
-              _wrap_chars(note, int((bw - 16) // 15)) if note else [])
-             for label, note in items]
-    LH_LABEL, LH_NOTE = 19, 16
-    th = max(LH_LABEL * len(ls) + (4 + LH_NOTE * len(ns) if ns else 0)
-             for ls, ns in boxes)
-    y, bh = 26, th + 26
-    H = y + bh + 26
-    cy = y + bh / 2
-    parts: list[str] = []
-    for i, (label_lines, note_lines) in enumerate(boxes):
-        x = pad + i * (bw + gap)
-        if i:
-            ax0, ax1 = x - gap + 5, x - 5
-            parts.append(f'<line x1="{ax0:.1f}" y1="{cy:.1f}" '
-                         f'x2="{ax1 - 6:.1f}" y2="{cy:.1f}" '
-                         f'stroke="{MUTED}" stroke-width="2"/>')
-            parts.append(f'<path d="M{ax1:.1f},{cy:.1f} l-8,-5 l0,10 z" '
-                         f'fill="{MUTED}"/>')
-        parts.append(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh}" '
-                     f'rx="8" fill="{GRID}" opacity="0.45" stroke="{AXIS}"/>')
-        tx = x + bw / 2
-        own = (LH_LABEL * len(label_lines)
-               + (4 + LH_NOTE * len(note_lines) if note_lines else 0))
-        ty = cy - own / 2 + 14          # 先頭行のベースライン（箱内で上下中央）
-        for ln in label_lines:
-            parts.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" '
-                         f'class="viz-value">{html.escape(ln)}</text>')
-            ty += LH_LABEL
-        if note_lines:
-            ty += 4 - (LH_LABEL - LH_NOTE)
-            for ln in note_lines:
-                parts.append(f'<text x="{tx:.1f}" y="{ty:.1f}" '
-                             f'text-anchor="middle" class="viz-tick">'
-                             f'{html.escape(ln)}</text>')
-                ty += LH_NOTE
-    return _wrap("".join(parts), W, H, caption, source_note)
+    steps_html = "".join(
+        f'<li><b>{html.escape(label)}</b>'
+        + (f'<span>{html.escape(note)}</span>' if note else "") + "</li>"
+        for label, note in items)
+    return _figure(f'<ol class="viz-flow">{steps_html}</ol>', caption, source_note)
 
 
 # --- ディスパッチ ---------------------------------------------------------

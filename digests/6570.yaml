@@ -1,0 +1,44 @@
+code: "6570"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "売上は4年で倍増。買収の分を除いた実力と、重い信用買いが論点"
+sections:
+  company:
+    point: "クレーンゲーム店「アピナ」で稼ぐ"
+    cards:
+      - kind: bars
+        label: "売上の内訳"
+        unit: "百万円"
+        note: "2026年4〜6月。その他はトレカなど"
+        items:
+          - {name: "施設運営", value: 5085, mark: "※"}
+          - {name: "その他", value: 2005, mark: "※"}
+          - {name: "機器販売", value: 292, mark: "※"}
+      - {kind: stat, label: "店の数", value: "76店舗", mark: "※", note: "2026年6月末時点"}
+      - {kind: stat, label: "増益のうち「その他」の分", value: "およそ6割", tone: watch, note: "4〜6月。買収したトレカ店など"}
+  financials:
+    point: "稼ぐ力は上向き。現金は出店に回る"
+    cards:
+      - {kind: change, label: "営業利益率", from: 7.75, to: 8.48, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: change, label: "借金は自己資本の何倍か", from: 1.53, to: 1.13, unit: "倍", mark: "✓", tone: good, note: "2024/3期 → 2026/3期"}
+      - kind: bars
+        label: "入る現金と投資に出る現金"
+        unit: "百万円"
+        note: "2026/3期。差額は借入で補う"
+        items:
+          - {name: "本業の現金", value: 4036, mark: "✓"}
+          - {name: "投資", value: -4280, mark: "✓"}
+  outlook:
+    point: "11月に上方修正。買収頼みかが見どころ"
+    cards:
+      - {kind: stat, label: "今期の経常利益の見通し", value: "66%上方修正", tone: good, note: "11/11時点。報道の見出しによる"}
+      - {kind: stat, label: "主力の施設運営の利益", value: "+49.4%", mark: "※", tone: good, note: "2026年4〜6月、前年同期比"}
+      - {kind: point, tone: watch, label: "来店が鈍ると店が重荷に", note: "出店の費用が先に出ている"}
+      - {kind: point, tone: watch, label: "トレカ相場に左右される", note: "在庫を持つ買取販売のため"}
+      - {kind: point, tone: watch, label: "大株主の構成が動いた", note: "11〜12月に開示。中身は未確認"}
+  price:
+    point: "11月に急落、年末に上昇。信用買いが重い"
+    cards:
+      - {kind: change, label: "11月の急落", from: 3840, to: 3030, unit: "円", mark: "✓", tone: bad, note: "11/9の週。株の分売も発表"}
+      - {kind: change, label: "年末の値動き", from: 3595, to: 4170, unit: "円", mark: "✓", tone: good, note: "12/28の週。会社の開示なし"}
+      - {kind: stat, label: "信用倍率", value: "20.97倍", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}

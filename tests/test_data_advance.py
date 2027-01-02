@@ -69,6 +69,7 @@ _PATCH_TARGETS = (
     ("report", {"ROOT": "", "REPORTS": "reports"}),
     ("chartdata", {"ROOT": "", "DATA": "data"}),
     ("verification", {"ROOT": ""}),
+    ("digest", {"ROOT": ""}),      # 読むだけ。build / checks は root= を渡す
     ("fetch_source", {"ROOT": "", "REPORTS": "reports",
                       "FETCH_LOG": "data/verification/fetch_log.csv"}),
     # log_fetch() は fetch_source.py の CLI からしか呼ばれず build.main() は

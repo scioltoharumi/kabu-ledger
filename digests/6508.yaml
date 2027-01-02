@@ -1,0 +1,32 @@
+code: "6508"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "利益は急拡大した。受注の回復が続くかが論点"
+sections:
+  company:
+    point: "変圧器など電力設備をつくる重電メーカー"
+    cards:
+      - {kind: stat, label: "受注から売上まで", value: "1〜2年", note: "値段は受注した時に決まる"}
+      - {kind: point, tone: good, label: "納めた後も長く稼げる", note: "保守と更新の仕事が続く"}
+      - {kind: point, tone: good, label: "データセンターでも需要", note: "新設には変電設備の増設が要る"}
+  financials:
+    point: "利益は4期で3倍超。現金は振れが大きい"
+    cards:
+      - {kind: change, label: "1年間の営業利益", from: 8539, to: 27122, unit: "百万円", mark: "✓", tone: good, note: "2023/3期 → 2026/3期"}
+      - {kind: change, label: "営業利益率", from: 7.14, to: 8.31, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: change, label: "自己資本比率", from: 37.8, to: 46.8, unit: "%", mark: "✓", tone: good, note: "2024/3期 → 2026/3期"}
+      - {kind: change, label: "手元に残ったお金", from: 26389, to: 364, unit: "百万円", mark: "✓", tone: watch, note: "2025/3期 → 2026/3期。年で振れる"}
+  outlook:
+    point: "電力需要は増える見通し。受注の回復が鍵"
+    cards:
+      - {kind: change, label: "データセンターの電力", from: 47, to: 616, unit: "万kW", tone: good, note: "国の見通し。2025→2034年度"}
+      - {kind: change, label: "1年間の受注は減った", from: 383590, to: 358239, unit: "百万円", mark: "※", tone: bad, note: "2025/3期 → 2026/3期"}
+      - {kind: stat, label: "その後の受注", value: "+12.4%", tone: good, note: "2026年4〜6月。続くかは未確認"}
+      - {kind: point, tone: good, label: "通期の利益予想を上方修正", note: "10/30の報道。経常利益を4%"}
+      - {kind: point, tone: watch, label: "海外の大手とも競争", note: "データセンター向けは特に"}
+  price:
+    point: "秋に大きく下げ、年末にかけて戻した"
+    cards:
+      - {kind: change, label: "10月からの下げ", from: 12340, to: 6198, unit: "円", mark: "✓", tone: bad, note: "10/9 → 11/20"}
+      - {kind: change, label: "その後の戻り", from: 6198, to: 8675, unit: "円", mark: "✓", tone: good, note: "11/20 → 12月末"}
+      - {kind: stat, label: "信用倍率", value: "23.65倍", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}

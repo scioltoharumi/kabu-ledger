@@ -1,0 +1,47 @@
+code: "4707"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "新潟の地質調査・土木設計の会社。今期は減益の見通し"
+sections:
+  company:
+    point: "国や自治体の調査・設計で稼ぐ"
+    cards:
+      - {kind: share, label: "調査・設計の売上", value: 88, note: "全体に占める割合。当台帳の計算"}
+      - {kind: stat, label: "官公庁向けの売上", value: "およそ9割", mark: "†", tone: flat, note: "国・県・市町村が中心"}
+      - {kind: stat, label: "従業員", value: "202名", mark: "†", tone: flat, note: "技術者の数と資格が事業の土台"}
+      - {kind: stat, label: "拠点", value: "8か所", mark: "†", tone: flat, note: "新潟・東北・東京。西日本は無し"}
+  financials:
+    point: "利益は年ごとに振れ、手元現金は薄い"
+    cards:
+      - {kind: stat, label: "自己資本比率", value: "60.8%", mark: "†", tone: good, note: "2026年7月時点。高いほど安全"}
+      - {kind: stat, label: "手元の現金", value: "155百万円", mark: "✓", tone: watch, note: "2025/10期末。総資産の2%台"}
+      - kind: bars
+        label: "本業で入ったお金"
+        unit: "百万円"
+        note: "営業キャッシュフロー"
+        items:
+          - {name: "2023/10期", value: 56, mark: "✓"}
+          - {name: "2024/10期", value: 338, mark: "✓"}
+          - {name: "2025/10期", value: 106, mark: "✓"}
+  outlook:
+    point: "受注が減り、今期も減益の見通し"
+    cards:
+      - {kind: stat, label: "受注高の減り", value: "14.6%減", mark: "†", tone: bad, note: "2026年7月までの9か月、前年比"}
+      - {kind: point, tone: bad, label: "今期は26%の減益見通し", note: "12/4の報道。経常利益"}
+      - {kind: point, tone: watch, label: "前期の経常利益は下振れ", note: "12/4の報道。数値は台帳に未取込"}
+      - {kind: point, tone: good, label: "国の防災・老朽化対策が追い風", note: "予算規模は台帳で未確認"}
+      - {kind: point, tone: watch, label: "人手不足で消化できない恐れ", note: "技術者の増減は追えていない"}
+  price:
+    point: "秋の上げを消し、売買はごく少ない"
+    cards:
+      - kind: bars
+        label: "株価の動き（週末の終値）"
+        unit: "円"
+        note: "最後は年末の12/28週"
+        items:
+          - {name: "9/14週", value: 346, mark: "✓"}
+          - {name: "10/5週", value: 397, mark: "✓"}
+          - {name: "12/28週", value: 309, mark: "✓"}
+      - {kind: stat, label: "1週間の売買", value: "30,000株", mark: "※", tone: watch, note: "12/28週。判定は「流動性低」"}
+      - {kind: stat, label: "信用で買われた株", value: "97.2千株", mark: "※", tone: watch, note: "12/25時点。将来の売り圧力"}
+      - {kind: stat, label: "株価は純資産の何倍か", value: "0.55倍程度", tone: flat, note: "8/27時点。当台帳の計算"}

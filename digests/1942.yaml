@@ -1,0 +1,41 @@
+code: "1942"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "稼ぐ力は過去最高。続くかどうかが論点"
+sections:
+  company:
+    point: "首都圏最大手の電気設備工事会社"
+    cards:
+      - {kind: share, label: "東京電力グループ向け", value: 24, mark: "†", note: "売上に占める割合"}
+      - {kind: change, label: "従業員の増え方（年）", from: 87, to: 254, unit: "名", mark: "†", tone: good, note: "直近5年で最大の増加"}
+  financials:
+    point: "利益率が1年で大きく上がった"
+    cards:
+      - {kind: change, label: "営業利益率", from: 8.68, to: 11.2, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: stat, label: "自己資本比率", value: "61.4%", mark: "✓", tone: good, note: "借金がほとんど無い"}
+      - {kind: share, label: "総利益率（直近1Q）", value: 18.1, mark: "†", note: "前年の同じ期は15.2%"}
+  outlook:
+    point: "受注は積み上がる。続くかは未確認"
+    cards:
+      - kind: bars
+        label: "受注が工事高を上回る"
+        unit: "億円"
+        items:
+          - {name: "新規受注", value: 7315, mark: "†"}
+          - {name: "完成工事", value: 6378, mark: "†"}
+      - {kind: change, label: "中計の営業利益目標", from: 670, to: 900, unit: "億円", mark: "†", tone: good}
+      - {kind: point, tone: watch, label: "利益率は一時的かも", note: "同業もそろって上昇"}
+      - {kind: point, tone: watch, label: "人が増えないと消化できない", note: "有資格者が供給の上限"}
+  price:
+    point: "高値から下げ、信用買いが重い"
+    cards:
+      - {kind: change, label: "5月の高値からの下げ", from: 7346, to: 5483, unit: "円", mark: "✓", tone: bad, note: "8/27時点"}
+      - kind: bars
+        label: "同業も5月以降そろって下げた"
+        unit: "%"
+        items:
+          - {name: "関電工", value: -25.4}
+          - {name: "クラフティア", value: -16.3}
+          - {name: "きんでん", value: -14.2}
+          - {name: "高砂熱学", value: -6.0}
+      - {kind: stat, label: "信用倍率", value: "12.03倍", mark: "※", tone: bad, note: "8/21時点。将来の売り圧力"}

@@ -1,0 +1,53 @@
+code: "1959"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "利益率は上がった。宇久島の工事の遅れが不安材料"
+sections:
+  company:
+    point: "ビル・工場の電気と空調の工事が柱"
+    cards:
+      - kind: bars
+        label: "売上の中身"
+        unit: "%"
+        note: "2026年3月期"
+        items:
+          - {name: "ビル等の電気", value: 50.1, mark: "※"}
+          - {name: "空調管", value: 34.1, mark: "※"}
+          - {name: "電柱・配電網", value: 11.9, mark: "※"}
+          - {name: "その他", value: 3.9, mark: "※"}
+      - {kind: share, label: "九州電力グループ向け", value: 11.7, mark: "※", note: "設備工事の売上に占める割合"}
+  financials:
+    point: "利益率は上がったが、現金は減った"
+    cards:
+      - {kind: change, label: "売上はほぼ横ばい", from: 4691, to: 4761, unit: "億円", mark: "✓", tone: flat, note: "2024/3期 → 2026/3期"}
+      - {kind: change, label: "工事などの利益率", from: 13.8, to: 18.3, unit: "%", mark: "※", tone: good, note: "売上総利益率。2024/3→2026/3"}
+      - {kind: change, label: "手元の現金", from: 946, to: 505, unit: "億円", mark: "✓", tone: bad, note: "2024/3期末 → 2026/3期末"}
+      - {kind: stat, label: "自己資本比率", value: "66.4%", mark: "✓", tone: good, note: "2026/3期末。借金に頼らない度合い"}
+  outlook:
+    point: "受注は増加。宇久島の工事は後ずれ"
+    cards:
+      - kind: bars
+        label: "4-6月は受注増・売上減"
+        unit: "%"
+        note: "2026年。前年同期比"
+        items:
+          - {name: "受注高", value: 16.1, mark: "†"}
+          - {name: "工事の残り", value: 9.1, mark: "†"}
+          - {name: "売上高", value: -1.9, mark: "†"}
+          - {name: "営業利益", value: -3.3, mark: "†"}
+      - {kind: stat, label: "今期の経常利益の計画", value: "10%上方修正", mark: "※", tone: good, note: "10/29の報道見出し。増配も発表"}
+      - {kind: point, tone: bad, label: "宇久島の太陽光が未決着", note: "許可・資金・増額の交渉中。1Q時点"}
+      - {kind: point, tone: watch, label: "利益率は続かない可能性", note: "建設需要が緩んだ場合"}
+      - {kind: point, tone: watch, label: "人手が売上の上限になる", note: "有資格者は年単位でしか増えない"}
+  price:
+    point: "2月の高値より低い。決算で大きく動く"
+    cards:
+      - {kind: change, label: "2月の高値と年末の株価", from: 10565, to: 8133, unit: "円", mark: "✓", tone: bad, note: "2/27 → 12/28週の終値"}
+      - kind: bars
+        label: "決算の日に大きく動く"
+        unit: "%"
+        note: "2026年。前日からの動き"
+        items:
+          - {name: "4/28本決算", value: 6.1}
+          - {name: "7/30 1Q", value: -8.2}
+      - {kind: stat, label: "信用倍率", value: "7.46倍", mark: "※", tone: watch, note: "12/25時点。将来の売り圧力"}

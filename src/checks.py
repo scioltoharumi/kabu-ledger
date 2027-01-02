@@ -1113,6 +1113,30 @@ def check_estimates(rep: Report, repo_root: Path) -> None:
             rep.fail("estimates", rel, msg)
 
 
+def check_digests(rep: Report, repo_root: Path) -> None:
+    """図の札（digests/*.yaml）の検査。**監視中の銘柄のレポートに札が無ければ FAIL**。
+
+    文章だけのページを公開させないための関門（2027-01-02 マスター指示）。
+    札の数字がレポート本文に無い・記号が本文と違う・長すぎる、も FAIL にする。
+    """
+    import digest as _dg
+    master_path = repo_root / "data" / "master.yaml"
+    if not master_path.exists() or not (repo_root / "digests").exists():
+        return
+    master = yaml.safe_load(master_path.read_text(encoding="utf-8")) or {}
+    watched = {str(s["code"]) for s in Y.watched_stocks(master)}
+    for path in sorted((repo_root / "reports").glob("*.md")):
+        code, rel = path.stem, f"digests/{path.stem}.yaml"
+        data = _dg.load(code, repo_root)
+        if data is None:
+            if code in watched:
+                rep.fail("digests", rel, "図の札が無い。文章だけのレポートは公開しない"
+                                         "（書き方は src/digest.py の冒頭）")
+            continue
+        for msg in _dg.validate(data, path.read_text(encoding="utf-8")):
+            rep.fail("digests", rel, msg)
+
+
 def check_revisions(rep: Report, data_dir: Path) -> None:
     """訂正台帳そのものの検査。**記録だけあって実体が無い**状態を許さない。"""
     path = data_dir / "revisions.csv"
@@ -4409,6 +4433,7 @@ def run_checks(data_dir: Path, baseline: Baseline | None,
     check_stamps(rep, data_dir, master)
     check_revisions(rep, data_dir)
     check_estimates(rep, repo_root if repo_root is not None else ROOT)
+    check_digests(rep, repo_root if repo_root is not None else ROOT)
     return rep
 
 

@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import chart as C
 import chartdata as CD
+import digest as DG
 import estimate as EST
 import judge as J
 import shape_chart as SC
@@ -1227,13 +1228,45 @@ def unevaluated_block() -> str:
 
 # --- 銘柄ページ -----------------------------------------------------------
 
-def render_section(rep: R.Report, key: str, title: str, charts: dict) -> str:
+def more(inner: str, text: str, as_of: str = "") -> str:
+    """文章の置き場。図の下に畳み、どれだけ書いてあるかは字数で必ず伝える。
+
+    as_of（YYYY-MM）があれば、いつまでに書いた文章かも見出しに出す
+    （札は新しいのに畳んだ本文が古い、を読み手に気づかせる）。
+    """
+    when = ""
+    if re.match(r"\d{4}-\d{2}", as_of):
+        when = f"・{int(as_of[:4])}年{int(as_of[5:7])}月までの文章"
+    n = len(re.sub(r"\s", "", re.sub(r"<[^>]+>", "", text)))
+    return (f'<details class="more"><summary>くわしく読む（約{max(1, round(n / 100)) * 100:,}字{when}）</summary>'
+            f"{inner}</details>")
+
+
+OPEN_CHARTS = 2   # 節の先頭に開いて見せる図の数。残りは文章と一緒に畳む
+
+
+def render_section(rep: R.Report, key: str, title: str, charts: dict,
+                   digest: dict | None = None) -> str:
+    """節 = 要点1行 → 図の札 → グラフ → 「くわしく読む」（元の文章）。
+
+    札（digests/）が無い銘柄でも、文章は畳んでグラフだけ先に出す。
+    """
     body_md = rep.sections.get(key)
     if not body_md:
         return ""
     if key == "updates":
         return render_updates(rep, title, charts)
-    return f"<h2>{html.escape(title)}</h2>" + to_html(body_md, charts)
+    head = f"<h2>{html.escape(title)}</h2>"
+    if key == "sources":
+        return head + to_html(body_md, charts)
+    sec = ((digest or {}).get("sections") or {}).get(key)
+    shown = [m.group(0) for m in CHART_RE.finditer(body_md)][:OPEN_CHARTS]
+    rest = body_md
+    for tag in shown:
+        rest = rest.replace(tag, "", 1)
+    return (head + (DG.render_section(sec) if sec else "")
+            + "".join(expand_charts(tag, charts) for tag in shown)
+            + more(to_html(rest, charts), rest, str((digest or {}).get("body_as_of") or "")))
 
 
 # 週次アップデートを畳まずに見せる週数。それ以前は details に畳む
@@ -1241,10 +1274,31 @@ def render_section(rep: R.Report, key: str, title: str, charts: dict) -> str:
 RECENT_WEEKS = 3
 
 
+_WK_ONE = re.compile(r"^\*\*(?!次週)(.+?)\*\*[ 　]*$", re.M)
+_WK_PX = re.compile(r"週間 ([+\-−][\d.]+)%")
+_WK_VOL = re.compile(r"出来高: 前週比 ([+\-−][\d.]+)%")
+_WK_CR = re.compile(r"信用倍率: ([\d.]+)倍")
+_WK_NEWS = re.compile(r"^- ニュース: .+$", re.M)
+
+
 def _update_card(head: str, body_md: str, charts: dict) -> str:
+    """1週ぶん。一言・数字の札・見出しだけを見せ、解釈などの文章は畳む。"""
+    one = _WK_ONE.search(body_md)
+    tiles = []
+    for label, rx, unit in (("株価（週間）", _WK_PX, "%"), ("出来高（前週比）※", _WK_VOL, "%"),
+                            ("信用倍率※", _WK_CR, "倍")):
+        m = rx.search(body_md)
+        if m:   # 良し悪しの色は株価だけ。出来高の増減はそれ自体では良くも悪くもない
+            cls = "" if rx is not _WK_PX else " t-bad" if m.group(1)[0] in "-−" else " t-good"
+            tiles.append(f'<div class="dg-c"><div class="dg-l">{label}</div>'
+                         f'<div class="dg-v{cls}">{html.escape(m.group(1))}<small>{unit}</small></div></div>')
+    news = "\n".join(_WK_NEWS.findall(body_md))
     return ('<div class="upd">'
             f"<h3>{html.escape(head)}</h3>"
-            + to_html(body_md, charts) + "</div>")
+            + (f'<p class="dg-point-line">{mark_badges(html.escape(one.group(1)))}</p>' if one else "")
+            + (f'<div class="dg dg-3">{"".join(tiles)}</div>' if tiles else "")
+            + (to_html(news, charts) if news else "")
+            + more(to_html(body_md, charts), body_md) + "</div>")
 
 
 def render_updates(rep: R.Report, title: str, charts: dict) -> str:
@@ -1258,8 +1312,7 @@ def render_updates(rep: R.Report, title: str, charts: dict) -> str:
     entries = rep.week_entries()
     if not entries:
         return ""
-    parts = ['<p class="lede">新しい週を上に置いている。'
-             "過去の記述は書き換えず、そのまま残している。</p>"]
+    parts = []
     for head, body_md in entries[:RECENT_WEEKS]:
         parts.append(_update_card(head, body_md, charts))
     older = entries[RECENT_WEEKS:]
@@ -1724,7 +1777,16 @@ def render_estimate(code: str) -> str:
             "最も効く変数（売上側）",
             f'<span class="k-value-sm">{html.escape(str(top.get("var", "")))}</span>',
             f"+10%で営業利益 {top['delta_op_pct']:+.1f}%"))
-    body = lede + '<div class="kpi">' + "".join(tiles) + "</div>"
+    bars = [{"name": n, "value": round(v / 100, 1)} for n, v in (
+        ("前期実績", (comp.get("prev_actual") or {}).get("operating_income")),
+        ("会社計画", plan_op), ("市場予想", mf_op), ("当台帳推定", op))
+        if isinstance(v, (int, float))]
+    graph = ""
+    if len(bars) >= 2:
+        graph = '<div class="dg">' + DG._card(
+            {"kind": "bars", "label": "営業利益の比較（推定は仮定を置いた概算）", "unit": "億円", "items": bars}) + "</div>"
+    top_html = f'<p class="lede">{status_pill} 対象期 <b>{period}</b></p>' + graph + '<div class="kpi">' + "".join(tiles) + "</div>"
+    body = lede
 
     # --- 前期実績・会社計画・推定・実績の比較 ---
     prev = comp.get("prev_actual") or {}
@@ -1842,6 +1904,7 @@ def render_estimate(code: str) -> str:
 
     status_ja = "作成済み" if confirmed else "作りかけ"
     hint = f"対象 {m.get('period', '')}・{status_ja}・変数 {len(cards)} 個"
+    body = top_html + more(body, body)
     return fold("次期売上・利益推定", hint, f'<div class="est">{body}</div>',
                 wide=True)
 
@@ -1869,13 +1932,12 @@ def build_stock_page(rep: R.Report, as_of: str,
         why = html.escape(" ".join(str(stock.get("watch_reason") or "").split()))
         since = html.escape(str(stock.get("watch_since") or ""))
         watch_note = (
-            '<p class="note note-warn"><strong>この銘柄は監視対象から外している'
+            '<div class="note note-warn"><strong>監視対象から外している'
             + (f"（{since}〜）" if since else "")
-            + "。</strong>株価・財務の取得も判定も止めているので、"
-            "以下の数値と判定は<strong>その時点で凍ったもの</strong>であり、"
-            "現在の姿ではない。記録は消していない。"
-            + (f"<br>外した理由: {why}" if why else "")
-            + "</p>")
+            + "。数値はその時点のまま</strong>"
+            # 理由は必ず載せる（不変条件）。長いので、見出しだけ開いて本文は畳む
+            + (more(f"<p>外した理由: {why}</p>", why).replace("くわしく読む", "外した理由", 1) if why else "")
+            + "</div>")
 
     head = (
         f"<h1>{name}（{code}）{flag}</h1>"
@@ -1884,8 +1946,15 @@ def build_stock_page(rep: R.Report, as_of: str,
         + watch_note
     )
     lead_md = strip_title(rep.lead)
+    digest = DG.load(rep.code, ROOT)
+    lead_html = to_html(lead_md, charts)
+    if digest and digest.get("lead"):
+        lead_html = (f'<p class="dg-point-line dg-lead">{html.escape(str(digest["lead"]))}</p>'
+                     + more(lead_html, lead_md))
+    elif len("".join(lead_md.split())) > 90:      # 札の無い銘柄（監視対象外）も文章は畳む
+        lead_html = more(lead_html, lead_md)
     body = (head + kpi_tiles(rep.code, rep.meta, as_of, stock)
-            + to_html(lead_md, charts))
+            + lead_html)
 
     # 大きく2つに畳む（既定は閉）: 週次アップデート／会社概要。
     # 検証の記録（裏取り・数値の検証状況）は会社概要の末尾に含める。
@@ -1900,10 +1969,11 @@ def build_stock_page(rep: R.Report, as_of: str,
     body += render_estimate(rep.code)
 
     company = "".join(
-        render_section(rep, key, title, charts)
-        for key, title in R.SECTIONS if key != "updates")
-    company += render_verify(rep)
-    company += render_verification(rep, charts)
+        render_section(rep, key, title, charts, digest)
+        for key, title in R.SECTIONS if key not in ("updates", "sources"))
+    company += fold("出典と検証の記録", "数値と記述がどこまで確かめられているか",
+                    render_section(rep, "sources", "出典", charts)
+                    + render_verify(rep) + render_verification(rep, charts))
     sec_titles = "・".join(t for k, t in R.SECTIONS if k != "updates")
     body += fold("会社概要", f"{sec_titles}・検証の記録", company)
 
@@ -2008,6 +2078,11 @@ def build_data_page(master: dict, reports: dict[str, R.Report], as_of: str) -> N
 
     body = (
         "<h1>データの出どころ</h1>"
+        + '<p class="dg-point-line">2か所で一致した数字だけを採用している</p>'
+        + '<div class="dg">' + DG._card({"kind": "bars", "label": "財務の数字の確かめ具合", "unit": "件", "items": [
+            {"name": "一致した", "value": total["ok"]}, {"name": "食い違い", "value": total["mismatch"]},
+            {"name": "1か所だけ", "value": total["single"]}]}) + "</div>"
+        + "<h2>このページについて</h2>"
         '<p class="lede">数値がどこから来たのかを開示する。'
         "各銘柄の詳しい出典は、それぞれのレポート末尾「出典」にある。</p>"
         + "<h2>どこまで確かめられているか</h2>"
@@ -2046,8 +2121,23 @@ def build_data_page(master: dict, reports: dict[str, R.Report], as_of: str) -> N
         "分かったふりをしない</li>"
         + "</ul>"
     )
-    (DOCS / "data.html").write_text(page("データの出どころ", body, as_of, 0),
+    (DOCS / "data.html").write_text(page("データの出どころ", fold_sections(body), as_of, 0),
                                     encoding="utf-8", newline="\n")
+
+
+def fold_sections(body: str) -> str:
+    """h2 ごとに畳む（読み方・データの出どころ用）。見出しだけが並び、押すと開く。
+
+    `#stamps` のような見出しへのリンクは、畳んだ中の目印に付け替える
+    （閉じた details の中を指すリンクは、ブラウザが自動で開いて届く）。
+    """
+    parts = re.split(r'<h2(?: id="([^"]*)")?>(.*?)</h2>', body, flags=re.S)
+    out = [parts[0]]
+    for anchor, title, inner in zip(parts[1::3], parts[2::3], parts[3::3]):
+        mark = f'<span id="{anchor}"></span>' if anchor else ""
+        out.append(f'<details class="sec"><summary><span class="sec-title">{title}</span></summary>'
+                   f'<div class="sec-body">{mark}{inner}</div></details>')
+    return "".join(out)
 
 
 # --- 読み方（手法の説明はここに一元化する） --------------------------------
@@ -2096,6 +2186,18 @@ def build_about_page(as_of: str) -> None:
 
     body = (
         "<h1>この台帳の読み方</h1>"
+        + '<p class="dg-point-line">図だけ見ればよい。文章は押したときだけ開く</p>'
+        + C._figure('<ol class="viz-flow">'
+                    "<li><b>集める</b><span>株価・決算・ニュースを毎週とる</span></li>"
+                    "<li><b>確かめる</b><span>別々の2か所で一致した数字だけ使う</span></li>"
+                    "<li><b>図にする</b><span>要点1行と図の札で見せる</span></li>"
+                    "<li><b>決めるのは人間</b><span>台帳は候補と記録まで</span></li></ol>", "", "")
+        + '<div class="dg">'
+        + "".join(f'<div class="dg-c"><div class="dg-v">{_vm_badge(m)}</div>'
+                  f'<div class="dg-pl">{t}</div><div class="dg-n">{n}</div></div>'
+                  for m, t, n in (("✓", "確認ずみ", "2か所で一致"), ("※", "参考", "1か所だけ。うのみにしない"),
+                                  ("†", "会社の発表", "決算短信から直接")))
+        + "</div><h2>この台帳の目的</h2>"
         '<p class="lede">この台帳は、スクリーニングを通過した銘柄について'
         "<strong>その会社が何をしている会社なのか</strong>を調べ、毎週の動きを"
         "記録するためのもの。売買の判断は人間が行い、台帳は候補の提示と記録に徹する。"
@@ -2129,7 +2231,7 @@ def build_about_page(as_of: str) -> None:
         + unevaluated_block()
         + shape_block()
     )
-    (DOCS / "about.html").write_text(page("この台帳の読み方", body, as_of, 0),
+    (DOCS / "about.html").write_text(page("この台帳の読み方", fold_sections(body), as_of, 0),
                                      encoding="utf-8", newline="\n")
 
 
@@ -2155,9 +2257,59 @@ def load_knowledge() -> list[dict]:
             "title": str(meta.get("title") or p.stem),
             "category": [str(c) for c in cat][:3],
             "date": str(meta.get("date") or ""),
+            "points": [str(x or "") for x in meta.get("points") or []],
             "body": body,
         })
     return arts
+
+
+_TAG_RE = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(/?)>", re.S)
+_VOID = {"br", "hr", "img", "input", "meta", "link", "wbr"}
+# 記事のうち畳まずに見せるもの＝図。表・段落・箇条書きは畳む側
+_KB_OPEN = re.compile(r'^<(?:figure|div class="(?:kb-kpis|kb-eq|kb-vs)")')
+
+
+def _top_blocks(fragment: str) -> list[str]:
+    """HTML 断片をいちばん外側の要素ごとに切る（中身の文字列は変えない）。"""
+    out, depth, start = [], 0, None
+    for m in _TAG_RE.finditer(re.sub(r"<!--.*?-->", lambda x: " " * len(x.group(0)), fragment, flags=re.S)):
+        close, name, selfc = m.group(1), m.group(2).lower(), m.group(3)
+        if name in _VOID or selfc:
+            continue
+        if not close:
+            if depth == 0:
+                start = m.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0 and start is not None:
+                out.append(fragment[start:m.end()])
+    return out
+
+
+def kb_sections(body: str) -> list[tuple[str, str]]:
+    """[(見出し, その下の HTML)]。先頭の要素は見出しの前（リード文）。"""
+    parts = re.split(r"<h2[^>]*>(.*?)</h2>", body, flags=re.S)
+    return [("", parts[0])] + list(zip(parts[1::2], parts[2::2]))
+
+
+def kb_visual_first(a: dict) -> str:
+    """記事 = 見出し → 要点1行 → 図 → 「くわしく読む」（文章と表）。"""
+    secs = kb_sections(a["body"])
+    lead = secs[0][1]
+    out = [f"<h1>{html.escape(a['title'])}</h1>", more(lead, lead) if lead.strip() else ""]
+    points = a["points"] + [""] * len(secs)
+    for (head, inner), point in zip(secs[1:], points):
+        blocks = _top_blocks(inner)
+        caps = re.compile(r"<figcaption.*?</figcaption>", re.S)   # 図の長い説明も畳む側へ
+        shown = [caps.sub("", b) for b in blocks if _KB_OPEN.match(b)]
+        rest = "".join(
+            "".join("<div" + c[len("<figcaption"):-len("</figcaption>")] + "</div>" for c in caps.findall(b))
+            if _KB_OPEN.match(b) else b for b in blocks)
+        out.append(f"<h2>{head}</h2>"
+                   + (f'<p class="dg-point-line">{html.escape(point)}</p>' if point else "")
+                   + "".join(shown) + (more(rest, rest) if rest else ""))
+    return "".join(out)
 
 
 def _kb_tree(arts: list[dict]) -> dict:
@@ -2189,7 +2341,7 @@ def _kb_article(a: dict) -> str:
             if a["date"] else "")
     slug = html.escape(a["slug"])
     return (f'<section class="kb-article" id="kb-{slug}">'
-            f'<p class="kb-crumb">{crumb}{date}</p>{a["body"]}</section>')
+            f'<p class="kb-crumb">{crumb}{date}</p>{kb_visual_first(a)}</section>')
 
 
 def build_knowledge_page(as_of: str) -> None:

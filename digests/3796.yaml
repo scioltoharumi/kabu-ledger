@@ -1,0 +1,39 @@
+code: "3796"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "不動産会社向けソフト。黒字に戻ったが上期は減益"
+sections:
+  company:
+    point: "不動産会社の業務ソフトを月額で売る"
+    cards:
+      - {kind: share, label: "毎月続く売上の割合", value: 93, mark: "※", note: "2026年4-6月"}
+      - {kind: change, label: "客の数はほぼ横ばい", from: 1566, to: 1584, unit: "社", mark: "※", tone: flat, note: "有料の法人数。前年 → 1Q時点"}
+      - {kind: stat, label: "1社あたり月額の伸び", value: "+6.5%", mark: "※", tone: good, note: "前年同月比。1Q時点"}
+      - {kind: stat, label: "月の解約率", value: "0.31%", mark: "※", tone: good, note: "6月。会社の定義による"}
+  financials:
+    point: "前期は黒字に回復。今期の上期は減益"
+    cards:
+      - kind: bars
+        label: "利益は1〜3月に偏る"
+        unit: "百万円"
+        note: "26/3期営業利益。7-9月は未照合で除外"
+        items:
+          - {name: "4-6月", value: -13, mark: "✓"}
+          - {name: "10-12月", value: 38, mark: "✓"}
+          - {name: "1-3月", value: 125, mark: "✓"}
+      - {kind: stat, label: "今期上期の経常利益", value: "49%減", mark: "※", tone: bad, note: "前年比。11/12の報道見出し"}
+      - {kind: stat, label: "自己資本比率", value: "74.5%", mark: "✓", tone: good, note: "26/3期末。借金に頼らない度合い"}
+  outlook:
+    point: "増益の計画。費用の抑制と期末が鍵"
+    cards:
+      - {kind: change, label: "営業利益の会社計画", from: 229, to: 319, unit: "百万円", mark: "✓", tone: good, note: "26/3期実績→27/3期。1Q時点"}
+      - {kind: stat, label: "11月の売上", value: "+30.5%", mark: "※", tone: good, note: "前年同月比。12/22の報道"}
+      - {kind: point, tone: good, label: "期末の配当予想を増額", note: "12/21に3円から4円へ"}
+      - {kind: point, tone: watch, label: "J:COMと資本提携", note: "新株の発行で1株の取り分は薄まる"}
+      - {kind: point, tone: watch, label: "期末の案件ずれに弱い", note: "1つずれると通期計画に響く"}
+  price:
+    point: "秋から下げたまま。売買も少ない"
+    cards:
+      - {kind: change, label: "9月から年末の株価", from: 338, to: 295, unit: "円", mark: "✓", tone: bad, note: "9/25 → 12/28週の終値"}
+      - {kind: stat, label: "信用倍率", value: "20.45倍", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}
+      - {kind: stat, label: "1日の売買", value: "約1千万円", mark: "※", tone: bad, note: "9月時点の平均。とても少ない"}

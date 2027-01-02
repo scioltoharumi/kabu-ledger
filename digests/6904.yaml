@@ -1,0 +1,45 @@
+code: "6904"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "車載アンテナの専業。売上が減る中で上げた利益率が続くかが論点"
+sections:
+  company:
+    point: "車のアンテナ専業。主に海外で作る"
+    cards:
+      - kind: bars
+        label: "働く人の多くは海外"
+        unit: "人"
+        note: "2026/3/31時点"
+        items:
+          - {name: "アジア", value: 2472}
+          - {name: "北中米", value: 1256}
+          - {name: "日本", value: 246}
+          - {name: "欧州", value: 26}
+      - {kind: share, label: "最大の顧客トヨタの割合", value: 8.2, mark: "※", note: "2026/3期。1割超の顧客はいない"}
+      - {kind: share, label: "会長側が持つ議決権", value: 54.97, mark: "※", note: "2026/3/31時点。出回る株が少ない"}
+  financials:
+    point: "売上は減ったが、利益率は上がった"
+    cards:
+      - {kind: change, label: "営業利益率", from: 3.86, to: 5.68, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - kind: bars
+        label: "売上に占める原価が低下"
+        unit: "%"
+        items:
+          - {name: "2025/3期", value: 79.4, mark: "※"}
+          - {name: "2026/3期", value: 77.4, mark: "※"}
+          - {name: "26年4〜6月", value: 69.5, mark: "※"}
+      - {kind: change, label: "自己資本比率", from: 34.4, to: 38.2, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: stat, label: "借金は自己資本の何倍か", value: "1.03倍", mark: "✓", tone: watch, note: "2026/3期。利払いが利益を削る"}
+  outlook:
+    point: "11月に上方修正。米国と為替がリスク"
+    cards:
+      - {kind: stat, label: "今期の経常利益の見通し", value: "一転4%増益", tone: good, note: "11/12の報道見出し。図は修正前"}
+      - {kind: share, label: "売上に占める北中米", value: 29.3, mark: "※", note: "2026/3期。減収の大半がここ"}
+      - {kind: point, tone: watch, label: "円高は減収・減益に働く", note: "海外での生産と売上が多い"}
+      - {kind: point, tone: watch, label: "中国子会社の評価減リスク", note: "会社は回復可能性ありと判断"}
+  price:
+    point: "上方修正の後に下げ、12月に上げた"
+    cards:
+      - {kind: change, label: "上方修正の週は下げた", from: 727, to: 674, unit: "円", mark: "✓", tone: bad, note: "11/9の週"}
+      - {kind: change, label: "12月の上昇", from: 624, to: 710, unit: "円", mark: "✓", tone: good, note: "12/21の週。特集記事に登場"}
+      - {kind: change, label: "信用で買われた残り", from: 325.6, to: 469.8, unit: "千株", mark: "※", tone: bad, note: "8/21 → 12/25。将来の売り圧力"}

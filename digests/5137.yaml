@@ -1,0 +1,56 @@
+code: "5137"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "社用車の走行データで稼ぐ会社。買収で拡大し、借入も増えた"
+sections:
+  company:
+    point: "社用車の管理サービスを月額で売る"
+    cards:
+      - {kind: share, label: "月額で入る売上", value: 69, mark: "†", note: "売上に占める割合。4〜6月期"}
+      - {kind: stat, label: "契約社数", value: "2,592社", mark: "†", tone: good, note: "前年同期比+25%。4〜6月期"}
+      - kind: bars
+        label: "売り先ごとの売上"
+        unit: "百万円"
+        note: "4〜6月期。後者に買収先を含む"
+        items:
+          - {name: "使う企業へ", value: 799, mark: "†"}
+          - {name: "リース等経由", value: 499, mark: "†"}
+  financials:
+    point: "黒字に転じたが、買収で借入が増えた"
+    cards:
+      - kind: bars
+        label: "本業の利益（営業利益）"
+        unit: "百万円"
+        items:
+          - {name: "2022/9期", value: -319, mark: "✓"}
+          - {name: "2024/9期", value: 175, mark: "✓"}
+          - {name: "2025/9期", value: 390, mark: "✓"}
+      - {kind: change, label: "借入などの負債", from: 577, to: 1896, unit: "百万円", mark: "†", tone: bad, note: "2025年9月末 → 2026年6月末"}
+      - kind: bars
+        label: "自己資本比率（安全性）"
+        unit: "%"
+        items:
+          - {name: "2025年9月末", value: 47.5, mark: "✓"}
+          - {name: "2026年6月末", value: 30.6, mark: "†"}
+  outlook:
+    point: "増益計画だが、成長は買収頼みの面"
+    cards:
+      - {kind: stat, label: "今期の営業利益の計画", value: "49%増", tone: good, note: "12/21の紹介記事の見出し"}
+      - {kind: change, label: "リース等経由の売上", from: 260, to: 789, unit: "百万円", mark: "†", tone: flat, note: "6月までの9か月。大半は買収分"}
+      - {kind: point, tone: watch, label: "買収先が不振なら損失の恐れ", note: "買収の上乗せ分は自己資本の6割超"}
+      - {kind: point, tone: watch, label: "最終利益は税や会計で振れる", note: "10/20に特別損失の計上を開示"}
+  price:
+    point: "決算のたびに大きく動く"
+    cards:
+      - kind: bars
+        label: "決算を受けた1日の値動き"
+        unit: "%"
+        note: "2025年11月〜2026年8月"
+        items:
+          - {name: "11月", value: 18.3}
+          - {name: "2月", value: -4.7}
+          - {name: "5月", value: -23.7}
+          - {name: "8月", value: 14.7}
+      - {kind: change, label: "高値と年末の株価", from: 540, to: 267, unit: "円", mark: "✓", tone: bad, note: "2025/11/14 → 12/28週の終値"}
+      - {kind: stat, label: "信用倍率", value: "6.26倍", mark: "※", tone: watch, note: "12/25時点。将来の売り圧力"}
+      - {kind: point, tone: watch, label: "自動運転の株ではない", note: "本業は社用車の管理"}

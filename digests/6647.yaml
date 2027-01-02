@@ -1,0 +1,49 @@
+code: "6647"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "鉄道車両向けの機器メーカー。利益は伸びたが現金が残らない"
+sections:
+  company:
+    point: "行先表示器など鉄道向けが売上の8割"
+    cards:
+      - kind: bars
+        label: "売上の内訳"
+        unit: "億円"
+        note: "2026/3期"
+        items:
+          - {name: "鉄道", value: 69.93, mark: "†"}
+          - {name: "自動車", value: 11.81, mark: "†"}
+          - {name: "船舶等", value: 3.11, mark: "†"}
+          - {name: "不動産", value: 1.53, mark: "†"}
+      - {kind: share, label: "上位2社への売上", value: 28, mark: "†", note: "2026/3期、約。顔ぶれは年で変化"}
+  financials:
+    point: "利益率は上がったが、現金が増えない"
+    cards:
+      - {kind: change, label: "営業利益率", from: 7.98, to: 9.91, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - kind: bars
+        label: "利益ほど現金が入らない"
+        unit: "百万円"
+        note: "2026/3期。作りかけ品に先に出る"
+        items:
+          - {name: "営業利益", value: 856, mark: "✓"}
+          - {name: "本業の現金", value: 45, mark: "✓"}
+      - {kind: stat, label: "自己資本比率", value: "63.5%", mark: "✓", tone: good, note: "2026/3期。財務の土台は厚い"}
+  outlook:
+    point: "受注は売上超え。増益幅は小さい見通し"
+    cards:
+      - kind: bars
+        label: "受注が売上を上回る"
+        unit: "億円"
+        note: "2026/3期"
+        items:
+          - {name: "受注高", value: 121.14, mark: "†"}
+          - {name: "売上高", value: 86.38, mark: "✓"}
+      - {kind: stat, label: "今期の経常利益の見通し", value: "一転して増益へ", tone: good, note: "11/6の報道見出し。3%増と小幅"}
+      - {kind: point, tone: watch, label: "大口客の案件で振れる", note: "上位の顧客は年で入れ替わる"}
+      - {kind: point, tone: watch, label: "米国の通商政策が不透明", note: "米国向けは売上の13%"}
+  price:
+    point: "11月に急落。売買がとても少ない"
+    cards:
+      - {kind: change, label: "11月の急落", from: 3415, to: 2900, unit: "円", mark: "✓", tone: bad, note: "11/2の週。上方修正の日に急落"}
+      - {kind: change, label: "年末の値動き", from: 3205, to: 3270, unit: "円", mark: "✓", tone: flat, note: "12/28の週"}
+      - {kind: stat, label: "1週間に売買された株数", value: "5,100株", mark: "※", tone: watch, note: "12/28の週。売りたい時に売りにくい"}

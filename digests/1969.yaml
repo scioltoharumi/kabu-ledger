@@ -1,0 +1,55 @@
+code: "1969"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "利益は3年で3倍超。1Qは減益、計画は上方修正"
+sections:
+  company:
+    point: "オフィスと工場の空調工事が主力"
+    cards:
+      - {kind: share, label: "設備工事の売上割合", value: 97.7, mark: "†", note: "2026年4-6月"}
+      - kind: bars
+        label: "受注済みの工事の中身"
+        unit: "%"
+        note: "単体・1Q末。データセンターは一部"
+        items:
+          - {name: "事務所", value: 32.1, mark: "†"}
+          - {name: "工場", value: 29.9, mark: "†"}
+          - {name: "データセンター", value: 3.7, mark: "†"}
+  financials:
+    point: "利益率が上がり、財務も厚くなった"
+    cards:
+      - {kind: change, label: "通期の営業利益率", from: 8.49, to: 11.26, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - {kind: change, label: "自己資本比率", from: 48.3, to: 55.0, unit: "%", mark: "✓", tone: good, note: "2024/3→2026/3。借金に頼らない度合い"}
+      - kind: bars
+        label: "本業の現金収支は振れる"
+        unit: "百万円"
+        note: "代金の回収時期で変わる"
+        items:
+          - {name: "2024/3期", value: -13100, mark: "✓"}
+          - {name: "2026/3期", value: 29725, mark: "✓"}
+  outlook:
+    point: "工事の予約は増加。工場向けは減少"
+    cards:
+      - kind: bars
+        label: "受注残の前年比"
+        unit: "%"
+        note: "2026年6月末。受注済みの工事残高"
+        items:
+          - {name: "オフィス等", value: 26.5, mark: "†"}
+          - {name: "工場", value: -5.8, mark: "†"}
+      - {kind: stat, label: "今期の経常利益の計画", value: "21%上方修正", mark: "※", tone: good, note: "11/13の報道見出し"}
+      - kind: bars
+        label: "4-6月は減収減益"
+        unit: "%"
+        note: "前年は大型案件が集中した反動"
+        items:
+          - {name: "売上", value: -9.9, mark: "†"}
+          - {name: "営業利益", value: -16.2, mark: "†"}
+      - {kind: point, tone: watch, label: "人が増えないと受注できない", note: "現場代理人の数が上限"}
+      - {kind: point, tone: watch, label: "建設費高が投資に響くかも", note: "発注側が止まると採算も崩れうる"}
+  price:
+    point: "夏より株価は戻り、信用買いは減った"
+    cards:
+      - {kind: change, label: "8月から年末の株価", from: 4361, to: 5042, unit: "円", mark: "✓", tone: good, note: "8/27 → 12/28週の終値"}
+      - {kind: change, label: "信用倍率", from: 10.19, to: 2.7, unit: "倍", mark: "※", tone: good, note: "8/21 → 12/25。将来の売り圧力"}
+      - {kind: point, tone: flat, label: "夏までの下げの理由は不明", note: "2月の高値から8月にかけて"}

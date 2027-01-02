@@ -122,7 +122,8 @@ def _built_docs() -> Path:
     base = Path(tempfile.mkdtemp(prefix="kabu-layout-"))
     _TMPDIRS.append(base)
     shutil.copytree(ROOT / "data", base / "data")
-    for name in ("reports", "predictions", "scoring", "theses", "bear", "src"):
+    for name in ("reports", "predictions", "scoring", "theses", "bear", "src",
+                 "digests", "estimates"):
         if (ROOT / name).exists():
             shutil.copytree(ROOT / name, base / name,
                             ignore=shutil.ignore_patterns("__pycache__"))

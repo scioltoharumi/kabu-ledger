@@ -1,0 +1,59 @@
+code: "1944"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "稼ぐ力は上がったが、自社株買いで借金が増えた"
+sections:
+  company:
+    point: "ビルや工場の電気工事が売上の3分の2"
+    cards:
+      - kind: bars
+        label: "工事の中身"
+        unit: "%"
+        note: "2026年3月期・単体の売上構成"
+        items:
+          - {name: "ビル・工場", value: 66.1, mark: "†"}
+          - {name: "電柱・配電網", value: 13.2, mark: "†"}
+          - {name: "環境関連", value: 8.7, mark: "†"}
+          - {name: "情報通信", value: 8.1, mark: "†"}
+          - {name: "電力その他", value: 3.9, mark: "†"}
+      - kind: bars
+        label: "仕事の発注元"
+        unit: "%"
+        note: "2026年3月期・単体。送配電を含む"
+        items:
+          - {name: "一般の客", value: 81.8, mark: "†"}
+          - {name: "関西電力", value: 15.0, mark: "†"}
+          - {name: "関電グループ", value: 3.2, mark: "†"}
+      - {kind: share, label: "買収した弘電社の議決権", value: 42.53, mark: "†", note: "7月時点。9月に完全子会社化を開示"}
+  financials:
+    point: "利益率は上昇。借入で財務の余裕は減った"
+    cards:
+      - {kind: change, label: "営業利益率", from: 8.65, to: 12.02, unit: "%", mark: "✓", tone: good, note: "2025/3期 → 2026/3期"}
+      - kind: bars
+        label: "自己資本比率が低下"
+        unit: "%"
+        note: "借金に頼らない度合い。2026年"
+        items:
+          - {name: "3月末", value: 72.4, mark: "✓"}
+          - {name: "6月末", value: 49.9, mark: "†"}
+      - kind: bars
+        label: "現金より借入が多い"
+        unit: "百万円"
+        note: "2026年6月末。自社株買いの借入"
+        items:
+          - {name: "現金", value: 216258, mark: "†"}
+          - {name: "短期の借入", value: 245421, mark: "†"}
+  outlook:
+    point: "工事の予約は豊富。受注は減る計画"
+    cards:
+      - {kind: stat, label: "受注済みで未完成の工事", value: "7,597億円", mark: "†", tone: good, note: "6月末・単体。前年比+22.3%"}
+      - {kind: stat, label: "今期の経常利益の計画", value: "9%上方修正", mark: "※", tone: good, note: "10/30の報道見出し"}
+      - {kind: change, label: "会社の受注見込み", from: 722197, to: 680000, unit: "百万円", mark: "†", tone: watch, note: "単体。前期実績→今期予想（1Q時点）"}
+      - {kind: share, label: "関西電力側の残り持ち分", value: 24.33, mark: "†", note: "一部の処分方針は「未定」"}
+      - {kind: point, tone: watch, label: "弘電社を完全子会社に", note: "9/30に開示。業績への影響は未確認"}
+  price:
+    point: "上方修正の日に下落。信用買いも多い"
+    cards:
+      - {kind: change, label: "中間決算の日の株価", from: 6464, to: 5894, unit: "円", tone: bad, note: "10/29 → 10/30"}
+      - {kind: change, label: "その後の株価", from: 5894, to: 6824, unit: "円", tone: good, note: "10/30 → 12/28週の終値"}
+      - {kind: stat, label: "信用倍率", value: "14.19倍", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}

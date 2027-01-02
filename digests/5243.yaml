@@ -1,0 +1,53 @@
+code: "5243"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "利益は急拡大の計画。費用減の効果が続くかが論点"
+sections:
+  company:
+    point: "投稿の場を運営し、動いたお金から手数料"
+    cards:
+      - {kind: stat, label: "noteで動いた金額", value: "64.8億円", mark: "※", tone: good, note: "2026年3〜5月。前年比+24.6%※"}
+      - {kind: share, label: "公開記事のうち有料", value: 23.5, mark: "※", note: "2026年3〜5月"}
+      - {kind: stat, label: "会員登録者", value: "1,248万人", mark: "※", note: "2026年5月末時点"}
+      - kind: bars
+        label: "提携先が大株主に並ぶ"
+        unit: "%"
+        note: "持ち株の割合。2026年5月末時点"
+        items:
+          - {name: "加藤CEO", value: 26.26, mark: "※"}
+          - {name: "NAVER", value: 7.38, mark: "※"}
+          - {name: "KADOKAWA", value: 5.16, mark: "※"}
+          - {name: "Google", value: 5.08, mark: "※"}
+  financials:
+    point: "赤字から黒字へ。安全性は増資で改善"
+    cards:
+      - {kind: change, label: "1年間の営業利益", from: -380, to: 256, unit: "百万円", mark: "✓", tone: good, note: "2023/11期 → 2025/11期"}
+      - {kind: stat, label: "自己資本比率", value: "70.1%", mark: "※", tone: good, note: "2026年5月末。半年前は45.9%✓"}
+      - kind: bars
+        label: "お金の出入り"
+        unit: "億円"
+        note: "2025/11期。投資を資金調達で補った"
+        items:
+          - {name: "本業", value: 3.9, mark: "✓"}
+          - {name: "投資", value: -7.5, mark: "✓"}
+          - {name: "資金調達", value: 12.4, mark: "✓"}
+  outlook:
+    point: "利益計画を増額。ただし主因は費用減"
+    cards:
+      - kind: bars
+        label: "営業利益の計画を増額"
+        unit: "億円"
+        note: "2026/11期。7月に引き上げ"
+        items:
+          - {name: "はじめ", value: 7.0, mark: "※"}
+          - {name: "修正後", value: 11.0, mark: "✓"}
+      - {kind: stat, label: "売上計画の上げ幅", value: "+0.9%", mark: "※", note: "利益ほどは増えていない"}
+      - {kind: stat, label: "中長期の売上目標", value: "100億円", mark: "※", note: "2028〜2030年頃"}
+      - {kind: point, tone: watch, label: "費用減は毎期続かないかも", note: "人件費と広告費を抑えた効果"}
+      - {kind: point, tone: watch, label: "AI事業は利益が薄い可能性", note: "売上と原価がほぼ同額"}
+  price:
+    point: "10月の急騰後に急落し、戻していない"
+    cards:
+      - {kind: change, label: "10月初めからの下げ", from: 4100, to: 2509, unit: "円", mark: "✓", tone: bad, note: "10月初め → 12月末"}
+      - {kind: stat, label: "信用倍率", value: "15.51倍", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}
+      - {kind: stat, label: "会社が買った自社株", value: "34.75万株", tone: good, note: "10月末。株価の支えと読める"}

@@ -1,0 +1,52 @@
+code: "5252"
+updated: 2027-01-02
+body_as_of: "2026-09"
+lead: "売上は増えたが利益は2期連続で減少。今期は回復の計画"
+sections:
+  company:
+    point: "ソフトのテスト代行と業務システム開発"
+    cards:
+      - kind: bars
+        label: "売上はテストが最大"
+        unit: "百万円"
+        note: "2026年4〜6月"
+        items:
+          - {name: "テスト代行", value: 718, mark: "※"}
+          - {name: "開発", value: 486, mark: "※"}
+      - kind: bars
+        label: "部門の利益と本社の費用"
+        unit: "百万円"
+        note: "4〜6月。本社費で利益がほぼ消える"
+        items:
+          - {name: "テスト利益", value: 105, mark: "※"}
+          - {name: "開発利益", value: 63, mark: "※"}
+          - {name: "本社の費用", value: 175, mark: "※"}
+      - {kind: point, tone: flat, label: "技術者の稼働を売る商売", note: "利益は人件費の伸びとの競争"}
+  financials:
+    point: "売上は増え、利益は2期続けて減った"
+    cards:
+      - {kind: change, label: "営業利益率", from: 6.1, to: 1.4, unit: "%", tone: bad, note: "2024/3期 → 2026/3期"}
+      - kind: bars
+        label: "利益は1〜3月に偏る"
+        unit: "百万円"
+        note: "2026/3期の営業利益"
+        items:
+          - {name: "1〜3月だけ", value: 96, mark: "✓"}
+          - {name: "1年の合計", value: 65, mark: "✓"}
+      - {kind: stat, label: "自己資本比率", value: "53.5%", mark: "✓", tone: good, note: "2026/3期。5割強で安定"}
+      - {kind: change, label: "手元の現金", from: 782, to: 605, unit: "百万円", mark: "✓", tone: watch, note: "2024/3期 → 2026/3期。増資前"}
+  outlook:
+    point: "利益率の回復を計画。増資で株数は増えた"
+    cards:
+      - {kind: change, label: "営業利益率の計画", from: 1.4, to: 3.0, unit: "%", tone: good, note: "2026/3期 → 2027/3期の計画"}
+      - {kind: point, tone: good, label: "上期の経常利益は上振れ", note: "11/16の報道。実額は確認待ち"}
+      - {kind: stat, label: "営業利益の目標", value: "3.0億円", note: "2029/3期。会社の中期計画"}
+      - {kind: stat, label: "増資による薄まり", value: "24.6%", tone: bad, note: "1株の価値が薄まる。11/2払込"}
+      - {kind: point, tone: watch, label: "人件費が先に増えている", note: "売上が追いつかないと回復が遅れる"}
+  price:
+    point: "10月から下げ、大株主の保有も減った"
+    cards:
+      - {kind: change, label: "10月中旬からの下げ", from: 1149, to: 862, unit: "円", mark: "✓", tone: bad, note: "10月中旬 → 12月末"}
+      - {kind: stat, label: "借金で買われた株", value: "664.6千株", mark: "※", tone: bad, note: "12/25時点。将来の売り圧力"}
+      - {kind: stat, label: "1日の売買代金", value: "約16百万円", mark: "※", tone: watch, note: "9月時点の平均。売買しにくい"}
+      - {kind: point, tone: bad, label: "大株主の光通信が保有減", note: "12/25の報道。重しの可能性"}
