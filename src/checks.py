@@ -4242,7 +4242,7 @@ def _append_link_status(data_dir: Path, rows: list[dict]) -> None:
     write_header = not path.exists()
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(LINK_STATUS_FIELDS))
+        w = csv.DictWriter(f, fieldnames=list(LINK_STATUS_FIELDS), lineterminator="\n")
         if write_header:
             w.writeheader()
         w.writerows(rows)

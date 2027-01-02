@@ -352,6 +352,21 @@ def test_rerun_without_new_numbers_writes_nothing() -> None:
         sb.close()
 
 
+def test_notes_without_stocks_is_an_error() -> None:
+    """stocks の下に並べていない notes.json を、黙って成功扱いにしない。"""
+    sb = Sandbox()
+    try:
+        path = sb.root / "flat.json"
+        path.write_text(json.dumps({"9999": {}}) + "\n", encoding="utf-8", newline="\n")
+        before = (sb.root / "reports" / "9999.md").read_text(encoding="utf-8")
+        rc, _, err = run_main(["--write", str(path)])
+        eq(rc, 2, "exit code")
+        assert "stocks" in err
+        eq((sb.root / "reports" / "9999.md").read_text(encoding="utf-8"), before, "何も書かない")
+    finally:
+        sb.close()
+
+
 def test_missing_section_exits_2() -> None:
     sb = Sandbox()
     try:
@@ -396,6 +411,8 @@ def main() -> int:
         ("同じ週の2回目以降は（続報）（続報2）と採番する", test_same_week_becomes_zokuhou),
         ("同じ週の再実行は、数字が同じで一筆も無ければ書かない",
          test_rerun_without_new_numbers_writes_nothing),
+        ("stocks の無い notes.json は exit 2（黙って成功にしない）",
+         test_notes_without_stocks_is_an_error),
         ("週次アップデート節が無い md は exit 2（何も書かない）",
          test_missing_section_exits_2),
         ("出力は LF", test_outputs_are_lf),

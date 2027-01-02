@@ -556,8 +556,10 @@ def main(argv: list[str] | None = None) -> int:
     names = dict(load_master()) if (DATA / "master.yaml").exists() else {}
     stock_notes = notes.get("stocks") or {}
     if not stock_notes:
-        print("notes.json に stocks が無い（何も書かない）", file=sys.stderr)
-        return 0
+        # exit 0 で終えると、無人の週次が「書いたつもりで何も書かれていない」まま進む
+        print('notes.json に stocks が無い（何も書いていない）。形は '
+              '{"week": "2026-W34", "stocks": {"証券コード": {}, …}}', file=sys.stderr)
+        return 2
 
     # 第1パス: 全レポートを検証。1つでも欠けていれば何も書かずに失敗させる
     missing = []
